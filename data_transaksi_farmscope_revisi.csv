@@ -1,0 +1,251 @@
+﻿id_transaksi,tanggal_jual,id_peternak,id_pembeli,kabupaten,kecamatan,jalur_penjualan,jenis_pembeli,jumlah_babi,berat_rata_rata_kg,umur_rata_rata_bulan,jenis_kelamin_dominan,kondisi_tubuh_dominan,kategori_berat,harga_per_kg_rp,harga_jual_per_ekor_rp,total_pendapatan_rp,populasi_babi_kecamatan_ekor,produksi_babi_bulanan_kecamatan_ekor
+TRX0001,2026-01-03,PTN006,TOK007,Kabupaten Toba,Laguboti,Toke,Toke,5,94.4,7,Campuran,Gemuk,Besar,33500,3162000,15810000,1821,145
+TRX0005,2026-01-03,PTN004,TOK007,Kabupaten Toba,Laguboti,Toke,Toke,1,72.0,8,Betina,Sedang,Sedang,35500,2556000,2556000,1831,150
+TRX0015,2026-01-03,PTN019,TOK012,Kabupaten Toba,Silaen,Toke,Toke,3,28.2,6,Jantan,Kurus,Kecil,37500,1058000,3174000,2100,159
+TRX0002,2026-01-04,PTN004,TOK006,Kabupaten Toba,Laguboti,Toke,Toke,1,89.0,17,Campuran,Sedang,Besar,32500,2892000,2892000,1821,146
+TRX0022,2026-01-05,PTN029,PDG013,Kabupaten Toba,Balige,Pedagang,Pedagang,5,114.2,5,Jantan,Gemuk,Besar,34000,3883000,19415000,1751,136
+TRX0025,2026-01-05,PTN024,TOK004,Kabupaten Toba,Balige,Toke,Toke,2,92.4,5,Jantan,Sedang,Besar,32000,2957000,5914000,1769,139
+TRX0004,2026-01-07,PTN004,TOK001,Kabupaten Toba,Laguboti,Toke,Toke,3,93.0,6,Betina,Gemuk,Besar,33000,3069000,9207000,1879,143
+TRX0018,2026-01-09,PTN022,TOK009,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,3,68.3,8,Campuran,Gemuk,Sedang,34000,2322000,6966000,2316,179
+TRX0013,2026-01-09,PTN020,PDG012,Kabupaten Toba,Silaen,Pedagang,Pedagang,3,51.5,5,Campuran,Sedang,Sedang,31500,1622000,4866000,2071,169
+TRX0014,2026-01-10,PTN018,PDG003,Kabupaten Toba,Silaen,Pedagang,Pedagang,3,100.6,16,Betina,Sedang,Besar,35000,3521000,10563000,2074,166
+TRX0023,2026-01-12,PTN028,TOK012,Kabupaten Toba,Balige,Toke,Toke,2,118.6,7,Jantan,Kurus,Besar,38000,4507000,9014000,1778,132
+TRX0008,2026-01-15,PTN008,PDG012,Kabupaten Toba,Porsea,Pedagang,Pedagang,3,79.9,13,Betina,Sedang,Sedang,34000,2717000,8151000,1609,127
+TRX0017,2026-01-15,PTN022,PDG001,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,Pedagang,1,73.2,14,Campuran,Sedang,Sedang,30500,2233000,2233000,2349,187
+TRX0010,2026-01-18,PTN014,PDG010,Kabupaten Toba,Porsea,Pedagang,Pedagang,3,106.2,10,Jantan,Kurus,Besar,34000,3611000,10833000,1639,132
+TRX0019,2026-01-18,PTN022,TOK010,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,4,52.4,7,Betina,Gemuk,Sedang,36500,1913000,7652000,2361,184
+TRX0016,2026-01-19,PTN022,TOK005,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,5,82.7,10,Betina,Kurus,Besar,31500,2605000,13025000,2339,181
+TRX0012,2026-01-20,PTN021,TOK002,Kabupaten Toba,Silaen,Toke,Toke,2,121.2,5,Campuran,Sedang,Besar,33500,4060000,8120000,2119,173
+TRX0011,2026-01-22,PTN018,TOK014,Kabupaten Toba,Silaen,Toke,Toke,3,39.4,11,Betina,Sedang,Kecil,33500,1320000,3960000,2114,168
+TRX0024,2026-01-24,PTN024,PDG011,Kabupaten Toba,Balige,Pedagang,Pedagang,5,43.8,8,Betina,Gemuk,Kecil,35000,1533000,7665000,1737,137
+TRX0007,2026-01-25,PTN012,PDG005,Kabupaten Toba,Porsea,Pedagang,Pedagang,4,70.4,11,Jantan,Kurus,Sedang,33000,2323000,9292000,1625,131
+TRX0006,2026-01-26,PTN013,KNS006,Kabupaten Toba,Porsea,Konsumen Langsung,Konsumen Langsung,5,92.9,8,Jantan,Sedang,Besar,35500,3298000,16490000,1641,133
+TRX0003,2026-01-28,PTN001,KNS005,Kabupaten Toba,Laguboti,Konsumen Langsung,Konsumen Langsung,4,100.6,14,Campuran,Gemuk,Besar,34500,3471000,13884000,1840,149
+TRX0020,2026-01-29,PTN022,TOK004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,1,80.0,12,Campuran,Gemuk,Sedang,32500,2600000,2600000,2341,177
+TRX0021,2026-01-30,PTN027,TOK008,Kabupaten Toba,Balige,Toke,Toke,5,118.5,7,Jantan,Kurus,Besar,31500,3733000,18665000,1783,146
+TRX0009,2026-01-31,PTN009,TOK015,Kabupaten Toba,Porsea,Toke,Toke,5,47.6,16,Jantan,Sedang,Kecil,35500,1690000,8450000,1589,122
+TRX0042,2026-02-03,PTN022,PDG003,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,Pedagang,1,81.1,4,Betina,Sedang,Besar,35500,2879000,2879000,2363,191
+TRX0033,2026-02-05,PTN011,TOK009,Kabupaten Toba,Porsea,Toke,Toke,3,63.8,14,Jantan,Sedang,Sedang,34000,2169000,6507000,1649,136
+TRX0050,2026-02-07,PTN028,TOK012,Kabupaten Toba,Balige,Toke,Toke,5,116.0,6,Betina,Kurus,Besar,34000,3944000,19720000,1734,132
+TRX0031,2026-02-07,PTN013,PDG013,Kabupaten Toba,Porsea,Pedagang,Pedagang,5,30.7,5,Betina,Kurus,Kecil,38500,1182000,5910000,1615,127
+TRX0027,2026-02-09,PTN004,PDG010,Kabupaten Toba,Laguboti,Pedagang,Pedagang,2,52.9,18,Campuran,Kurus,Sedang,35500,1878000,3756000,1833,149
+TRX0045,2026-02-09,PTN022,TOK015,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,1,118.5,12,Jantan,Sedang,Besar,33000,3910000,3910000,2354,192
+TRX0026,2026-02-12,PTN002,KNS001,Kabupaten Toba,Laguboti,Konsumen Langsung,Konsumen Langsung,4,98.6,16,Jantan,Gemuk,Besar,34500,3402000,13608000,1832,155
+TRX0044,2026-02-12,PTN022,PDG004,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,Pedagang,4,57.7,15,Betina,Sedang,Sedang,33500,1933000,7732000,2386,185
+TRX0048,2026-02-13,PTN023,TOK005,Kabupaten Toba,Balige,Toke,Toke,3,102.9,17,Jantan,Gemuk,Besar,34000,3499000,10497000,1771,136
+TRX0038,2026-02-13,PTN017,PDG004,Kabupaten Toba,Silaen,Pedagang,Pedagang,2,119.8,14,Betina,Sedang,Besar,36000,4313000,8626000,2138,175
+TRX0040,2026-02-15,PTN021,TOK015,Kabupaten Toba,Silaen,Toke,Toke,4,33.6,13,Jantan,Gemuk,Kecil,34000,1142000,4568000,2124,175
+TRX0034,2026-02-16,PTN008,TOK014,Kabupaten Toba,Porsea,Toke,Toke,2,49.2,13,Jantan,Kurus,Kecil,31500,1550000,3100000,1633,123
+TRX0036,2026-02-18,PTN019,PDG012,Kabupaten Toba,Silaen,Pedagang,Pedagang,1,78.1,8,Campuran,Sedang,Sedang,34500,2694000,2694000,2109,170
+TRX0037,2026-02-18,PTN015,TOK003,Kabupaten Toba,Silaen,Toke,Toke,3,66.1,11,Jantan,Sedang,Sedang,36500,2413000,7239000,2125,164
+TRX0049,2026-02-22,PTN028,TOK010,Kabupaten Toba,Balige,Toke,Toke,5,91.2,6,Jantan,Gemuk,Besar,35500,3238000,16190000,1769,136
+TRX0029,2026-02-22,PTN005,TOK002,Kabupaten Toba,Laguboti,Toke,Toke,2,104.5,16,Jantan,Sedang,Besar,32000,3344000,6688000,1889,153
+TRX0030,2026-02-22,PTN005,TOK002,Kabupaten Toba,Laguboti,Toke,Toke,2,67.0,5,Campuran,Sedang,Sedang,39000,2613000,5226000,1869,143
+TRX0043,2026-02-23,PTN022,PDG004,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,Pedagang,3,118.1,16,Jantan,Kurus,Besar,36000,4252000,12756000,2331,188
+TRX0028,2026-02-24,PTN001,TOK012,Kabupaten Toba,Laguboti,Toke,Toke,3,121.6,6,Campuran,Gemuk,Besar,31000,3770000,11310000,1865,149
+TRX0035,2026-02-24,PTN010,TOK014,Kabupaten Toba,Porsea,Toke,Toke,4,109.2,5,Campuran,Gemuk,Besar,33000,3604000,14416000,1634,135
+TRX0039,2026-02-24,PTN016,PDG013,Kabupaten Toba,Silaen,Pedagang,Pedagang,3,87.9,11,Jantan,Sedang,Besar,32500,2857000,8571000,2115,170
+TRX0047,2026-02-25,PTN027,TOK008,Kabupaten Toba,Balige,Toke,Toke,3,93.3,12,Betina,Gemuk,Besar,31500,2939000,8817000,1723,148
+TRX0032,2026-02-26,PTN009,KNS009,Kabupaten Toba,Porsea,Konsumen Langsung,Konsumen Langsung,1,52.8,12,Jantan,Kurus,Sedang,34500,1822000,1822000,1603,125
+TRX0046,2026-02-27,PTN027,PDG008,Kabupaten Toba,Balige,Pedagang,Pedagang,1,123.6,9,Betina,Gemuk,Besar,36000,4450000,4450000,1742,146
+TRX0041,2026-02-27,PTN022,KNS007,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen Langsung,Konsumen Langsung,3,103.0,18,Campuran,Sedang,Besar,33000,3399000,10197000,2379,176
+TRX0064,2026-03-01,PTN020,TOK008,Kabupaten Toba,Silaen,Toke,Toke,3,40.8,6,Campuran,Gemuk,Kecil,32000,1306000,3918000,2095,175
+TRX0068,2026-03-02,PTN022,TOK012,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,3,58.2,17,Betina,Gemuk,Sedang,39000,2270000,6810000,2390,184
+TRX0061,2026-03-02,PTN015,TOK014,Kabupaten Toba,Silaen,Toke,Toke,5,29.6,5,Jantan,Sedang,Kecil,36500,1080000,5400000,2100,162
+TRX0057,2026-03-03,PTN010,TOK012,Kabupaten Toba,Porsea,Toke,Toke,4,88.1,18,Jantan,Sedang,Besar,29500,2599000,10396000,1630,134
+TRX0066,2026-03-05,PTN022,TOK004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,5,28.5,13,Jantan,Sedang,Kecil,37000,1054000,5270000,2347,190
+TRX0058,2026-03-10,PTN010,TOK007,Kabupaten Toba,Porsea,Toke,Toke,3,46.8,11,Betina,Sedang,Kecil,33000,1544000,4632000,1639,135
+TRX0075,2026-03-13,PTN027,PDG002,Kabupaten Toba,Balige,Pedagang,Pedagang,2,105.0,12,Campuran,Gemuk,Besar,36000,3780000,7560000,1734,140
+TRX0070,2026-03-13,PTN022,KNS010,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen Langsung,Konsumen Langsung,4,41.9,4,Jantan,Kurus,Kecil,34500,1446000,5784000,2355,189
+TRX0071,2026-03-14,PTN023,TOK009,Kabupaten Toba,Balige,Toke,Toke,3,52.1,4,Betina,Sedang,Sedang,31000,1615000,4845000,1787,144
+TRX0053,2026-03-14,PTN002,PDG001,Kabupaten Toba,Laguboti,Pedagang,Pedagang,1,51.3,5,Campuran,Sedang,Sedang,36000,1847000,1847000,1881,142
+TRX0067,2026-03-16,PTN022,TOK005,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,2,109.2,16,Betina,Sedang,Besar,34000,3713000,7426000,2376,188
+TRX0069,2026-03-16,PTN022,KNS005,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen Langsung,Konsumen Langsung,3,109.9,9,Betina,Sedang,Besar,34000,3737000,11211000,2355,178
+TRX0063,2026-03-16,PTN021,KNS007,Kabupaten Toba,Silaen,Konsumen Langsung,Konsumen Langsung,4,55.4,15,Betina,Sedang,Sedang,36000,1994000,7976000,2129,166
+TRX0055,2026-03-17,PTN006,PDG014,Kabupaten Toba,Laguboti,Pedagang,Pedagang,3,38.7,7,Jantan,Sedang,Kecil,37500,1451000,4353000,1898,145
+TRX0059,2026-03-19,PTN012,TOK004,Kabupaten Toba,Porsea,Toke,Toke,4,79.5,6,Betina,Sedang,Sedang,34500,2743000,10972000,1631,137
+TRX0074,2026-03-20,PTN025,TOK005,Kabupaten Toba,Balige,Toke,Toke,1,102.5,18,Campuran,Sedang,Besar,30000,3075000,3075000,1765,138
+TRX0054,2026-03-20,PTN002,TOK014,Kabupaten Toba,Laguboti,Toke,Toke,3,41.5,14,Jantan,Sedang,Kecil,32000,1328000,3984000,1873,148
+TRX0056,2026-03-21,PTN009,KNS003,Kabupaten Toba,Porsea,Konsumen Langsung,Konsumen Langsung,3,64.8,11,Betina,Kurus,Sedang,35500,2300000,6900000,1668,128
+TRX0052,2026-03-22,PTN004,KNS001,Kabupaten Toba,Laguboti,Konsumen Langsung,Konsumen Langsung,3,36.6,7,Betina,Sedang,Kecil,36000,1318000,3954000,1837,155
+TRX0073,2026-03-23,PTN027,TOK009,Kabupaten Toba,Balige,Toke,Toke,5,122.0,13,Campuran,Sedang,Besar,38000,4636000,23180000,1799,146
+TRX0060,2026-03-23,PTN008,KNS014,Kabupaten Toba,Porsea,Konsumen Langsung,Konsumen Langsung,5,76.5,11,Betina,Sedang,Sedang,33500,2563000,12815000,1628,132
+TRX0062,2026-03-24,PTN018,TOK013,Kabupaten Toba,Silaen,Toke,Toke,4,61.6,16,Jantan,Sedang,Sedang,31000,1910000,7640000,2117,167
+TRX0065,2026-03-25,PTN021,TOK008,Kabupaten Toba,Silaen,Toke,Toke,3,63.6,8,Betina,Sedang,Sedang,38000,2417000,7251000,2086,176
+TRX0051,2026-03-26,PTN005,KNS015,Kabupaten Toba,Laguboti,Konsumen Langsung,Konsumen Langsung,2,109.8,7,Campuran,Gemuk,Besar,36000,3953000,7906000,1835,155
+TRX0072,2026-03-28,PTN026,PDG010,Kabupaten Toba,Balige,Pedagang,Pedagang,5,96.8,8,Betina,Gemuk,Besar,36500,3533000,17665000,1799,142
+TRX0077,2026-04-02,PTN001,TOK010,Kabupaten Toba,Laguboti,Toke,Toke,2,24.5,16,Betina,Sedang,Kecil,35000,858000,1716000,1892,149
+TRX0087,2026-04-02,PTN016,TOK008,Kabupaten Toba,Silaen,Toke,Toke,4,29.1,8,Jantan,Sedang,Kecil,36500,1062000,4248000,2152,174
+TRX0095,2026-04-03,PTN022,TOK012,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,2,25.9,14,Betina,Sedang,Kecil,38500,997000,1994000,2350,194
+TRX0099,2026-04-05,PTN024,KNS013,Kabupaten Toba,Balige,Konsumen Langsung,Konsumen Langsung,2,85.7,6,Jantan,Sedang,Besar,38500,3299000,6598000,1778,148
+TRX0091,2026-04-05,PTN022,TOK005,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,1,116.8,5,Jantan,Kurus,Besar,31000,3621000,3621000,2339,192
+TRX0093,2026-04-05,PTN022,PDG015,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,Pedagang,5,49.7,7,Betina,Sedang,Kecil,39000,1938000,9690000,2404,181
+TRX0084,2026-04-06,PTN009,KNS001,Kabupaten Toba,Porsea,Konsumen Langsung,Konsumen Langsung,2,80.7,7,Betina,Sedang,Besar,36500,2946000,5892000,1665,142
+TRX0097,2026-04-08,PTN023,TOK009,Kabupaten Toba,Balige,Toke,Toke,5,83.0,9,Campuran,Gemuk,Besar,33500,2780000,13900000,1748,138
+TRX0096,2026-04-10,PTN024,KNS009,Kabupaten Toba,Balige,Konsumen Langsung,Konsumen Langsung,2,38.5,5,Betina,Sedang,Kecil,35500,1367000,2734000,1747,152
+TRX0083,2026-04-10,PTN010,KNS008,Kabupaten Toba,Porsea,Konsumen Langsung,Konsumen Langsung,5,83.7,15,Betina,Sedang,Besar,32500,2720000,13600000,1630,131
+TRX0086,2026-04-10,PTN021,PDG015,Kabupaten Toba,Silaen,Pedagang,Pedagang,3,27.6,18,Jantan,Kurus,Kecil,30000,828000,2484000,2157,172
+TRX0094,2026-04-11,PTN022,KNS003,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen Langsung,Konsumen Langsung,2,104.7,5,Jantan,Sedang,Besar,37500,3926000,7852000,2381,193
+TRX0079,2026-04-12,PTN004,TOK014,Kabupaten Toba,Laguboti,Toke,Toke,5,32.6,6,Jantan,Sedang,Kecil,35500,1157000,5785000,1876,159
+TRX0088,2026-04-14,PTN016,TOK008,Kabupaten Toba,Silaen,Toke,Toke,2,66.1,6,Jantan,Gemuk,Sedang,34500,2280000,4560000,2089,164
+TRX0089,2026-04-16,PTN015,PDG005,Kabupaten Toba,Silaen,Pedagang,Pedagang,3,102.8,10,Campuran,Sedang,Besar,37500,3855000,11565000,2131,167
+TRX0100,2026-04-18,PTN028,PDG015,Kabupaten Toba,Balige,Pedagang,Pedagang,1,76.0,10,Jantan,Gemuk,Sedang,35500,2698000,2698000,1769,142
+TRX0098,2026-04-19,PTN028,TOK001,Kabupaten Toba,Balige,Toke,Toke,3,53.8,12,Betina,Gemuk,Sedang,34000,1829000,5487000,1742,146
+TRX0092,2026-04-19,PTN022,TOK002,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,3,83.6,14,Jantan,Gemuk,Besar,38500,3219000,9657000,2399,187
+TRX0080,2026-04-20,PTN003,TOK009,Kabupaten Toba,Laguboti,Toke,Toke,1,82.1,6,Betina,Sedang,Besar,34500,2832000,2832000,1909,151
+TRX0078,2026-04-21,PTN007,PDG004,Kabupaten Toba,Laguboti,Pedagang,Pedagang,2,110.1,11,Campuran,Sedang,Besar,30500,3358000,6716000,1863,150
+TRX0082,2026-04-27,PTN010,TOK014,Kabupaten Toba,Porsea,Toke,Toke,5,99.9,11,Jantan,Gemuk,Besar,30000,2997000,14985000,1647,135
+TRX0081,2026-04-28,PTN010,PDG003,Kabupaten Toba,Porsea,Pedagang,Pedagang,1,30.8,9,Jantan,Kurus,Kecil,33000,1016000,1016000,1677,136
+TRX0090,2026-04-28,PTN018,PDG006,Kabupaten Toba,Silaen,Pedagang,Pedagang,2,57.4,7,Jantan,Sedang,Sedang,36000,2066000,4132000,2155,166
+TRX0076,2026-04-29,PTN001,TOK014,Kabupaten Toba,Laguboti,Toke,Toke,4,96.0,13,Campuran,Sedang,Besar,36000,3456000,13824000,1893,149
+TRX0085,2026-04-30,PTN009,PDG013,Kabupaten Toba,Porsea,Pedagang,Pedagang,4,103.5,17,Jantan,Sedang,Besar,38000,3933000,15732000,1639,137
+TRX0116,2026-05-01,PTN022,TOK003,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,5,56.5,17,Betina,Sedang,Sedang,33500,1893000,9465000,2390,193
+TRX0118,2026-05-02,PTN022,TOK001,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,4,86.9,4,Betina,Sedang,Besar,35000,3042000,12168000,2400,191
+TRX0110,2026-05-04,PTN013,KNS010,Kabupaten Toba,Porsea,Konsumen Langsung,Konsumen Langsung,3,40.7,12,Jantan,Sedang,Kecil,37500,1526000,4578000,1643,137
+TRX0112,2026-05-04,PTN020,KNS002,Kabupaten Toba,Silaen,Konsumen Langsung,Konsumen Langsung,2,109.5,7,Jantan,Sedang,Besar,37000,4052000,8104000,2110,169
+TRX0120,2026-05-05,PTN022,PDG008,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,Pedagang,2,117.1,13,Betina,Sedang,Besar,34500,4040000,8080000,2369,193
+TRX0117,2026-05-06,PTN022,KNS003,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen Langsung,Konsumen Langsung,5,98.9,9,Jantan,Gemuk,Besar,33500,3313000,16565000,2380,191
+TRX0104,2026-05-07,PTN004,PDG001,Kabupaten Toba,Laguboti,Pedagang,Pedagang,2,62.1,18,Betina,Gemuk,Sedang,35500,2205000,4410000,1891,150
+TRX0122,2026-05-09,PTN029,PDG005,Kabupaten Toba,Balige,Pedagang,Pedagang,5,77.7,15,Jantan,Gemuk,Sedang,39000,3030000,15150000,1793,150
+TRX0125,2026-05-11,PTN024,TOK012,Kabupaten Toba,Balige,Toke,Toke,5,48.9,16,Betina,Kurus,Kecil,33500,1638000,8190000,1801,140
+TRX0105,2026-05-11,PTN005,PDG006,Kabupaten Toba,Laguboti,Pedagang,Pedagang,3,84.8,12,Betina,Sedang,Besar,35000,2968000,8904000,1913,151
+TRX0115,2026-05-12,PTN015,KNS002,Kabupaten Toba,Silaen,Konsumen Langsung,Konsumen Langsung,3,120.3,6,Betina,Sedang,Besar,35500,4271000,12813000,2108,179
+TRX0106,2026-05-13,PTN010,TOK003,Kabupaten Toba,Porsea,Toke,Toke,2,58.3,14,Campuran,Sedang,Sedang,30500,1778000,3556000,1650,140
+TRX0119,2026-05-14,PTN022,PDG012,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,Pedagang,1,124.3,8,Jantan,Sedang,Besar,35500,4413000,4413000,2366,189
+TRX0108,2026-05-15,PTN009,KNS010,Kabupaten Toba,Porsea,Konsumen Langsung,Konsumen Langsung,4,35.2,11,Jantan,Sedang,Kecil,35000,1232000,4928000,1638,142
+TRX0111,2026-05-17,PTN020,TOK013,Kabupaten Toba,Silaen,Toke,Toke,2,64.9,5,Betina,Sedang,Sedang,33000,2142000,4284000,2150,171
+TRX0121,2026-05-19,PTN027,TOK015,Kabupaten Toba,Balige,Toke,Toke,3,41.9,9,Betina,Gemuk,Kecil,35500,1487000,4461000,1817,145
+TRX0107,2026-05-19,PTN014,TOK008,Kabupaten Toba,Porsea,Toke,Toke,2,42.8,11,Betina,Sedang,Kecil,34500,1477000,2954000,1654,128
+TRX0103,2026-05-21,PTN006,PDG015,Kabupaten Toba,Laguboti,Pedagang,Pedagang,3,34.6,15,Campuran,Gemuk,Kecil,34500,1194000,3582000,1911,145
+TRX0124,2026-05-22,PTN025,TOK004,Kabupaten Toba,Balige,Toke,Toke,1,33.3,8,Betina,Sedang,Kecil,35000,1166000,1166000,1794,153
+TRX0123,2026-05-23,PTN029,TOK009,Kabupaten Toba,Balige,Toke,Toke,1,75.4,14,Campuran,Sedang,Sedang,34000,2564000,2564000,1775,143
+TRX0109,2026-05-24,PTN014,KNS010,Kabupaten Toba,Porsea,Konsumen Langsung,Konsumen Langsung,5,120.3,12,Jantan,Sedang,Besar,34500,4150000,20750000,1622,135
+TRX0102,2026-05-27,PTN002,KNS004,Kabupaten Toba,Laguboti,Konsumen Langsung,Konsumen Langsung,2,98.1,11,Campuran,Sedang,Besar,35500,3483000,6966000,1853,157
+TRX0113,2026-05-28,PTN019,KNS009,Kabupaten Toba,Silaen,Konsumen Langsung,Konsumen Langsung,5,58.3,12,Jantan,Sedang,Sedang,35000,2040000,10200000,2134,165
+TRX0101,2026-05-30,PTN001,KNS010,Kabupaten Toba,Laguboti,Konsumen Langsung,Konsumen Langsung,2,92.9,11,Campuran,Sedang,Besar,39000,3623000,7246000,1857,160
+TRX0114,2026-05-30,PTN015,KNS012,Kabupaten Toba,Silaen,Konsumen Langsung,Konsumen Langsung,2,73.6,11,Betina,Sedang,Sedang,35000,2576000,5152000,2122,167
+TRX0144,2026-06-02,PTN022,PDG006,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,Pedagang,3,50.3,8,Betina,Gemuk,Sedang,33500,1685000,5055000,2384,186
+TRX0130,2026-06-04,PTN004,TOK011,Kabupaten Toba,Laguboti,Toke,Toke,2,89.1,13,Jantan,Sedang,Besar,34000,3029000,6058000,1875,151
+TRX0141,2026-06-04,PTN022,TOK006,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,1,41.7,4,Jantan,Gemuk,Kecil,35000,1460000,1460000,2413,200
+TRX0139,2026-06-05,PTN016,KNS013,Kabupaten Toba,Silaen,Konsumen Langsung,Konsumen Langsung,3,106.7,12,Jantan,Sedang,Besar,38500,4108000,12324000,2146,171
+TRX0148,2026-06-06,PTN027,TOK013,Kabupaten Toba,Balige,Toke,Toke,1,60.4,8,Jantan,Sedang,Sedang,35000,2114000,2114000,1820,150
+TRX0146,2026-06-07,PTN028,KNS010,Kabupaten Toba,Balige,Konsumen Langsung,Konsumen Langsung,4,113.9,6,Betina,Sedang,Besar,35000,3986000,15944000,1788,141
+TRX0131,2026-06-07,PTN010,KNS013,Kabupaten Toba,Porsea,Konsumen Langsung,Konsumen Langsung,3,24.8,6,Jantan,Gemuk,Kecil,38500,955000,2865000,1641,132
+TRX0127,2026-06-08,PTN001,PDG005,Kabupaten Toba,Laguboti,Pedagang,Pedagang,4,64.4,18,Betina,Kurus,Sedang,34000,2190000,8760000,1904,161
+TRX0126,2026-06-09,PTN002,PDG014,Kabupaten Toba,Laguboti,Pedagang,Pedagang,5,44.5,18,Betina,Gemuk,Kecil,30000,1335000,6675000,1893,159
+TRX0140,2026-06-10,PTN020,PDG009,Kabupaten Toba,Silaen,Pedagang,Pedagang,4,70.9,8,Jantan,Sedang,Sedang,35000,2482000,9928000,2131,183
+TRX0147,2026-06-11,PTN024,PDG007,Kabupaten Toba,Balige,Pedagang,Pedagang,1,92.6,4,Jantan,Sedang,Besar,34000,3148000,3148000,1770,148
+TRX0129,2026-06-11,PTN003,TOK014,Kabupaten Toba,Laguboti,Toke,Toke,5,109.2,17,Campuran,Sedang,Besar,34000,3713000,18565000,1871,159
+TRX0145,2026-06-12,PTN022,TOK002,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,3,55.8,10,Betina,Kurus,Sedang,34500,1925000,5775000,2395,184
+TRX0136,2026-06-12,PTN019,TOK005,Kabupaten Toba,Silaen,Toke,Toke,4,108.0,17,Jantan,Sedang,Besar,37500,4050000,16200000,2163,179
+TRX0149,2026-06-13,PTN024,KNS001,Kabupaten Toba,Balige,Konsumen Langsung,Konsumen Langsung,5,34.1,15,Jantan,Sedang,Kecil,33000,1125000,5625000,1762,143
+TRX0138,2026-06-16,PTN015,TOK002,Kabupaten Toba,Silaen,Toke,Toke,3,102.2,5,Betina,Gemuk,Besar,34000,3475000,10425000,2107,167
+TRX0142,2026-06-20,PTN022,TOK014,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,2,112.4,18,Campuran,Sedang,Besar,32000,3597000,7194000,2424,192
+TRX0143,2026-06-20,PTN022,TOK004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,4,81.2,15,Campuran,Sedang,Besar,33500,2720000,10880000,2394,193
+TRX0132,2026-06-21,PTN013,TOK002,Kabupaten Toba,Porsea,Toke,Toke,2,124.9,8,Jantan,Sedang,Besar,40000,4996000,9992000,1638,144
+TRX0134,2026-06-22,PTN013,TOK003,Kabupaten Toba,Porsea,Toke,Toke,3,79.8,7,Betina,Sedang,Sedang,32500,2594000,7782000,1660,130
+TRX0137,2026-06-25,PTN016,PDG014,Kabupaten Toba,Silaen,Pedagang,Pedagang,2,112.8,6,Jantan,Sedang,Besar,36000,4061000,8122000,2124,168
+TRX0150,2026-06-26,PTN023,PDG013,Kabupaten Toba,Balige,Pedagang,Pedagang,4,124.7,11,Jantan,Sedang,Besar,36500,4552000,18208000,1788,156
+TRX0133,2026-06-28,PTN012,KNS002,Kabupaten Toba,Porsea,Konsumen Langsung,Konsumen Langsung,5,103.9,6,Jantan,Gemuk,Besar,34500,3585000,17925000,1657,131
+TRX0128,2026-06-29,PTN005,TOK003,Kabupaten Toba,Laguboti,Toke,Toke,5,110.3,8,Betina,Sedang,Besar,34500,3805000,19025000,1877,160
+TRX0135,2026-06-30,PTN008,PDG002,Kabupaten Toba,Porsea,Pedagang,Pedagang,4,122.6,14,Jantan,Sedang,Besar,36000,4414000,17656000,1639,130
+TRX0171,2026-07-02,PTN029,TOK004,Kabupaten Toba,Balige,Toke,Toke,2,46.1,18,Betina,Gemuk,Kecil,31000,1429000,2858000,1765,146
+TRX0151,2026-07-03,PTN005,KNS014,Kabupaten Toba,Laguboti,Konsumen Langsung,Konsumen Langsung,1,122.8,8,Betina,Gemuk,Besar,36000,4421000,4421000,1898,162
+TRX0164,2026-07-03,PTN021,PDG014,Kabupaten Toba,Silaen,Pedagang,Pedagang,5,67.3,13,Betina,Kurus,Sedang,34000,2288000,11440000,2139,185
+TRX0166,2026-07-04,PTN022,TOK001,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,5,39.7,14,Campuran,Sedang,Kecil,34000,1350000,6750000,2400,199
+TRX0173,2026-07-07,PTN029,KNS010,Kabupaten Toba,Balige,Konsumen Langsung,Konsumen Langsung,4,119.8,16,Jantan,Kurus,Besar,40500,4852000,19408000,1791,149
+TRX0159,2026-07-07,PTN011,KNS002,Kabupaten Toba,Porsea,Konsumen Langsung,Konsumen Langsung,5,110.4,16,Betina,Gemuk,Besar,30500,3367000,16835000,1646,138
+TRX0170,2026-07-12,PTN022,TOK002,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,1,31.8,12,Betina,Gemuk,Kecil,38000,1208000,1208000,2418,187
+TRX0152,2026-07-13,PTN004,PDG002,Kabupaten Toba,Laguboti,Pedagang,Pedagang,4,43.5,8,Jantan,Gemuk,Kecil,33000,1436000,5744000,1903,155
+TRX0175,2026-07-14,PTN028,TOK011,Kabupaten Toba,Balige,Toke,Toke,5,118.6,6,Jantan,Kurus,Besar,30500,3617000,18085000,1800,150
+TRX0167,2026-07-14,PTN022,TOK003,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,5,55.4,15,Jantan,Gemuk,Sedang,37500,2078000,10390000,2376,197
+TRX0163,2026-07-14,PTN015,TOK008,Kabupaten Toba,Silaen,Toke,Toke,2,33.8,11,Jantan,Gemuk,Kecil,38500,1301000,2602000,2180,173
+TRX0165,2026-07-15,PTN021,TOK004,Kabupaten Toba,Silaen,Toke,Toke,4,54.5,11,Jantan,Gemuk,Sedang,31500,1717000,6868000,2177,184
+TRX0155,2026-07-16,PTN006,TOK013,Kabupaten Toba,Laguboti,Toke,Toke,2,80.8,15,Jantan,Gemuk,Besar,35500,2868000,5736000,1916,152
+TRX0169,2026-07-17,PTN022,PDG015,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,Pedagang,5,122.2,10,Betina,Sedang,Besar,35000,4277000,21385000,2413,190
+TRX0172,2026-07-18,PTN023,TOK014,Kabupaten Toba,Balige,Toke,Toke,1,43.7,6,Campuran,Sedang,Kecil,34000,1486000,1486000,1803,155
+TRX0154,2026-07-18,PTN003,TOK010,Kabupaten Toba,Laguboti,Toke,Toke,2,56.4,12,Jantan,Sedang,Sedang,38000,2143000,4286000,1884,151
+TRX0156,2026-07-19,PTN014,PDG001,Kabupaten Toba,Porsea,Pedagang,Pedagang,4,63.6,18,Campuran,Sedang,Sedang,35000,2226000,8904000,1676,132
+TRX0174,2026-07-20,PTN029,TOK005,Kabupaten Toba,Balige,Toke,Toke,4,78.6,10,Jantan,Sedang,Sedang,32000,2515000,10060000,1775,144
+TRX0153,2026-07-21,PTN003,TOK013,Kabupaten Toba,Laguboti,Toke,Toke,4,117.6,16,Jantan,Sedang,Besar,36500,4292000,17168000,1929,165
+TRX0162,2026-07-22,PTN019,TOK011,Kabupaten Toba,Silaen,Toke,Toke,1,86.5,9,Jantan,Sedang,Besar,35000,3028000,3028000,2179,172
+TRX0158,2026-07-25,PTN014,TOK014,Kabupaten Toba,Porsea,Toke,Toke,5,81.1,9,Jantan,Sedang,Besar,33000,2676000,13380000,1643,140
+TRX0160,2026-07-26,PTN009,PDG009,Kabupaten Toba,Porsea,Pedagang,Pedagang,4,85.3,18,Betina,Sedang,Besar,34000,2900000,11600000,1642,134
+TRX0168,2026-07-27,PTN022,PDG009,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,Pedagang,5,122.6,13,Campuran,Kurus,Besar,36000,4414000,22070000,2422,191
+TRX0161,2026-07-28,PTN020,KNS002,Kabupaten Toba,Silaen,Konsumen Langsung,Konsumen Langsung,2,54.7,14,Jantan,Sedang,Sedang,32500,1778000,3556000,2175,176
+TRX0157,2026-07-30,PTN012,PDG002,Kabupaten Toba,Porsea,Pedagang,Pedagang,1,99.1,6,Betina,Sedang,Besar,35000,3468000,3468000,1693,141
+TRX0176,2026-08-01,PTN004,TOK005,Kabupaten Toba,Laguboti,Toke,Toke,5,73.1,11,Betina,Kurus,Sedang,31000,2266000,11330000,1904,155
+TRX0198,2026-08-02,PTN028,TOK010,Kabupaten Toba,Balige,Toke,Toke,3,45.3,15,Campuran,Gemuk,Kecil,29000,1314000,3942000,1776,147
+TRX0190,2026-08-02,PTN020,PDG011,Kabupaten Toba,Silaen,Pedagang,Pedagang,1,41.7,7,Jantan,Gemuk,Kecil,35500,1480000,1480000,2178,176
+TRX0183,2026-08-03,PTN009,PDG012,Kabupaten Toba,Porsea,Pedagang,Pedagang,3,106.3,15,Betina,Gemuk,Besar,33500,3561000,10683000,1665,140
+TRX0188,2026-08-03,PTN020,KNS011,Kabupaten Toba,Silaen,Konsumen Langsung,Konsumen Langsung,5,113.9,6,Jantan,Sedang,Besar,39000,4442000,22210000,2143,181
+TRX0184,2026-08-06,PTN009,TOK006,Kabupaten Toba,Porsea,Toke,Toke,2,48.3,17,Jantan,Sedang,Kecil,34000,1642000,3284000,1694,134
+TRX0177,2026-08-08,PTN005,PDG001,Kabupaten Toba,Laguboti,Pedagang,Pedagang,3,71.4,18,Campuran,Sedang,Sedang,34500,2463000,7389000,1927,164
+TRX0192,2026-08-08,PTN022,PDG010,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,Pedagang,4,62.2,15,Jantan,Kurus,Sedang,37500,2332000,9328000,2430,194
+TRX0194,2026-08-12,PTN022,TOK003,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,1,65.4,10,Campuran,Sedang,Sedang,33000,2158000,2158000,2405,190
+TRX0185,2026-08-14,PTN014,TOK006,Kabupaten Toba,Porsea,Toke,Toke,5,101.1,7,Campuran,Sedang,Besar,33000,3336000,16680000,1642,148
+TRX0196,2026-08-15,PTN024,TOK003,Kabupaten Toba,Balige,Toke,Toke,3,53.2,10,Betina,Gemuk,Sedang,33500,1782000,5346000,1816,148
+TRX0187,2026-08-15,PTN018,PDG007,Kabupaten Toba,Silaen,Pedagang,Pedagang,3,79.8,12,Campuran,Kurus,Sedang,33000,2633000,7899000,2134,184
+TRX0199,2026-08-17,PTN023,KNS009,Kabupaten Toba,Balige,Konsumen Langsung,Konsumen Langsung,2,86.5,12,Jantan,Gemuk,Besar,38000,3287000,6574000,1824,145
+TRX0197,2026-08-19,PTN024,TOK005,Kabupaten Toba,Balige,Toke,Toke,1,119.3,11,Jantan,Gemuk,Besar,35000,4176000,4176000,1799,148
+TRX0180,2026-08-19,PTN006,TOK006,Kabupaten Toba,Laguboti,Toke,Toke,1,87.3,5,Campuran,Sedang,Besar,39000,3405000,3405000,1924,152
+TRX0186,2026-08-20,PTN021,PDG007,Kabupaten Toba,Silaen,Pedagang,Pedagang,5,115.8,11,Betina,Kurus,Besar,35000,4053000,20265000,2177,180
+TRX0179,2026-08-21,PTN005,KNS006,Kabupaten Toba,Laguboti,Konsumen Langsung,Konsumen Langsung,3,106.0,10,Betina,Sedang,Besar,32500,3445000,10335000,1908,154
+TRX0191,2026-08-22,PTN022,KNS007,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen Langsung,Konsumen Langsung,2,51.9,9,Jantan,Sedang,Sedang,32500,1687000,3374000,2439,199
+TRX0200,2026-08-23,PTN023,TOK014,Kabupaten Toba,Balige,Toke,Toke,1,99.2,11,Campuran,Sedang,Besar,33000,3274000,3274000,1801,146
+TRX0178,2026-08-23,PTN005,PDG014,Kabupaten Toba,Laguboti,Pedagang,Pedagang,3,88.4,6,Betina,Sedang,Besar,36000,3182000,9546000,1931,164
+TRX0182,2026-08-24,PTN010,TOK013,Kabupaten Toba,Porsea,Toke,Toke,1,51.6,7,Jantan,Sedang,Sedang,31500,1625000,1625000,1662,136
+TRX0181,2026-08-30,PTN009,TOK003,Kabupaten Toba,Porsea,Toke,Toke,2,77.5,8,Campuran,Gemuk,Sedang,35500,2751000,5502000,1700,136
+TRX0189,2026-08-30,PTN021,TOK009,Kabupaten Toba,Silaen,Toke,Toke,4,41.1,8,Jantan,Kurus,Kecil,33000,1356000,5424000,2175,177
+TRX0193,2026-08-31,PTN022,TOK004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,2,76.4,14,Jantan,Sedang,Sedang,31000,2368000,4736000,2428,190
+TRX0195,2026-08-31,PTN022,TOK010,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,3,117.3,5,Betina,Gemuk,Besar,37000,4340000,13020000,2388,195
+TRX0219,2026-09-01,PTN022,TOK006,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,4,98.1,14,Betina,Sedang,Besar,33500,3286000,13144000,2381,206
+TRX0225,2026-09-04,PTN026,TOK013,Kabupaten Toba,Balige,Toke,Toke,5,47.0,10,Betina,Sedang,Kecil,33500,1574000,7870000,1848,151
+TRX0210,2026-09-06,PTN008,TOK002,Kabupaten Toba,Porsea,Toke,Toke,1,31.2,5,Campuran,Kurus,Kecil,34000,1061000,1061000,1686,150
+TRX0220,2026-09-06,PTN022,PDG003,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,Pedagang,2,88.8,8,Betina,Sedang,Besar,36500,3241000,6482000,2408,206
+TRX0214,2026-09-09,PTN016,PDG005,Kabupaten Toba,Silaen,Pedagang,Pedagang,2,86.8,12,Betina,Sedang,Besar,35500,3081000,6162000,2152,184
+TRX0212,2026-09-11,PTN015,TOK003,Kabupaten Toba,Silaen,Toke,Toke,3,50.3,15,Jantan,Sedang,Sedang,35500,1786000,5358000,2177,178
+TRX0203,2026-09-12,PTN003,PDG010,Kabupaten Toba,Laguboti,Pedagang,Pedagang,3,123.6,7,Jantan,Gemuk,Besar,35500,4388000,13164000,1885,161
+TRX0221,2026-09-16,PTN026,PDG013,Kabupaten Toba,Balige,Pedagang,Pedagang,2,46.6,18,Jantan,Sedang,Kecil,35500,1654000,3308000,1824,155
+TRX0215,2026-09-19,PTN019,PDG010,Kabupaten Toba,Silaen,Pedagang,Pedagang,1,69.1,4,Jantan,Sedang,Sedang,33000,2280000,2280000,2158,187
+TRX0224,2026-09-20,PTN026,PDG003,Kabupaten Toba,Balige,Pedagang,Pedagang,3,88.3,10,Betina,Sedang,Besar,33500,2958000,8874000,1807,154
+TRX0208,2026-09-22,PTN010,PDG012,Kabupaten Toba,Porsea,Pedagang,Pedagang,5,72.1,11,Betina,Sedang,Sedang,37000,2668000,13340000,1650,151
+TRX0222,2026-09-23,PTN029,KNS002,Kabupaten Toba,Balige,Konsumen Langsung,Konsumen Langsung,3,88.5,14,Campuran,Sedang,Besar,37000,3274000,9822000,1840,157
+TRX0202,2026-09-23,PTN002,PDG008,Kabupaten Toba,Laguboti,Pedagang,Pedagang,4,104.3,6,Campuran,Sedang,Besar,35500,3703000,14812000,1890,169
+TRX0207,2026-09-23,PTN014,TOK009,Kabupaten Toba,Porsea,Toke,Toke,3,102.7,15,Jantan,Kurus,Besar,31500,3235000,9705000,1666,143
+TRX0216,2026-09-23,PTN022,TOK013,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,5,79.1,4,Betina,Sedang,Sedang,37000,2927000,14635000,2432,202
+TRX0211,2026-09-23,PTN019,PDG001,Kabupaten Toba,Silaen,Pedagang,Pedagang,4,113.1,8,Betina,Sedang,Besar,34000,3845000,15380000,2174,184
+TRX0204,2026-09-24,PTN005,TOK015,Kabupaten Toba,Laguboti,Toke,Toke,3,54.4,17,Betina,Sedang,Sedang,36500,1986000,5958000,1899,164
+TRX0223,2026-09-25,PTN029,TOK007,Kabupaten Toba,Balige,Toke,Toke,2,123.5,18,Campuran,Gemuk,Besar,34000,4199000,8398000,1781,151
+TRX0206,2026-09-26,PTN013,TOK006,Kabupaten Toba,Porsea,Toke,Toke,3,29.1,18,Betina,Sedang,Kecil,31000,902000,2706000,1664,148
+TRX0209,2026-09-26,PTN013,TOK015,Kabupaten Toba,Porsea,Toke,Toke,3,38.2,7,Campuran,Gemuk,Kecil,32500,1242000,3726000,1718,150
+TRX0217,2026-09-28,PTN022,PDG015,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,Pedagang,3,84.8,18,Jantan,Sedang,Besar,30000,2544000,7632000,2431,198
+TRX0218,2026-09-28,PTN022,PDG009,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,Pedagang,3,121.2,11,Jantan,Sedang,Besar,31500,3818000,11454000,2410,199
+TRX0205,2026-09-29,PTN006,TOK007,Kabupaten Toba,Laguboti,Toke,Toke,2,95.9,8,Betina,Kurus,Besar,35500,3404000,6808000,1919,166
+TRX0213,2026-09-29,PTN019,KNS014,Kabupaten Toba,Silaen,Konsumen Langsung,Konsumen Langsung,1,101.3,7,Jantan,Sedang,Besar,34500,3495000,3495000,2150,174
+TRX0201,2026-09-30,PTN002,PDG011,Kabupaten Toba,Laguboti,Pedagang,Pedagang,3,82.8,16,Betina,Gemuk,Besar,38000,3146000,9438000,1907,166
+TRX0248,2026-10-01,PTN026,TOK004,Kabupaten Toba,Balige,Toke,Toke,4,42.3,14,Betina,Sedang,Kecil,36000,1523000,6092000,1815,153
+TRX0241,2026-10-01,PTN022,TOK006,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,3,63.8,15,Jantan,Sedang,Sedang,33000,2105000,6315000,2444,194
+TRX0242,2026-10-01,PTN022,PDG012,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,Pedagang,2,66.5,15,Betina,Gemuk,Sedang,36000,2394000,4788000,2394,208
+TRX0250,2026-10-02,PTN026,PDG002,Kabupaten Toba,Balige,Pedagang,Pedagang,5,99.5,7,Jantan,Gemuk,Besar,34000,3383000,16915000,1803,158
+TRX0226,2026-10-04,PTN002,PDG014,Kabupaten Toba,Laguboti,Pedagang,Pedagang,2,30.6,4,Betina,Kurus,Kecil,37500,1148000,2296000,1890,156
+TRX0227,2026-10-05,PTN002,PDG007,Kabupaten Toba,Laguboti,Pedagang,Pedagang,4,31.3,10,Campuran,Gemuk,Kecil,35500,1111000,4444000,1925,158
+TRX0247,2026-10-06,PTN026,TOK007,Kabupaten Toba,Balige,Toke,Toke,5,63.4,8,Campuran,Sedang,Sedang,35500,2251000,11255000,1824,151
+TRX0249,2026-10-10,PTN028,TOK010,Kabupaten Toba,Balige,Toke,Toke,2,110.1,4,Jantan,Gemuk,Besar,31500,3468000,6936000,1827,160
+TRX0230,2026-10-11,PTN004,PDG004,Kabupaten Toba,Laguboti,Pedagang,Pedagang,4,102.4,11,Betina,Kurus,Besar,33500,3430000,13720000,1944,165
+TRX0245,2026-10-11,PTN022,TOK003,Kabupaten Tapanuli Utara,Siborong-borong,Toke,Toke,5,72.0,4,Jantan,Gemuk,Sedang,35000,2520000,12600000,2396,205
+TRX0232,2026-10-14,PTN009,KNS008,Kabupaten Toba,Porsea,Konsumen Langsung,Konsumen Langsung,1,117.4,11,Jantan,Gemuk,Besar,34500,4050000,4050000,1724,141
+TRX0244,2026-10-14,PTN022,PDG009,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,Pedagang,1,58.0,5,Jantan,Sedang,Sedang,38000,2204000,2204000,2457,200
+TRX0246,2026-10-16,PTN026,TOK007,Kabupaten Toba,Balige,Toke,Toke,1,74.7,17,Campuran,Sedang,Sedang,34000,2540000,2540000,1838,162
+TRX0229,2026-10-16,PTN007,TOK008,Kabupaten Toba,Laguboti,Toke,Toke,4,46.7,9,Jantan,Sedang,Kecil,33000,1541000,6164000,1912,155
+TRX0234,2026-10-16,PTN009,PDG011,Kabupaten Toba,Porsea,Pedagang,Pedagang,1,97.7,6,Betina,Sedang,Besar,32000,3126000,3126000,1717,153
+TRX0238,2026-10-16,PTN017,KNS011,Kabupaten Toba,Silaen,Konsumen Langsung,Konsumen Langsung,3,109.1,4,Campuran,Sedang,Besar,34500,3764000,11292000,2168,181
+TRX0228,2026-10-19,PTN007,PDG011,Kabupaten Toba,Laguboti,Pedagang,Pedagang,1,44.5,16,Betina,Sedang,Kecil,32500,1446000,1446000,1933,169
+TRX0231,2026-10-19,PTN009,TOK001,Kabupaten Toba,Porsea,Toke,Toke,5,69.9,7,Jantan,Sedang,Sedang,31500,2202000,11010000,1697,153
+TRX0243,2026-10-19,PTN022,PDG014,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,Pedagang,2,103.5,11,Campuran,Gemuk,Besar,34500,3571000,7142000,2431,198
+TRX0240,2026-10-22,PTN017,PDG005,Kabupaten Toba,Silaen,Pedagang,Pedagang,2,27.2,14,Jantan,Sedang,Kecil,31000,843000,1686000,2180,182
+TRX0239,2026-10-28,PTN016,PDG003,Kabupaten Toba,Silaen,Pedagang,Pedagang,2,93.4,6,Jantan,Sedang,Besar,35000,3269000,6538000,2151,182
+TRX0233,2026-10-29,PTN009,KNS009,Kabupaten Toba,Porsea,Konsumen Langsung,Konsumen Langsung,4,109.8,5,Betina,Sedang,Besar,34000,3733000,14932000,1702,147
+TRX0236,2026-10-30,PTN021,TOK003,Kabupaten Toba,Silaen,Toke,Toke,5,48.4,12,Campuran,Sedang,Kecil,31500,1525000,7625000,2180,185
+TRX0235,2026-10-31,PTN008,PDG006,Kabupaten Toba,Porsea,Pedagang,Pedagang,5,46.2,6,Betina,Gemuk,Kecil,37500,1732000,8660000,1663,141
+TRX0237,2026-10-31,PTN018,TOK002,Kabupaten Toba,Silaen,Toke,Toke,4,58.3,14,Jantan,Sedang,Sedang,34500,2011000,8044000,2146,179

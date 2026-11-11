@@ -1,6 +1,6 @@
 # FarmScope – Pig Farming Data Intelligence
 
-Dashboard web Flask untuk analisis transaksi, harga, populasi, produksi, kualitas data, dan eksperimen prediksi harga babi di Kecamatan Silaen.
+Dashboard web Flask untuk analisis transaksi, harga, populasi, produksi, kualitas data, dan eksperimen prediksi harga babi lintas kecamatan di Kabupaten Toba.
 
 ## Menjalankan lokal
 
@@ -13,7 +13,7 @@ python app.py
 
 Buka `http://127.0.0.1:5000` di browser.
 
-Dataset utama berada di `dataset_farmscope_150_transaksi.csv` dan tidak diubah oleh aplikasi. Model Random Forest dibuat saat endpoint metrik/prediksi pertama kali dipanggil dan disimpan di `models/price_model.pkl`.
+Dataset utama berada di `data_transaksi_farmscope_revisi.csv` dan tidak diubah oleh aplikasi. Dataset ini berisi 250 transaksi dari Laguboti, Balige, Silaen, Siborong-borong, dan Porsea, dengan jalur Toke, Pedagang, dan Konsumen Langsung. Dataset baru dapat menggunakan `kecamatan` dan `jalur_penjualan` sebagai dimensi penelitian; aplikasi juga masih dapat membaca kolom lama melalui alias kompatibilitas. Model Random Forest dibuat saat endpoint metrik/prediksi pertama kali dipanggil dan disimpan di `models/price_model.pkl`.
 
 ## Mengganti dataset melalui website
 
@@ -39,4 +39,4 @@ waitress-serve --listen=0.0.0.0:8000 app:app
 
 Jika hosting menggunakan Gunicorn, gunakan `gunicorn app:app`. Jangan gunakan mode `debug` di production; ubah blok `app.run(debug=True)` menjadi `app.run()` bila menjalankan langsung di server.
 
-Model hanya merupakan prototipe eksperimen dengan time-split. Dataset 150 transaksi selama 10 bulan belum cukup untuk menyimpulkan kemampuan generalisasi harga lapangan atau tren jangka panjang.
+Model hanya merupakan prototipe eksperimen dengan time-split dan tidak menggunakan ID transaksi, ID peternak, atau ID pembeli sebagai prediktor. Dataset lama yang hanya memiliki satu kecamatan atau belum memiliki `jalur_penjualan` akan menampilkan “Belum tersedia”, bukan membuat data historis baru. Hasil belum cukup untuk menyimpulkan kemampuan generalisasi harga lapangan atau tren jangka panjang.

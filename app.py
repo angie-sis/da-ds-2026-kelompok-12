@@ -2,7 +2,7 @@ from pathlib import Path
 from flask import Flask, jsonify, render_template, request, send_file
 import pandas as pd
 from services.data_service import filtered, load_data, prepare_data, records, save_active_data
-from services.analytics_service import animal_categories, market, population_production, price_trends, quality, summary
+from services.analytics_service import animal_categories, quality, price_trends, regional, sales_channels, summary
 from services.prediction_service import MODEL_PATH, predict, train
 
 app = Flask(__name__)
@@ -19,8 +19,11 @@ def api_summary(): return jsonify(summary(DATA, request.args))
 @app.get("/api/price-trends")
 def api_price_trends(): return jsonify(price_trends(DATA, request.args))
 
-@app.get("/api/population-production")
-def api_population(): return jsonify(population_production(DATA))
+@app.get("/api/regional-analysis")
+def api_regional(): return jsonify(regional(DATA, request.args))
+
+@app.get("/api/sales-channels")
+def api_sales_channels(): return jsonify(sales_channels(DATA, request.args))
 
 @app.get("/api/sales")
 def api_sales():
@@ -31,7 +34,7 @@ def api_sales():
 def api_categories(): return jsonify(animal_categories(DATA, request.args))
 
 @app.get("/api/market-tokes")
-def api_market(): return jsonify(market(DATA, request.args))
+def api_market(): return jsonify(sales_channels(DATA, request.args))
 
 @app.get("/api/data-quality")
 def api_quality(): return jsonify(quality(DATA))
@@ -64,15 +67,23 @@ def api_metrics(): return jsonify(train(DATA))
 @app.post("/api/predict")
 def api_predict():
     payload = request.get_json(silent=True) or {}
-    required = ("berat_kg", "umur_bulan", "jenis_kelamin", "kondisi_tubuh", "kategori_berat", "id_toke")
+    required = ("tanggal_jual", "kecamatan", "jalur_penjualan", "berat_rata_rata_kg",
+                "umur_rata_rata_bulan", "jenis_kelamin_dominan", "kondisi_tubuh_dominan")
     missing = [key for key in required if payload.get(key) in (None, "")]
     if missing:
         return jsonify({"error": "Input wajib: " + ", ".join(missing)}), 400
     try:
-        payload["berat_kg"], payload["umur_bulan"] = float(payload["berat_kg"]), float(payload["umur_bulan"])
-        if payload["berat_kg"] <= 0 or payload["umur_bulan"] <= 0:
+        payload["berat_rata_rata_kg"] = float(payload["berat_rata_rata_kg"])
+        payload["umur_rata_rata_bulan"] = float(payload["umur_rata_rata_bulan"])
+        region_data = DATA[DATA["kecamatan"].astype(str) == str(payload["kecamatan"])]
+        if region_data.empty:
+            return jsonify({"error": "Kecamatan belum memiliki data."}), 400
+        payload["populasi_babi_kecamatan_ekor"] = float(region_data["populasi_babi_kecamatan_ekor"].median())
+        payload["produksi_babi_bulanan_kecamatan_ekor"] = float(region_data["produksi_babi_bulanan_kecamatan_ekor"].median())
+        if payload["berat_rata_rata_kg"] <= 0 or payload["umur_rata_rata_bulan"] <= 0:
             raise ValueError("Berat dan umur harus lebih besar dari nol.")
-        return jsonify({"prediksi_harga_per_kg": round(predict(payload, DATA))})
+        price = round(predict(payload, DATA))
+        return jsonify({"prediksi_harga_per_kg": price, "estimasi_per_ekor": round(price * payload["berat_rata_rata_kg"])})
     except (TypeError, ValueError) as error:
         return jsonify({"error": str(error)}), 400
 
