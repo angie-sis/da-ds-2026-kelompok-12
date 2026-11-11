@@ -1,10 +1,12 @@
 from pathlib import Path
 from flask import Flask, jsonify, render_template, request, send_file
-from services.data_service import filtered, load_data, records
+import pandas as pd
+from services.data_service import filtered, load_data, prepare_data, records, save_active_data
 from services.analytics_service import animal_categories, market, population_production, price_trends, quality, summary
-from services.prediction_service import predict, train
+from services.prediction_service import MODEL_PATH, predict, train
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 DATA = load_data()
 
 @app.get("/")
@@ -33,6 +35,28 @@ def api_market(): return jsonify(market(DATA, request.args))
 
 @app.get("/api/data-quality")
 def api_quality(): return jsonify(quality(DATA))
+
+@app.get("/api/dataset-info")
+def api_dataset_info():
+    return jsonify({"rows": len(DATA), "source": "Dataset aktif" if (Path(app.root_path) / "data" / "active_dataset.csv").exists() else "Dataset awal"})
+
+@app.post("/api/upload")
+def api_upload():
+    global DATA
+    upload = request.files.get("file")
+    if upload is None or not upload.filename:
+        return jsonify({"error": "Pilih file CSV terlebih dahulu."}), 400
+    if not upload.filename.lower().endswith(".csv"):
+        return jsonify({"error": "Format file harus CSV."}), 400
+    try:
+        candidate = prepare_data(pd.read_csv(upload.stream))
+        save_active_data(candidate)
+        DATA = candidate
+        if MODEL_PATH.exists():
+            MODEL_PATH.unlink()
+        return jsonify({"message": "Dataset berhasil diaktifkan.", "rows": len(DATA)})
+    except (ValueError, UnicodeDecodeError, pd.errors.ParserError) as error:
+        return jsonify({"error": str(error)}), 400
 
 @app.get("/api/prediction-metrics")
 def api_metrics(): return jsonify(train(DATA))

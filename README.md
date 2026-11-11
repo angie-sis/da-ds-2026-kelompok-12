@@ -15,6 +15,12 @@ Buka `http://127.0.0.1:5000` di browser.
 
 Dataset utama berada di `dataset_farmscope_150_transaksi.csv` dan tidak diubah oleh aplikasi. Model Random Forest dibuat saat endpoint metrik/prediksi pertama kali dipanggil dan disimpan di `models/price_model.pkl`.
 
+## Mengganti dataset melalui website
+
+Buka menu **Kualitas Data**, pilih file CSV, lalu klik **Upload & gunakan data**. File harus memiliki seluruh kolom dataset FarmScope, `id_transaksi` harus unik, tanggal harus valid, dan nilai berat serta harga harus lebih besar dari nol. Dataset yang lolos validasi disimpan sebagai `data/active_dataset.csv`; dataset awal tetap tidak berubah. Semua grafik, KPI, tabel, ekspor, dan model berikutnya langsung menggunakan dataset aktif.
+
+Jika upload gagal, data aktif sebelumnya tetap digunakan. Model prediksi lama dihapus otomatis setelah upload berhasil agar dilatih ulang dengan dataset baru.
+
 ## Struktur
 
 - `app.py`: Flask routes dan REST API.
