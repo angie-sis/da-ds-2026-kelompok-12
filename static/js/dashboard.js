@@ -14,9 +14,29 @@ async function api(url, options) {
   if (!response.ok) throw Error(data.error || 'Permintaan gagal');
   return data;
 }
+Chart.register({
+  id: 'valueLabels',
+  afterDatasetsDraw(chartInstance) {
+    if (chartInstance.canvas.id !== 'regionalBar') return;
+    const context = chartInstance.ctx;
+    context.save();
+    context.font = '700 11px Inter, sans-serif';
+    context.textAlign = 'center';
+    context.textBaseline = 'bottom';
+    context.fillStyle = '#263b38';
+    chartInstance.data.datasets.forEach((dataset, datasetIndex) => {
+      const meta = chartInstance.getDatasetMeta(datasetIndex);
+      meta.data.forEach((element, index) => {
+        const value = dataset.data[index];
+        if (value !== null) context.fillText('Rp ' + fmt(value), element.x, element.y - 7);
+      });
+    });
+    context.restore();
+  }
+});
 function chart(id, type, labels, datasets) {
   if (charts[id]) charts[id].destroy();
-  charts[id] = new Chart($(id), {type, data: {labels, datasets}, options: {responsive: true, plugins: {legend: {position: 'bottom'}}, scales: type === 'doughnut' ? {} : {y: {ticks: {callback: value => fmt(value)}}}}});
+  charts[id] = new Chart($(id), {type, data: {labels, datasets}, options: {responsive: true, plugins: {legend: {position: 'bottom'}, valueLabels: {}}, scales: type === 'doughnut' ? {} : {y: {ticks: {callback: value => fmt(value)}}}}});
 }
 function table(id, heads, rows) {
   $(id).innerHTML = `<thead><tr>${heads.map(head => `<th>${head}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(value => `<td>${value ?? '-'}</td>`).join('')}</tr>`).join('')}</tbody>`;
@@ -51,15 +71,157 @@ function renderSales() {
   $('pagination').innerHTML = `<button class="btn btn-sm btn-light" ${salesPage === 1 ? 'disabled' : ''} onclick="salesPage--;renderSales()">Sebelumnya</button> <span class="mx-2">Halaman ${salesPage}</span><button class="btn btn-sm btn-light" ${start + 25 >= rows.length ? 'disabled' : ''} onclick="salesPage++;renderSales()">Berikutnya</button>`;
 }
 async function sales() { salesRows = (await api('/api/sales?' + params())).rows; salesPage = 1; renderSales(); }
-async function categories() { const data = await api('/api/animal-categories?' + params()); chart('catBar', 'bar', data.labels, [{label: 'Jumlah', data: data.jumlah, backgroundColor: '#0d9488'}, {label: 'Rata-rata harga/kg', data: data.rata_harga, backgroundColor: '#f59e0b'}]); chart('gender', 'doughnut', Object.keys(data.gender), [{data: Object.values(data.gender), backgroundColor: colors}]); }
+function drawHeatmap(data) {
+  const nameA = data.region_a || 'Wilayah A';
+  const nameB = data.region_b || 'Wilayah B';
+  let html = '<div></div>' +
+    `<div class="heatmap-header heatmap-a">${nameA}</div><div class="heatmap-header heatmap-b">${nameB}</div>`;
+  data.heatmap.forEach(row => {
+    html += `<div class="heatmap-label">${row.category}</div>`;
+    [row.A, row.B].forEach((value, index) => {
+      if (value === null) {
+        html += '<div class="heatmap-cell" style="background:#eef2f1;color:#697873">Data tidak tersedia</div>';
+      } else {
+        const rowValues = [row.A, row.B].filter(item => item !== null);
+        const rowMin = Math.min(...rowValues);
+        const rowMax = Math.max(...rowValues);
+        const ratio = rowMax === rowMin ? 0.5 : (value - rowMin) / (rowMax - rowMin);
+        const style = index === 0
+          ? `background:rgb(${Math.round(219 - ratio * 55)},${Math.round(234 - ratio * 92)},${Math.round(254 - ratio * 35)});color:#172554`
+          : `background:rgb(${Math.round(254 - ratio * 15)},${Math.round(237 - ratio * 77)},${Math.round(213 - ratio * 91)});color:#7c2d12`;
+        html += `<div class="heatmap-cell" style="${style}">Rp ${fmt(value)}<small>${index === 0 ? nameA : nameB}</small></div>`;
+      }
+    });
+  });
+  $('regionalHeatmap').innerHTML = html;
+}
+
+function drawBoxplot(data) {
+  const svg = $('regionalBoxplot');
+  const ns = 'http://www.w3.org/2000/svg';
+  const create = (tag, attributes, text) => {
+    const element = document.createElementNS(ns, tag);
+    Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+    if (text !== undefined) element.textContent = text;
+    return element;
+  };
+  svg.replaceChildren();
+
+  const allValues = data.boxplot.flatMap(row => row.A_values.concat(row.B_values));
+  if (!allValues.length) {
+    svg.appendChild(create('text', {x: 360, y: 165, 'text-anchor': 'middle', fill: '#697873', 'font-size': 14}, 'Data tidak tersedia'));
+    return;
+  }
+  const rawMin = Math.min(...allValues);
+  const rawMax = Math.max(...allValues);
+  const padding = (rawMax - rawMin) * 0.08 || 1000;
+  const min = rawMin - padding;
+  const max = rawMax + padding;
+  const left = 90, right = 680, top = 45, bottom = 270;
+  const xScale = value => left + ((value - min) / (max - min)) * (right - left);
+
+  svg.appendChild(create('line', {x1: left, y1: bottom, x2: right, y2: bottom, stroke: '#dfe9e6'}));
+  for (let i = 0; i <= 4; i++) {
+    const value = min + (max - min) * i / 4;
+    const x = xScale(value);
+    svg.appendChild(create('line', {x1: x, y1: bottom, x2: x, y2: bottom + 6, stroke: '#9bb1ac'}));
+    svg.appendChild(create('text', {x, y: bottom + 22, 'text-anchor': 'middle', fill: '#71807d', 'font-size': 10}, 'Rp ' + (value / 1000).toFixed(1) + 'k'));
+  }
+
+  const colors = ['#2563eb', '#f97316'];
+  data.boxplot.forEach((row, categoryIndex) => {
+    const y = 95 + categoryIndex * 78;
+    svg.appendChild(create('text', {x: 12, y: y + 8, fill: '#263b38', 'font-size': 12, 'font-weight': 700}, row.category));
+    ['A', 'B'].forEach((side, sideIndex) => {
+      const stats = row[side];
+      if (!stats) {
+        svg.appendChild(create('text', {x: 360, y: y - 16 + sideIndex * 24, 'text-anchor': 'middle', fill: '#697873', 'font-size': 10}, `${side === 'A' ? data.region_a : data.region_b}: Data tidak tersedia`));
+        return;
+      }
+      const boxY = y - 16 + sideIndex * 24;
+      const height = 18;
+      const q1 = xScale(stats.q1), median = xScale(stats.median), q3 = xScale(stats.q3);
+      const minimum = xScale(stats.minimum), maximum = xScale(stats.maximum);
+      const color = colors[sideIndex];
+      svg.appendChild(create('line', {x1: minimum, y1: boxY + height / 2, x2: q1, y2: boxY + height / 2, stroke: color, 'stroke-width': 2}));
+      svg.appendChild(create('line', {x1: q3, y1: boxY + height / 2, x2: maximum, y2: boxY + height / 2, stroke: color, 'stroke-width': 2}));
+      svg.appendChild(create('line', {x1: minimum, y1: boxY + 4, x2: minimum, y2: boxY + height - 4, stroke: color, 'stroke-width': 2}));
+      svg.appendChild(create('line', {x1: maximum, y1: boxY + 4, x2: maximum, y2: boxY + height - 4, stroke: color, 'stroke-width': 2}));
+      svg.appendChild(create('rect', {x: q1, y: boxY, width: Math.max(q3 - q1, 2), height, fill: color, 'fill-opacity': .72, stroke: color, 'stroke-width': 2}));
+      svg.appendChild(create('line', {x1: median, y1: boxY, x2: median, y2: boxY + height, stroke: '#111827', 'stroke-width': 2}));
+      stats.outliers.forEach(value => svg.appendChild(create('circle', {cx: xScale(value), cy: boxY + height / 2, r: 4, fill: '#ef6b6b', stroke: '#fff', 'stroke-width': 1})));
+    });
+  });
+
+  svg.appendChild(create('circle', {cx: left, cy: 315, r: 5, fill: '#2563eb'}));
+  svg.appendChild(create('text', {x: left + 10, y: 319, fill: '#71807d', 'font-size': 11}, data.region_a));
+  svg.appendChild(create('circle', {cx: 245, cy: 315, r: 5, fill: '#f97316'}));
+  svg.appendChild(create('text', {x: 255, y: 319, fill: '#71807d', 'font-size': 11}, data.region_b));
+  svg.appendChild(create('circle', {cx: 390, cy: 315, r: 4, fill: '#ef6b6b'}));
+  svg.appendChild(create('text', {x: 400, y: 319, fill: '#71807d', 'font-size': 11}, 'Outlier'));
+}
+
+async function categories() {
+  const regionA = $('regionA').value;
+  const regionB = $('regionB').value;
+  if (!regionA || !regionB) return;
+  const query = new URLSearchParams({region_a: regionA, region_b: regionB});
+  if ($('comparisonChannel').value) query.set('sales_channel', $('comparisonChannel').value);
+  const data = await api('/api/regional-comparison?' + query);
+
+  const overall = data.overall;
+  $('comparisonSummary').innerHTML = [
+    ['Rata-rata ' + regionA, overall.A.average === null ? 'Data tidak tersedia' : money(overall.A.average)],
+    ['Rata-rata ' + regionB, overall.B.average === null ? 'Data tidak tersedia' : money(overall.B.average)],
+    ['Selisih harga', overall.difference === null ? 'Data tidak tersedia' : money(overall.difference)],
+    ['Perbedaan', overall.percentage === null ? 'Data tidak tersedia' : overall.percentage.toFixed(1) + '%'],
+    ['Wilayah tertinggi', overall.higher],
+    ['Jumlah transaksi', `${fmt(overall.A.transactions)} / ${fmt(overall.B.transactions)}`]
+  ].map(item => `<div class="comparison-card"><small>${item[0]}</small><strong>${item[1]}</strong></div>`).join('');
+
+  $('comparisonWarning').classList.add('d-none');
+  $('comparisonWarning').innerHTML = '';
+
+  chart('regionalBar', 'bar', data.categories, [
+    {label: regionA, data: data.categories.map(category => data.category_comparison[category].A.average), backgroundColor: '#2563eb', borderRadius: 6, borderSkipped: false, transactions: data.categories.map(category => data.category_comparison[category].A.transactions)},
+    {label: regionB, data: data.categories.map(category => data.category_comparison[category].B.average), backgroundColor: '#f97316', borderRadius: 6, borderSkipped: false, transactions: data.categories.map(category => data.category_comparison[category].B.transactions)}
+  ]);
+  if (charts.regionalBar) {
+    charts.regionalBar.options.plugins.tooltip = {
+      callbacks: {
+        title(items) {
+          return `${items[0].dataset.label} - ${items[0].label}`;
+        },
+        label(item) {
+          const category = item.label;
+          const count = item.dataset.transactions[item.dataIndex];
+          return item.raw === null ? 'Data tidak tersedia' : `Rata-rata: ${money(item.raw)} | ${count} transaksi`;
+        }
+      }
+    };
+    charts.regionalBar.update();
+  }
+  drawHeatmap(data);
+  drawBoxplot(data);
+  $('categorySummary').innerHTML = data.categories.map(category => {
+    const item = data.category_comparison[category];
+    const aValue = item.A.average === null ? 'Data tidak tersedia' : money(item.A.average);
+    const bValue = item.B.average === null ? 'Data tidak tersedia' : money(item.B.average);
+    return `<div class="category-card"><h4>${category}</h4><div class="category-price"><span>${regionA}</span><b>${aValue}</b></div><div class="category-price"><span>${regionB}</span><b>${bValue}</b></div><div class="category-higher">${item.higher === 'Data tidak tersedia' ? 'Data tidak tersedia' : item.higher === 'Sama' ? 'Harga sama' : 'Lebih tinggi: ' + item.higher}</div></div>`;
+  }).join('');
+}
 async function market() { const data = await api('/api/sales-channels?' + params()); chart('marketChart', 'bar', data.map(row => row.jalur_penjualan), [{label: 'Rata-rata harga/kg', data: data.map(row => row.harga_rata_rata), backgroundColor: '#0d9488'}, {label: 'Transaksi', data: data.map(row => row.transaksi), backgroundColor: '#f59e0b'}]); table('marketTable', ['Jalur penjualan', 'Transaksi', 'Babi terjual', 'Rata-rata/kg'], data.map(row => [row.jalur_penjualan, row.transaksi, row.jumlah_babi, money(row.harga_rata_rata)])); }
 async function quality() { const data = await api('/api/data-quality'); $('qualityCards').innerHTML = [['Total baris', data.total_baris], ['Total temuan', data.total_masalah], ['Jalur tersedia', data.channel_available]].map(item => `<div class="quality-card"><div class="kpi-value">${fmt(item[1])}</div>${item[0]}</div>`).join(''); table('qualityTable', ['Pemeriksaan', 'Jumlah', 'Status'], data.checks.map(row => [row.nama, row.jumlah, `<span class="${row.jumlah ? 'status-check' : 'status-valid'}">${row.status}</span>`])); }
 async function prediction() { const data = await api('/api/prediction-metrics'); $('metrics').innerHTML = Object.entries(data.models).map(([name, model]) => `<div class="metric-row"><div class="metric"><small>${name}</small><b>MAE ${money(model.mae)}</b></div><div class="metric"><small>RMSE</small><b>${money(model.rmse)}</b></div><div class="metric"><small>R²</small><b>${model.r2}</b></div></div>`).join('') + `<small>${data.warning}</small>`; const model = data.models[data.model_used]; chart('modelChart', 'line', model.actual.map((_, index) => index + 1), [{label: 'Aktual', data: model.actual, borderColor: '#0d9488'}, {label: 'Prediksi', data: model.predicted, borderColor: '#f59e0b'}]); }
 async function load(page) { try { if (page === 'overview') await overview(); if (page === 'trends') await trends(); if (page === 'population') await population(); if (page === 'sales') await sales(); if (page === 'categories') await categories(); if (page === 'market') await market(); if (page === 'quality') await quality(); if (page === 'prediction') await prediction(); } catch (error) { $('error').textContent = error.message; $('error').className = 'alert alert-danger'; } }
-function navigate(page) { document.querySelectorAll('.page').forEach(element => element.classList.toggle('active', element.id === page)); document.querySelectorAll('nav a').forEach(element => element.classList.toggle('active', element.dataset.page === page)); $('title').textContent = document.querySelector(`nav a[data-page="${page}"]`).textContent.trim(); $('error').className = 'alert d-none'; load(page); }
+function navigate(page) { document.querySelectorAll('.page').forEach(element => element.classList.toggle('active', element.id === page)); document.querySelectorAll('nav a').forEach(element => element.classList.toggle('active', element.dataset.page === page)); $('title').textContent = document.querySelector(`nav a[data-page="${page}"]`).textContent.trim(); $('pageHeader').classList.toggle('d-none', page === 'categories'); $('globalFilters').classList.toggle('d-none', page === 'categories'); $('error').className = 'alert d-none'; load(page); }
 document.querySelectorAll('nav a').forEach(anchor => anchor.onclick = () => navigate(anchor.dataset.page));
 ['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => $(id).onchange = () => load(document.querySelector('.page.active').id));
-$('reset').onclick = () => { ['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => $(id).value = ''); load('overview'); };
+$('reset').onclick = () => {
+  ['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => $(id).value = '');
+  if ($('comparisonChannel')) $('comparisonChannel').value = '';
+  load(document.querySelector('.page.active').id);
+};
 $('search').oninput = renderSales; $('menu').onclick = () => document.querySelector('.sidebar').classList.toggle('open');
 $('predictForm').onsubmit = async event => { event.preventDefault(); try { const data = await api('/api/predict', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(Object.fromEntries(new FormData(event.target)))}); $('predictionResult').innerHTML = `<div class="prediction-result">Estimasi harga/kg<br>${money(data.prediksi_harga_per_kg)}<small class="d-block">Estimasi per ekor: ${money(data.estimasi_per_ekor)}</small></div>`; } catch (error) { $('predictionResult').innerHTML = `<div class="alert alert-danger">${error.message}</div>`; } };
 async function loadOptions() {
@@ -69,10 +231,36 @@ async function loadOptions() {
   regions.forEach(value => {
     $('kecamatan').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
     $('predictionKecamatan').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
+    $('regionA').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
+    $('regionB').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
   });
   channels.forEach(value => {
     $('jalur_penjualan').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
     $('predictionJalur').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
+    $('comparisonChannel').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
   });
+  if (regions.length > 1) {
+    $('regionA').value = regions.find(value => value === 'Silaen') || regions[0];
+    $('regionB').value = regions.find(value => value === 'Laguboti') || regions.find(value => value !== $('regionA').value) || regions[1];
+  }
+  $('regionA').onchange = () => {
+    if ($('regionA').value === $('regionB').value) {
+      $('regionB').value = [...$('regionB').options].map(option => option.value).find(value => value && value !== $('regionA').value) || '';
+    }
+    categories();
+  };
+  $('regionB').onchange = () => {
+    if ($('regionB').value === $('regionA').value) {
+      $('regionA').value = [...$('regionA').options].map(option => option.value).find(value => value && value !== $('regionB').value) || '';
+    }
+    categories();
+  };
+  $('comparisonChannel').onchange = categories;
+  $('swapRegions').onclick = () => {
+    const a = $('regionA').value;
+    $('regionA').value = $('regionB').value;
+    $('regionB').value = a;
+    categories();
+  };
 }
 loadOptions().then(() => load('overview'));

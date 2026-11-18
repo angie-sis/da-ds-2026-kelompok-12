@@ -2,7 +2,7 @@ from pathlib import Path
 from flask import Flask, jsonify, render_template, request, send_file
 import pandas as pd
 from services.data_service import filtered, load_data, prepare_data, records, save_active_data
-from services.analytics_service import animal_categories, quality, price_trends, regional, sales_channels, summary
+from services.analytics_service import animal_categories, quality, price_trends, regional, regional_comparison, sales_channels, summary
 from services.prediction_service import MODEL_PATH, predict, train
 
 app = Flask(__name__)
@@ -32,6 +32,9 @@ def api_sales():
 
 @app.get("/api/animal-categories")
 def api_categories(): return jsonify(animal_categories(DATA, request.args))
+
+@app.get("/api/regional-comparison")
+def api_regional_comparison(): return jsonify(regional_comparison(DATA, request.args))
 
 @app.get("/api/market-tokes")
 def api_market(): return jsonify(sales_channels(DATA, request.args))
