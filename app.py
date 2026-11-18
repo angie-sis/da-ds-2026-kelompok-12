@@ -2,7 +2,15 @@ from pathlib import Path
 from flask import Flask, jsonify, render_template, request, send_file
 import pandas as pd
 from services.data_service import filtered, load_data, prepare_data, records, save_active_data
-from services.analytics_service import animal_categories, quality, price_trends, regional, sales_channels, summary
+from services.analytics_service import (
+    animal_categories,
+    quality,
+    price_trends,
+    regional,
+    regional_comparison,
+    sales_channels,
+    summary
+)
 from services.prediction_service import MODEL_PATH, predict, train
 
 app = Flask(__name__)
@@ -21,6 +29,15 @@ def api_price_trends(): return jsonify(price_trends(DATA, request.args))
 
 @app.get("/api/regional-analysis")
 def api_regional(): return jsonify(regional(DATA, request.args))
+
+@app.get("/api/regional-comparison")
+def api_regional_comparison():
+    result = regional_comparison(DATA, request.args)
+
+    if "error" in result:
+        return jsonify(result), 400
+
+    return jsonify(result)
 
 @app.get("/api/sales-channels")
 def api_sales_channels(): return jsonify(sales_channels(DATA, request.args))
