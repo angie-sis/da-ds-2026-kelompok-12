@@ -15,7 +15,76 @@
 <div class="filters"><label>Mulai<input id="start" type="date"></label><label>Sampai<input id="end" type="date"></label><label>Kecamatan<select id="kecamatan"><option value="">Semua wilayah</option></select></label><label>Jalur<select id="jalur_penjualan"><option value="">Semua jalur</option></select></label><button id="reset" class="btn btn-light">Reset</button></div><div id="error" class="alert d-none"></div>
 <section id="overview" class="page active"><div class="intro"><small class="eyebrow">DASHBOARD</small><h2>Harga jual babi lintas Kabupaten Toba</h2><p>Ringkasan transaksi, wilayah, tren harga, populasi, dan produksi.</p></div><div id="kpis" class="kpis"></div><div class="two"><article class="card"><h3>Tren harga jual bulanan</h3><span>Rata-rata tertimbang menurut jumlah babi dan berat</span><canvas id="priceChart"></canvas></article><article class="card"><h3>Populasi & produksi wilayah</h3><span>Rata-rata indikator pada periode tersedia</span><canvas id="popChart"></canvas></article></div><div class="two"><article class="card"><h3>Distribusi kategori berat</h3><canvas id="catChart"></canvas></article><article class="card"><h3>Kualitas data</h3><div id="qualityMini"></div></article></div></section>
 <section id="trends" class="page"><div class="intro"><small class="eyebrow">ANALISIS HARGA</small><h2>Perubahan harga mingguan dan bulanan</h2><p>Bandingkan harga antarperiode dan wilayah.</p></div><div class="two"><article class="card"><h3>Tren mingguan</h3><canvas id="trendChart"></canvas></article><article class="card"><h3>Tren bulanan</h3><canvas id="trendMonthlyChart"></canvas></article></div><article class="card"><div class="table-wrap"><table id="trendTable"></table></div></article></section>
-<section id="population" class="page"><div class="intro"><small class="eyebrow">ANALISIS WILAYAH</small><h2>Perbandingan antar kecamatan</h2><p>Populasi dan produksi tidak dijumlahkan berulang dari transaksi.</p></div><article class="card"><canvas id="popFullChart"></canvas><div class="table-wrap"><table id="popTable"></table></div></article></section>
+
+<section id="population" class="page">
+    <div class="intro">
+        <small class="eyebrow">ANALISIS WILAYAH</small>
+        <h2>Perbandingan Antar Kecamatan</h2>
+        <p>
+            Bandingkan harga jual, populasi, dan produksi babi
+            dari dua kecamatan yang dipilih.
+        </p>
+    </div>
+
+    <article class="card">
+        <h3>Pilih Wilayah yang Dibandingkan</h3>
+
+        <div class="regional-filters">
+            <label>
+                Wilayah 1
+                <select id="wilayah1">
+                    <option value="">Pilih kecamatan</option>
+                </select>
+            </label>
+
+            <label>
+                Wilayah 2
+                <select id="wilayah2">
+                    <option value="">Pilih kecamatan</option>
+                </select>
+            </label>
+        </div>
+
+        <p class="muted">
+            Filter tanggal dan jalur penjualan tetap mengikuti filter utama.
+            Filter kecamatan utama tidak digunakan pada perbandingan ini.
+        </p>
+    </article>
+
+    <div class="regional-charts">
+        <article class="card regional-chart-card">
+            <h3>Perbandingan Harga Jual</h3>
+            <p>Harga jual rata-rata per kilogram (Rp/kg).</p>
+            <div class="regional-chart-wrap">
+                <canvas id="priceCompareChart"></canvas>
+            </div>
+        </article>
+
+        <article class="card regional-chart-card">
+            <h3>Perbandingan Populasi</h3>
+            <p>Jumlah populasi babi di setiap kecamatan (ekor).</p>
+            <div class="regional-chart-wrap">
+                <canvas id="populationCompareChart"></canvas>
+            </div>
+        </article>
+
+        <article class="card regional-chart-card">
+            <h3>Perbandingan Produksi</h3>
+            <p>Jumlah produksi babi bulanan di setiap kecamatan (ekor/bulan).</p>
+            <div class="regional-chart-wrap">
+                <canvas id="productionCompareChart"></canvas>
+            </div>
+        </article>
+    </div>
+
+    <article class="card">
+        <h3>Ringkasan Perbandingan Wilayah</h3>
+        <div class="table-wrap">
+            <table id="popTable"></table>
+        </div>
+    </article>
+</section>
+
 <section id="sales" class="page"><div class="intro"><small class="eyebrow">DATA TRANSAKSI</small><h2>Transaksi lintas wilayah</h2></div><article class="card"><div class="toolbar"><input id="search" class="form-control" placeholder="Cari ID transaksi atau peternak..."><div><a class="btn btn-outline-success" href="/api/export/csv">CSV</a> <a class="btn btn-outline-success" href="/api/export/excel">Excel</a></div></div><div class="table-wrap"><table id="salesTable"></table></div><div id="pagination"></div></article></section>
 <section id="categories" class="page"><div class="intro"><small class="eyebrow">KARAKTERISTIK TERNAK</small><h2>Karakteristik dan harga ternak</h2></div><div class="two"><article class="card"><h3>Harga berdasarkan kategori berat</h3><canvas id="catBar"></canvas></article><article class="card"><h3>Jenis kelamin dominan</h3><canvas id="gender"></canvas></article></div></section>
 <section id="market" class="page"><div class="intro"><small class="eyebrow">JALUR PENJUALAN</small><h2>Perbandingan jalur pemasaran</h2><p>Fokus pada kategori jalur, bukan identitas pembeli.</p></div><article class="card"><canvas id="marketChart"></canvas><div class="table-wrap"><table id="marketTable"></table></div></article></section>
