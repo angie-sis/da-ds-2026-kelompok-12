@@ -2,15 +2,7 @@ from pathlib import Path
 from flask import Flask, jsonify, render_template, request, send_file
 import pandas as pd
 from services.data_service import filtered, load_data, prepare_data, records, save_active_data
-from services.analytics_service import (
-    animal_categories,
-    quality,
-    price_trends,
-    regional,
-    regional_comparison,
-    sales_channels,
-    summary
-)
+from services.analytics_service import animal_categories, quality, price_trends, regional, regional_comparison, sales_channels, summary
 from services.prediction_service import MODEL_PATH, predict, train
 
 app = Flask(__name__)
