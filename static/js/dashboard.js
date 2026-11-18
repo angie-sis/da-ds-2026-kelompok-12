@@ -168,26 +168,53 @@ $('predictForm').onsubmit = async event => { event.preventDefault(); try { const
 async function loadOptions() {
   const rows = await api('/api/sales');
 
+
 const regions = [...new Set(
     rows.rows
         .map(row => row.kecamatan?.trim())
         .filter(Boolean)
 )].sort((a, b) => a.localeCompare(b, 'id'));
 
-// Hapus pilihan kecamatan lama, tetapi pertahankan pilihan pertama
+// Isi dropdown Kecamatan
 const kecamatanSelect = $('kecamatan');
-
 while (kecamatanSelect.options.length > 1) {
     kecamatanSelect.remove(1);
 }
 
-// Masukkan setiap kecamatan satu kali saja
+// Isi dropdown Prediksi
+const predictionSelect = $('predictionKecamatan');
+while (predictionSelect.options.length > 1) {
+    predictionSelect.remove(1);
+}
+
+// Isi dropdown Wilayah 1
+const wilayah1Select = $('wilayah1');
+while (wilayah1Select.options.length > 1) {
+    wilayah1Select.remove(1);
+}
+
+// Isi dropdown Wilayah 2
+const wilayah2Select = $('wilayah2');
+while (wilayah2Select.options.length > 1) {
+    wilayah2Select.remove(1);
+}
+
+// Masukkan setiap kecamatan satu kali ke masing-masing dropdown
 regions.forEach(value => {
-    kecamatanSelect.insertAdjacentHTML(
-        'beforeend',
-        `<option value="${value}">${value}</option>`
-    );
+    kecamatanSelect.add(new Option(value, value));
+    predictionSelect.add(new Option(value, value));
+    wilayah1Select.add(new Option(value, value));
+    wilayah2Select.add(new Option(value, value));
 });
+
+// Pilihan awal perbandingan wilayah
+if (regions.length > 0) {
+    wilayah1Select.value = regions[0];
+}
+
+if (regions.length > 1) {
+    wilayah2Select.value = regions[1];
+}
 
 
 if (regions.length > 0) {
