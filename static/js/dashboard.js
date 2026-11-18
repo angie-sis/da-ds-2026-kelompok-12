@@ -38,6 +38,7 @@ function chart(id, type, labels, datasets) {
   if (charts[id]) charts[id].destroy();
   charts[id] = new Chart($(id), {type, data: {labels, datasets}, options: {responsive: true, plugins: {legend: {position: 'bottom'}, valueLabels: {}}, scales: type === 'doughnut' ? {} : {y: {ticks: {callback: value => fmt(value)}}}}});
 }
+
 function table(id, heads, rows) {
   $(id).innerHTML = `<thead><tr>${heads.map(head => `<th>${head}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(value => `<td>${value ?? '-'}</td>`).join('')}</tr>`).join('')}</tbody>`;
 }
@@ -59,11 +60,70 @@ async function trends() {
   chart('trendChart', 'line', data.weekly.labels, datasets(data.weekly)); chart('trendMonthlyChart', 'line', data.monthly.labels, datasets(data.monthly));
   table('trendTable', ['Tanggal', 'Kecamatan', 'Jalur', 'Harga/kg', 'Berat'], data.rows.slice(-25).reverse().map(row => [row.tanggal_jual, row.kecamatan, row.jalur_penjualan || 'Belum tersedia', money(row.harga_per_kg_rp), row.berat_rata_rata_kg + ' kg']));
 }
+
 async function population() {
-  const data = await api('/api/regional-analysis?' + params());
-  chart('popFullChart', 'bar', data.map(row => row.kecamatan), [{label: 'Harga/kg', data: data.map(row => row.harga_rata_rata), backgroundColor: '#4f46e5'}, {label: 'Populasi', data: data.map(row => row.populasi), backgroundColor: '#0d9488'}, {label: 'Produksi', data: data.map(row => row.produksi), backgroundColor: '#f59e0b'}]);
-  table('popTable', ['Kecamatan', 'Transaksi', 'Harga/kg', 'Populasi', 'Produksi'], data.map(row => [row.kecamatan, row.transaksi, money(row.harga_rata_rata), fmt(row.populasi), fmt(row.produksi)]));
+    const wilayah1 = $('wilayah1').value;
+    const wilayah2 = $('wilayah2').value;
+
+    if (!wilayah1 || !wilayah2) {
+        throw new Error('Silakan pilih dua kecamatan terlebih dahulu.');
+    }
+
+    if (wilayah1 === wilayah2) {
+        throw new Error('Pilih dua kecamatan yang berbeda.');
+    }
+
+    const query = new URLSearchParams();
+
+    ['start', 'end', 'jalur_penjualan'].forEach(id => {
+        if ($(id).value) {
+            query.set(id, $(id).value);
+        }
+    });
+
+    query.set('wilayah1', wilayah1);
+    query.set('wilayah2', wilayah2);
+
+    const result = await api('/api/regional-comparison?' + query);
+    const data = result.data;
+
+    horizontalChart(
+        'priceCompareChart',
+        'Harga Jual Rata-rata',
+        data,
+        'harga_rata_rata',
+        value => 'Rp ' + fmt(value)
+    );
+
+    horizontalChart(
+        'populationCompareChart',
+        'Populasi',
+        data,
+        'populasi',
+        value => fmt(value) + ' ekor'
+    );
+
+    horizontalChart(
+        'productionCompareChart',
+        'Produksi Bulanan',
+        data,
+        'produksi',
+        value => fmt(value) + ' ekor'
+    );
+
+    table(
+        'popTable',
+        ['Kecamatan', 'Transaksi', 'Harga Rata-rata/kg', 'Populasi', 'Produksi Bulanan'],
+        data.map(row => [
+            row.kecamatan,
+            fmt(row.transaksi),
+            money(row.harga_rata_rata),
+            fmt(row.populasi),
+            fmt(row.produksi)
+        ])
+    );
 }
+
 let salesRows = [], salesPage = 1;
 function renderSales() {
   const query = ($('search').value || '').toLowerCase(), rows = salesRows.filter(row => [row.id_transaksi, row.id_peternak].join(' ').toLowerCase().includes(query)), start = (salesPage - 1) * 25;

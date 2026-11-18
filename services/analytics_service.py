@@ -55,6 +55,60 @@ def regional(df: pd.DataFrame, args: Any) -> list[dict[str, Any]]:
     return grouped.fillna({"kecamatan": "Belum tersedia"}).to_dict(orient="records")
 
 
+def regional_comparison(df: pd.DataFrame, args: Any) -> dict[str, Any]:
+    # Filter tanggal dan jalur penjualan tetap digunakan.
+    # Filter kecamatan global sengaja tidak digunakan di sini.
+    filters = {
+        "start": args.get("start"),
+        "end": args.get("end"),
+        "jalur_penjualan": args.get("jalur_penjualan"),
+    }
+
+    data = filtered(df, filters)
+
+    wilayah_1 = args.get("wilayah1")
+    wilayah_2 = args.get("wilayah2")
+
+    if not wilayah_1 or not wilayah_2:
+        return {"data": [], "error": "Pilih dua kecamatan untuk dibandingkan."}
+
+    if wilayah_1 == wilayah_2:
+        return {"data": [], "error": "Pilih dua kecamatan yang berbeda."}
+
+    hasil = []
+
+    for nama_wilayah in [wilayah_1, wilayah_2]:
+        wilayah_data = data[
+            data["kecamatan"].astype(str) == str(nama_wilayah)
+        ]
+
+        if wilayah_data.empty:
+            hasil.append({
+                "kecamatan": nama_wilayah,
+                "transaksi": 0,
+                "harga_rata_rata": 0,
+                "populasi": 0,
+                "produksi": 0,
+            })
+            continue
+
+        hasil.append({
+            "kecamatan": nama_wilayah,
+            "transaksi": len(wilayah_data),
+            "harga_rata_rata": round(weighted_price(wilayah_data)),
+            "populasi": round(
+                wilayah_data["populasi_babi_kecamatan_ekor"]
+                .drop_duplicates().mean()
+            ),
+            "produksi": round(
+                wilayah_data["produksi_babi_bulanan_kecamatan_ekor"]
+                .drop_duplicates().mean()
+            ),
+        })
+
+    return {"data": hasil}
+
+
 def sales_channels(df: pd.DataFrame, args: Any) -> list[dict[str, Any]]:
     data = filtered(df, args)
     grouped = data.groupby("jalur_penjualan", dropna=False).apply(lambda x: pd.Series({

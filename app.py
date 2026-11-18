@@ -22,6 +22,15 @@ def api_price_trends(): return jsonify(price_trends(DATA, request.args))
 @app.get("/api/regional-analysis")
 def api_regional(): return jsonify(regional(DATA, request.args))
 
+@app.get("/api/regional-comparison")
+def api_regional_comparison():
+    result = regional_comparison(DATA, request.args)
+
+    if "error" in result:
+        return jsonify(result), 400
+
+    return jsonify(result)
+
 @app.get("/api/sales-channels")
 def api_sales_channels(): return jsonify(sales_channels(DATA, request.args))
 
@@ -32,9 +41,6 @@ def api_sales():
 
 @app.get("/api/animal-categories")
 def api_categories(): return jsonify(animal_categories(DATA, request.args))
-
-@app.get("/api/regional-comparison")
-def api_regional_comparison(): return jsonify(regional_comparison(DATA, request.args))
 
 @app.get("/api/market-tokes")
 def api_market(): return jsonify(sales_channels(DATA, request.args))

@@ -288,3 +288,50 @@ tbody tr:hover { background: #f8fcfb; }
   .comparison-summary, .category-summary { grid-template-columns: 1fr 1fr; }
   .heatmap { grid-template-columns: 68px repeat(2, 1fr); }
 }
+
+
+.regional-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.regional-filters label {
+    display: grid;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.regional-filters select {
+    min-height: 37px;
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--white);
+}
+
+.regional-charts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 19px;
+}
+
+.regional-chart-wrap {
+    position: relative;
+    height: 230px;
+    margin-top: 14px;
+}
+
+.regional-chart-wrap canvas {
+    max-height: none;
+    margin-top: 0;
+}
+
+@media (max-width: 650px) {
+    .regional-filters {
+        grid-template-columns: 1fr;
+    }
+}
