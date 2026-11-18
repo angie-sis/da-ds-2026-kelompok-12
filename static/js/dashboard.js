@@ -167,20 +167,28 @@ $('search').oninput = renderSales; $('menu').onclick = () => document.querySelec
 $('predictForm').onsubmit = async event => { event.preventDefault(); try { const data = await api('/api/predict', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(Object.fromEntries(new FormData(event.target)))}); $('predictionResult').innerHTML = `<div class="prediction-result">Estimasi harga/kg<br>${money(data.prediksi_harga_per_kg)}<small class="d-block">Estimasi per ekor: ${money(data.estimasi_per_ekor)}</small></div>`; } catch (error) { $('predictionResult').innerHTML = `<div class="alert alert-danger">${error.message}</div>`; } };
 async function loadOptions() {
   const rows = await api('/api/sales');
-  const regions = [...new Set(rows.rows.map(row => row.kecamatan).filter(Boolean))];
-  const channels = [...new Set(rows.rows.map(row => row.jalur_penjualan).filter(Boolean))];
-  regions.forEach(value => {
-    $('kecamatan').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
-    $('predictionKecamatan').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
-  });
-  
-regions.forEach(value => {
-    $('kecamatan').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
-    $('predictionKecamatan').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
 
-    $('wilayah1').insertAdjacentHTML('beforeend', `<option value="${value}">${value}</option>`);
-    $('wilayah2').insertAdjacentHTML('beforeend', `<option value="${value}">${value}</option>`);
+const regions = [...new Set(
+    rows.rows
+        .map(row => row.kecamatan?.trim())
+        .filter(Boolean)
+)].sort((a, b) => a.localeCompare(b, 'id'));
+
+// Hapus pilihan kecamatan lama, tetapi pertahankan pilihan pertama
+const kecamatanSelect = $('kecamatan');
+
+while (kecamatanSelect.options.length > 1) {
+    kecamatanSelect.remove(1);
+}
+
+// Masukkan setiap kecamatan satu kali saja
+regions.forEach(value => {
+    kecamatanSelect.insertAdjacentHTML(
+        'beforeend',
+        `<option value="${value}">${value}</option>`
+    );
 });
+
 
 if (regions.length > 0) {
     $('wilayah1').value = regions[0];
