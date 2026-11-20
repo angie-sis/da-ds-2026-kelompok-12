@@ -25,23 +25,88 @@ def summary(df: pd.DataFrame, args: Any) -> dict[str, Any]:
 
 
 def price_trends(df: pd.DataFrame, args: Any) -> dict[str, Any]:
-    data = filtered(df, args).copy()
-    data["minggu"] = data["tanggal_jual"].dt.to_period("W").astype(str)
-    data["bulan"] = data["tanggal_jual"].dt.to_period("M").astype(str)
-    def aggregate(period: str) -> pd.DataFrame:
-        result = data.groupby(period).apply(lambda x: pd.Series({
-            "rata_rata": weighted_price(x), "tertinggi": x["harga_per_kg_rp"].max(),
-            "terendah": x["harga_per_kg_rp"].min()}), include_groups=False).reset_index()
-        return result.sort_values(period)
-    weekly, monthly = aggregate("minggu"), aggregate("bulan")
-    return {
-        "weekly": {"labels": weekly["minggu"].tolist(), "average": weekly["rata_rata"].round().astype(int).tolist(),
-                   "highest": weekly["tertinggi"].round().astype(int).tolist(), "lowest": weekly["terendah"].round().astype(int).tolist()},
-        "monthly": {"labels": monthly["bulan"].tolist(), "average": monthly["rata_rata"].round().astype(int).tolist(),
-                    "highest": monthly["tertinggi"].round().astype(int).tolist(), "lowest": monthly["terendah"].round().astype(int).tolist()},
-        "rows": records(data.sort_values("tanggal_jual")),
-    }
+    # Filter kecamatan dan jalur penjualan.
+    base_data = filtered(df, {
+        "kecamatan": args.get("kecamatan"),
+        "jalur_penjualan": args.get("jalur_penjualan"),
+    }).copy()
 
+    # Filter khusus grafik mingguan berdasarkan bulan.
+    weekly_data = base_data.copy()
+    weekly_month = args.get("weekly_month")
+
+    if weekly_month:
+        try:
+            selected_month = pd.Period(weekly_month, freq="M")
+            weekly_data = weekly_data[
+                weekly_data["tanggal_jual"].dt.to_period("M") == selected_month
+            ]
+        except (ValueError, TypeError):
+            weekly_data = weekly_data.iloc[0:0]
+
+    # Menghitung statistik harga setiap periode.
+    def aggregate(data: pd.DataFrame, period: str) -> pd.DataFrame:
+        if data.empty:
+            return pd.DataFrame(
+                columns=[period, "rata_rata", "tertinggi", "terendah"]
+            )
+
+        result = data.groupby(period).apply(
+            lambda x: pd.Series({
+                "rata_rata": weighted_price(x),
+                "tertinggi": x["harga_per_kg_rp"].max(),
+                "terendah": x["harga_per_kg_rp"].min(),
+            }),
+            include_groups=False
+        ).reset_index()
+
+        return result.sort_values(period)
+
+    # Mengelompokkan transaksi berdasarkan minggu (Senin-Minggu).
+    weekly_data["periode_minggu"] = (
+        weekly_data["tanggal_jual"].dt.to_period("W-SUN")
+    )
+
+    weekly = aggregate(weekly_data, "periode_minggu")
+
+    # Menampilkan rentang tanggal setiap minggu.
+    weekly_labels = [
+        f"{period.start_time.strftime('%d %b')}–"
+        f"{period.end_time.strftime('%d %b')}"
+        for period in weekly["periode_minggu"]
+    ]
+
+    # Data bulanan tetap menggunakan seluruh data hasil filter umum.
+    monthly_data = base_data.copy()
+    monthly_data["periode_bulan"] = (
+        monthly_data["tanggal_jual"].dt.to_period("M")
+    )
+
+    monthly = aggregate(monthly_data, "periode_bulan")
+
+    monthly_labels = [
+        period.strftime("%b")
+        for period in monthly["periode_bulan"]
+    ]
+
+    return {
+        "weekly": {
+            "labels": weekly_labels,
+            "average": weekly["rata_rata"].round().astype(int).tolist(),
+            "highest": weekly["tertinggi"].round().astype(int).tolist(),
+            "lowest": weekly["terendah"].round().astype(int).tolist(),
+        },
+        "monthly": {
+            "labels": monthly_labels,
+            "average": monthly["rata_rata"].round().astype(int).tolist(),
+            "highest": monthly["tertinggi"].round().astype(int).tolist(),
+            "lowest": monthly["terendah"].round().astype(int).tolist(),
+        },
+        "rows": records(
+    weekly_data.drop(columns=["periode_minggu"], errors="ignore")
+    .sort_values("tanggal_jual")
+),
+    }
 
 def regional(df: pd.DataFrame, args: Any) -> list[dict[str, Any]]:
     data = filtered(df, args)

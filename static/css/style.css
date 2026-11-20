@@ -335,3 +335,42 @@ tbody tr:hover { background: #f8fcfb; }
         grid-template-columns: 1fr;
     }
 }
+
+.weekly-filter {
+    margin: 15px 0 20px;
+    max-width: 250px;
+}
+
+.weekly-filter label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.weekly-filter input {
+    width: 100%;
+}
+
+:root {
+    --trend-average: #0d9488;
+    --trend-average-bg: #0d948822;
+    --trend-highest: #f59e0b;
+    --trend-lowest: #4f46e5;
+}
+
+.weekly-filter {
+    margin: 15px 0 20px;
+    max-width: 250px;
+}
+
+.weekly-filter label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.weekly-filter input {
+    width: 100%;
+}

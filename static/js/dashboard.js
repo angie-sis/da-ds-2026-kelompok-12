@@ -8,6 +8,23 @@ const params = () => {
   ['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => { if ($(id).value) result.set(id, $(id).value); });
   return result;
 };
+
+function trendParams() {
+    const result = new URLSearchParams();
+
+    ['kecamatan', 'jalur_penjualan'].forEach(id => {
+        if ($(id).value) {
+            result.set(id, $(id).value);
+        }
+    });
+
+    if ($('weeklyMonth').value) {
+        result.set('weekly_month', $('weeklyMonth').value);
+    }
+
+    return result;
+}
+
 async function api(url, options) {
   const response = await fetch(url, options);
   const data = await response.json();
@@ -54,11 +71,39 @@ async function overview() {
   chart('catChart', 'doughnut', categories.labels, [{data: categories.jumlah, backgroundColor: colors}]);
   $('qualityMini').innerHTML = `<div class="metric-row"><div class="metric"><small>Baris data</small><b>${quality.total_baris}</b></div><div class="metric"><small>Temuan</small><b>${quality.total_masalah}</b></div></div><p class="${quality.total_masalah ? 'status-check' : 'status-valid'}">${quality.total_masalah ? 'Perlu pemeriksaan' : 'Dataset valid'}</p>`;
 }
+
+
 async function trends() {
-  const data = await api('/api/price-trends?' + params());
-  const datasets = period => [{label: 'Rata-rata', data: period.average, borderColor: '#0d9488', backgroundColor: '#0d948822', fill: true}, {label: 'Tertinggi', data: period.highest, borderColor: '#f59e0b'}, {label: 'Terendah', data: period.lowest, borderColor: '#4f46e5'}];
-  chart('trendChart', 'line', data.weekly.labels, datasets(data.weekly)); chart('trendMonthlyChart', 'line', data.monthly.labels, datasets(data.monthly));
-  table('trendTable', ['Tanggal', 'Kecamatan', 'Jalur', 'Harga/kg', 'Berat'], data.rows.slice(-25).reverse().map(row => [row.tanggal_jual, row.kecamatan, row.jalur_penjualan || 'Belum tersedia', money(row.harga_per_kg_rp), row.berat_rata_rata_kg + ' kg']));
+    const data = await api('/api/price-trends?' + trendParams());
+    const datasets = period => [
+        {
+            label: 'Rata-rata',
+            data: period.average,
+            fill: true
+        },
+        {
+            label: 'Tertinggi',
+            data: period.highest
+        },
+        {
+            label: 'Terendah',
+            data: period.lowest
+        }
+    ];
+    chart('trendChart', 'line', data.weekly.labels, datasets(data.weekly));
+    chart('trendMonthlyChart', 'line', data.monthly.labels, datasets(data.monthly));
+
+    table(
+        'trendTable',
+        ['Tanggal', 'Kecamatan', 'Jalur', 'Harga/kg', 'Berat'],
+        data.rows.slice(-25).reverse().map(row => [
+            row.tanggal_jual,
+            row.kecamatan,
+            row.jalur_penjualan || 'Belum tersedia',
+            money(row.harga_per_kg_rp),
+            row.berat_rata_rata_kg + ' kg'
+        ])
+    );
 }
 
 async function population() {

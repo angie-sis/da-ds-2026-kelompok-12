@@ -14,7 +14,27 @@
 <main><header id="pageHeader"><button id="menu" class="btn d-md-none"><i class="bi bi-list"></i></button><div><small class="eyebrow">FARMSCOPE / SILAEN</small><h1 id="title">Ringkasan</h1></div><span class="badge-live"><i></i> Dataset aktif</span></header>
 <div id="globalFilters" class="filters"><label>Mulai<input id="start" type="date"></label><label>Sampai<input id="end" type="date"></label><label>Kecamatan<select id="kecamatan"><option value="">Semua wilayah</option></select></label><label>Jalur<select id="jalur_penjualan"><option value="">Semua jalur</option></select></label><button id="reset" class="btn btn-light">Reset</button></div><div id="error" class="alert d-none"></div>
 <section id="overview" class="page active"><div class="intro"><small class="eyebrow">DASHBOARD</small><h2>Harga jual babi lintas Kabupaten Toba</h2><p>Ringkasan transaksi, wilayah, tren harga, populasi, dan produksi.</p></div><div id="kpis" class="kpis"></div><div class="two"><article class="card"><h3>Tren harga jual bulanan</h3><span>Rata-rata tertimbang menurut jumlah babi dan berat</span><canvas id="priceChart"></canvas></article><article class="card"><h3>Populasi & produksi wilayah</h3><span>Rata-rata indikator pada periode tersedia</span><canvas id="popChart"></canvas></article></div><div class="two"><article class="card"><h3>Distribusi kategori berat</h3><canvas id="catChart"></canvas></article><article class="card"><h3>Kualitas data</h3><div id="qualityMini"></div></article></div></section>
-<section id="trends" class="page"><div class="intro"><small class="eyebrow">ANALISIS HARGA</small><h2>Perubahan harga mingguan dan bulanan</h2><p>Bandingkan harga antarperiode dan wilayah.</p></div><div class="two"><article class="card"><h3>Tren mingguan</h3><canvas id="trendChart"></canvas></article><article class="card"><h3>Tren bulanan</h3><canvas id="trendMonthlyChart"></canvas></article></div><article class="card"><div class="table-wrap"><table id="trendTable"></table></div></article></section>
+<section id="trends" class="page"><div class="intro"><small class="eyebrow">ANALISIS HARGA</small><h2>Perubahan harga mingguan dan bulanan</h2><p>Bandingkan harga antarperiode dan wilayah.</p></div>
+    
+    
+<div class="two">
+    <article class="card">
+        <h3>Tren mingguan</h3>
+
+        <div class="weekly-filter">
+            <label for="weeklyMonth">Pilih Bulan dan Tahun</label>
+            <input type="month" id="weeklyMonth" class="form-control">
+        </div>
+
+        <canvas id="trendChart"></canvas>
+    </article>
+    <article class="card">
+        <h3>Tren bulanan</h3>
+        <canvas id="trendMonthlyChart"></canvas>
+    </article>
+</div>
+        
+        <article class="card"><h3>Tren bulanan</h3><canvas id="trendMonthlyChart"></canvas></article></div><article class="card"><div class="table-wrap"><table id="trendTable"></table></div></article></section>
 
 <section id="population" class="page">
     <div class="intro">
