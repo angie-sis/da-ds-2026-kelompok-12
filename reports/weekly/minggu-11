@@ -1,0 +1,46 @@
+# Laporan Mingguan - Kelompok 12 - Minggu ke-11
+
+Periode : 15/11 - 20/11/2026
+Status : Kuning
+
+## 1. Target vs capaian
+| Target minggu ini | Status (selesai/sebagian/belum) | Bukti |
+| Melanjutkan pengembangan fitur Analisis Harga. | Sebagian | Commit / PR pengembangan Analisis Harga |
+| Melakukan peninjauan dan evaluasi fitur Analisis Wilayah. | Sebagian | Issue / hasil evaluasi |
+| Membuat Issue untuk perbaikan diagram visualisasi analisis harga. | Selesai | Tautan Issue GitHub |
+| Mengembangkan integrasi database dengan backend pakai Golang. | Selesai | Commit / PR integrasi database |
+| Menentukan template jurnal yang akan digunakan sebagai acuan penulisan. | Sebagian | Template jurnal terpilih |
+| Melakukan pengolahan dan penyesuaian dataset untuk kebutuhan analisis dan pemodelan FarmScope. | Sebagian | Dataset hasil pengolahan |
+
+## 2. Kontribusi anggota
+| Nama | Tugas | Tautan commit/PR/issue | Jam kerja |
+| Rosseva | Mengerjakan pengembangan dan perbaikan fitur Analisis Harga. | ... | 7 jam |
+| Andrey | Menghubungkan database dengan backend menggunakan Golang. | ... | 6 jam |
+| Gracesya | Memeriksa dan meninjau fitur Analisis Wilayah. | ... | 6,5 jam |
+| Angie | Memperbaiki visualisasi pada fitur Karakteristik Ternak. | ... | 6 jam |
+| Rima | Mengerjakan dan memperbaiki tampilan Dashboard. | ... | 5 jam |
+
+## 3. Metrik minggu ini
+- Commit: 19 PR di-merge: 6 Issue ditutup: 7
+- Metrik model terbaru (bila ada): Belum ada perubahan
+
+## 4. Progres jurnal
+| Bagian naskah | Penanggung jawab | % selesai |
+| Mencari dan menentukan template jurnal yang akan digunakan. | Kelompok | 45% |
+
+## 5. Kendala dan bantuan yang dibutuhkan
+- Visualisasi pada fitur Karakteristik Ternak masih dalam proses perbaikan dan belum selesai.
+- Fitur Analisis Harga masih dalam tahap pengerjaan.
+- Fitur Analisis Wilayah masih perlu ditinjau kembali.
+- Data yang tersedia masih sangat kurang sehingga perlu dilakukan penambahan data untuk mendukung analisis dan pemodelan.
+- Tampilan Dashboard masih kurang rapi sehingga perlu diperbaiki kembali.
+
+## 6. Rencana minggu depan
+| Nama | Rencana tugas | Issue |
+| Rosseva | Melanjutkan pengerjaan fitur Analisis Harga dan menentukan lebih pasti tentang diagram yang akan dipakai | ... |
+| Andrey | Memperbaiki visualisasi Dashboard dan menyelesaikan logic pada fitur Kualitas Data. | ... |
+| Gracesya | Melanjutkan peninjauan Analisis Wilayah dan memperbarui visualisasi yang belum dikerjakan. | ... |
+| Angie | Menyelesaikan perbaikan visualisasi Karakteristik Ternak dan meninjau bagian yang masih kurang sesuai. | ... |
+| Rima | Merapikan tampilan Dashboard dan mulai mengerjakan fitur Prediksi. | ... |
+
+Seluruh anggota kelompok mencari dan mengumpulkan data tambahan agar dataset dapat segera dilengkapi. Dengan begitu, proses analisis dan pengembangan model prediksi dapat berjalan lebih lancar.
