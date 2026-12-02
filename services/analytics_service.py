@@ -120,7 +120,7 @@ def regional(df: pd.DataFrame, args: Any) -> list[dict[str, Any]]:
     return grouped.fillna({"kecamatan": "Belum tersedia"}).to_dict(orient="records")
 
 
-def regional_comparison(df: pd.DataFrame, args: Any) -> dict[str, Any]:
+def regional_area_comparison(df: pd.DataFrame, args: Any) -> dict[str, Any]:
     # Filter tanggal dan jalur penjualan tetap digunakan.
     # Filter kecamatan global sengaja tidak digunakan di sini.
     filters = {
