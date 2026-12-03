@@ -240,7 +240,6 @@ tbody tr:hover { background: #f8fcfb; }
 .comparison-card strong { display: block; margin-top: 8px; color: var(--navy); font-size: 16px; }
 .comparison-card:nth-child(1) { border-top: 4px solid #2563eb; }
 .comparison-card:nth-child(2) { border-top: 4px solid #f97316; }
-.sample-warning { margin: 12px 0; padding: 11px 14px; border: 1px solid #f4d8a3; border-radius: 10px; color: #8a5b11; background: #fff8e8; }
 .heatmap { display: grid; grid-template-columns: 86px repeat(2, 1fr); gap: 7px; margin-top: 20px; align-items: stretch; }
 .heatmap-header, .heatmap-label { display: grid; place-items: center; min-height: 42px; font-size: 12px; font-weight: 750; }
 .heatmap-header { border-radius: 8px; color: var(--deep); background: #edf7f5; text-align: center; }

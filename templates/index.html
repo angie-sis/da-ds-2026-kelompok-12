@@ -10,8 +10,8 @@
 <body>
 <div class="shell"><aside class="sidebar"><div class="brand"><i class="bi bi-activity"></i><div><b>FarmScope</b><small>Data Intelligence</small></div></div><nav id="nav">
 <a data-page="overview" class="active"><i class="bi bi-grid"></i> Dashboard</a><a data-page="trends"><i class="bi bi-graph-up"></i> Analisis Harga</a><a data-page="population"><i class="bi bi-geo-alt"></i> Analisis Wilayah</a><a data-page="sales"><i class="bi bi-receipt"></i> Data Transaksi</a><a data-page="categories"><i class="bi bi-pie-chart"></i> Karakteristik Ternak</a><a data-page="market"><i class="bi bi-signpost-split"></i> Jalur Penjualan</a><a data-page="prediction"><i class="bi bi-stars"></i> Prediksi Harga</a><a data-page="quality"><i class="bi bi-shield-check"></i> Kualitas Data</a>
-</nav><footer>Kecamatan Silaen<br><span>Kabupaten Toba</span></footer></aside>
-<main><header id="pageHeader"><button id="menu" class="btn d-md-none"><i class="bi bi-list"></i></button><div><small class="eyebrow">FARMSCOPE / SILAEN</small><h1 id="title">Ringkasan</h1></div><span class="badge-live"><i></i> Dataset aktif</span></header>
+</nav><footer>Cakupan data<br><span id="coverageCounties">Memuat wilayah...</span></footer></aside>
+<main><header id="pageHeader"><button id="menu" class="btn d-md-none"><i class="bi bi-list"></i></button><div><small class="eyebrow">FARMSCOPE / DATA INTELLIGENCE</small><h1 id="title">Ringkasan</h1></div><span class="badge-live"><i></i> Dataset aktif</span></header>
 <div id="globalFilters" class="filters"><label>Mulai<input id="start" type="date"></label><label>Sampai<input id="end" type="date"></label><label id="kecamatanFilter">Kecamatan<select id="kecamatan"><option value="">Semua wilayah</option></select></label><label>Jalur<select id="jalur_penjualan"><option value="">Semua jalur</option></select></label><button id="reset" class="btn btn-light">Reset</button></div><div id="error" class="alert d-none"></div>
 <section id="overview" class="page active"><div class="intro"><small class="eyebrow">DASHBOARD</small><h2>Harga jual babi lintas Kabupaten Toba</h2><p>Ringkasan transaksi, wilayah, tren harga, populasi, dan produksi.</p></div><div id="kpis" class="kpis"></div><div class="two"><article class="card"><h3>Tren harga jual bulanan</h3><span>Rata-rata tertimbang menurut jumlah babi dan berat</span><canvas id="priceChart"></canvas></article><article class="card"><h3>Populasi & produksi wilayah</h3><span>Rata-rata indikator pada periode tersedia</span><canvas id="popChart"></canvas></article></div><div class="two"><article class="card"><h3>Distribusi kategori berat</h3><canvas id="catChart"></canvas></article><article class="card"><h3>Kualitas data</h3><div id="qualityMini"></div></article></div></section>
 
@@ -119,26 +119,21 @@
 
 <section id="sales" class="page"><div class="intro"><small class="eyebrow">DATA TRANSAKSI</small><h2>Transaksi lintas wilayah</h2></div><article class="card"><div class="toolbar"><input id="search" class="form-control" placeholder="Cari ID transaksi atau peternak..."><div><a class="btn btn-outline-success" href="/api/export/csv">CSV</a> <a class="btn btn-outline-success" href="/api/export/excel">Excel</a></div></div><div class="table-wrap"><table id="salesTable"></table></div><div id="pagination"></div></article></section>
 <section id="categories" class="page">
-  <div class="intro"><small class="eyebrow">KARAKTERISTIK TERNAK</small><h2>Perbandingan harga antarwilayah</h2><p>Bandingkan harga jual babi langsung antara dua kecamatan.</p></div>
+  <div class="intro"><small class="eyebrow">KARAKTERISTIK TERNAK</small><h2>Perbandingan Harga Antarwilayah</h2><p>Bandingkan harga jual babi langsung antara dua kecamatan.</p></div>
   <article class="card regional-controls">
     <div class="region-selectors">
-      <label>Pilih Wilayah A<select id="regionA"></select></label>
+      <label>Pilih Wilayah A<select id="regionA"><option value="">Pilih kecamatan</option></select></label>
       <button id="swapRegions" class="swap-button" type="button" title="Tukar wilayah"><i class="bi bi-arrow-left-right"></i><span>Tukar</span></button>
-      <label>Pilih Wilayah B<select id="regionB"></select></label>
+      <label>Pilih Wilayah B<select id="regionB"><option value="">Pilih kecamatan</option></select></label>
       <label>Jalur penjualan<select id="comparisonChannel"><option value="">Semua jalur penjualan</option></select></label>
     </div>
   </article>
-  <div id="comparisonWarning" class="sample-warning d-none"></div>
   <div id="comparisonSummary" class="comparison-summary"></div>
   <article class="card">
-    <h3>Grouped bar chart: rata-rata harga jual per kg</h3>
+    <h3>Perbandingan Rata-rata Harga Jual Berdasarkan Kategori Berat (Rp/kg)</h3>
     <canvas id="regionalBar"></canvas>
   </article>
-  <div class="two regional-visuals">
-    <article class="card"><h3>Heatmap pola harga</h3><div id="regionalHeatmap" class="heatmap"></div></article>
-    <article class="card"><h3>Distribusi harga (box plot)</h3><svg id="regionalBoxplot" viewBox="0 0 720 330" role="img" aria-label="Box plot perbandingan wilayah"></svg></article>
-  </div>
-  <article class="card"><h3>Ringkasan per kategori berat</h3><div id="categorySummary" class="category-summary"></div></article>
+  <p id="categoryDataNote" class="text-muted small mt-3"></p>
 </section>
 <section id="market" class="page"><div class="intro"><small class="eyebrow">JALUR PENJUALAN</small><h2>Perbandingan jalur pemasaran</h2><p>Fokus pada kategori jalur, bukan identitas pembeli.</p></div><article class="card"><canvas id="marketChart"></canvas><div class="table-wrap"><table id="marketTable"></table></div></article></section>
 <section id="prediction" class="page"><div class="intro"><small class="eyebrow">PREDIKSI HARGA</small><h2>Estimasi harga lintas wilayah</h2><p>Populasi dan produksi dihitung otomatis dari kecamatan yang dipilih.</p></div><div class="two"><article class="card"><h3>Input karakteristik</h3><form id="predictForm" class="form-grid"><label>Tanggal jual<input name="tanggal_jual" type="date" value="2026-10-01" required></label><label>Kecamatan<select id="predictionKecamatan" name="kecamatan" required><option value="">Pilih kecamatan</option></select></label><label>Jalur penjualan<select id="predictionJalur" name="jalur_penjualan" required><option value="">Pilih jalur penjualan</option></select></label><label>Berat rata-rata (kg)<input name="berat_rata_rata_kg" type="number" step=".1" value="60" required></label><label>Umur rata-rata (bulan)<input name="umur_rata_rata_bulan" type="number" value="8" required></label><label>Jenis kelamin dominan<select name="jenis_kelamin_dominan"><option>Jantan</option><option>Betina</option><option>Campuran</option></select></label><label>Kondisi tubuh dominan<select name="kondisi_tubuh_dominan"><option>Baik</option><option>Sedang</option><option>Gemuk</option><option>Perlu perhatian</option></select></label><button class="btn btn-primary">Hitung estimasi</button></form><div id="predictionResult"></div></article><article class="card"><h3>Performa model</h3><div id="metrics"></div><canvas id="modelChart"></canvas></article></div></section>
