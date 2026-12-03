@@ -1,4 +1,5 @@
 const charts = {};
+const API_BASE = document.querySelector('meta[name="api-base"]').content || 'http://127.0.0.1:8080';
 const $ = id => document.getElementById(id);
 const money = value => new Intl.NumberFormat('id-ID', {style: 'currency', currency: 'IDR', maximumFractionDigits: 0}).format(value || 0);
 const fmt = value => new Intl.NumberFormat('id-ID').format(value || 0);
@@ -8,6 +9,14 @@ const params = () => {
   ['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => { if ($(id).value) result.set(id, $(id).value); });
   return result;
 };
+const exportLinks = [...document.querySelectorAll('a[href^="/api/export/"]')];
+exportLinks.forEach(link => { link.dataset.apiPath = link.getAttribute('href'); });
+function updateExportLinks() {
+  const query = params().toString();
+  exportLinks.forEach(link => {
+    link.href = API_BASE + link.dataset.apiPath + (query ? '?' + query : '');
+  });
+}
 
 function trendParams() {
     const result = new URLSearchParams();
@@ -26,11 +35,12 @@ function trendParams() {
 }
 
 async function api(url, options) {
-  const response = await fetch(url, options);
+  const response = await fetch(API_BASE + url, options);
   const data = await response.json();
   if (!response.ok) throw Error(data.error || 'Permintaan gagal');
   return data;
 }
+updateExportLinks();
 Chart.register({
   id: 'valueLabels',
   afterDatasetsDraw(chartInstance) {
@@ -54,6 +64,25 @@ Chart.register({
 function chart(id, type, labels, datasets) {
   if (charts[id]) charts[id].destroy();
   charts[id] = new Chart($(id), {type, data: {labels, datasets}, options: {responsive: true, plugins: {legend: {position: 'bottom'}, valueLabels: {}}, scales: type === 'doughnut' ? {} : {y: {ticks: {callback: value => fmt(value)}}}}});
+}
+function horizontalChart(id, label, rows, key, format) {
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart($(id), {
+    type: 'bar',
+    data: {
+      labels: rows.map(row => row.kecamatan),
+      datasets: [{label, data: rows.map(row => row[key]), backgroundColor: '#0d9488'}]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      plugins: {
+        legend: {display: false},
+        tooltip: {callbacks: {label: item => format(item.raw)}}
+      },
+      scales: {x: {beginAtZero: true, ticks: {callback: format}}}
+    }
+  });
 }
 
 function table(id, heads, rows) {
@@ -171,9 +200,34 @@ async function population() {
 
 let salesRows = [], salesPage = 1;
 function renderSales() {
-  const query = ($('search').value || '').toLowerCase(), rows = salesRows.filter(row => [row.id_transaksi, row.id_peternak].join(' ').toLowerCase().includes(query)), start = (salesPage - 1) * 25;
-  table('salesTable', ['ID', 'Tanggal', 'Peternak', 'Kecamatan', 'Jalur', 'Jumlah', 'Berat', 'Harga/kg', 'Harga/ekor'], rows.slice(start, start + 25).map(row => [row.id_transaksi, row.tanggal_jual, row.id_peternak, row.kecamatan, row.jalur_penjualan || 'Belum tersedia', row.jumlah_babi, row.berat_rata_rata_kg + ' kg', money(row.harga_per_kg_rp), money(row.harga_jual_per_ekor_rp)]));
-  $('pagination').innerHTML = `<button class="btn btn-sm btn-light" ${salesPage === 1 ? 'disabled' : ''} onclick="salesPage--;renderSales()">Sebelumnya</button> <span class="mx-2">Halaman ${salesPage}</span><button class="btn btn-sm btn-light" ${start + 25 >= rows.length ? 'disabled' : ''} onclick="salesPage++;renderSales()">Berikutnya</button>`;
+  const query = ($('search').value || '').trim().toLocaleLowerCase();
+  const rows = salesRows.filter(row => [
+    row.id_transaksi, row.id_peternak, row.id_pembeli, row.tanggal_jual,
+    row.kecamatan, row.jalur_penjualan
+  ].some(value => String(value ?? '').toLocaleLowerCase().includes(query)));
+  const pageSize = 25;
+  const pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
+  salesPage = Math.min(salesPage, pageCount);
+  const start = (salesPage - 1) * pageSize;
+  const pageRows = rows.slice(start, start + pageSize);
+  const totalPigs = salesRows.reduce((total, row) => total + Number(row.jumlah_babi || 0), 0);
+  const averageWeight = salesRows.length
+    ? salesRows.reduce((total, row) => total + Number(row.berat_rata_rata_kg || 0), 0) / salesRows.length
+    : 0;
+  const regionCount = new Set(salesRows.map(row => row.kecamatan).filter(Boolean)).size;
+  $('salesSummary').innerHTML = [
+    ['bi-receipt', 'Total transaksi', fmt(salesRows.length), 'Sesuai filter aktif'],
+    ['bi-piggy-bank', 'Babi terjual', fmt(totalPigs), 'ekor'],
+    ['bi-speedometer2', 'Rata-rata berat', `${averageWeight.toLocaleString('id-ID', {maximumFractionDigits: 1})} kg`, 'per transaksi'],
+    ['bi-geo-alt', 'Wilayah tercakup', fmt(regionCount), 'kecamatan']
+  ].map(([icon, label, value, note]) => `<article class="sales-stat"><span class="sales-stat-icon"><i class="bi ${icon}" aria-hidden="true"></i></span><div><small>${label}</small><strong>${value}</strong><span>${note}</span></div></article>`).join('');
+  table('salesTable', ['ID', 'Tanggal', 'Peternak', 'Kecamatan', 'Jalur', 'Jumlah', 'Berat', 'Harga/kg', 'Harga/ekor'], pageRows.map(row => [row.id_transaksi, row.tanggal_jual, row.id_peternak, row.kecamatan, row.jalur_penjualan || 'Belum tersedia', row.jumlah_babi, `${row.berat_rata_rata_kg ?? '-'} kg`, money(row.harga_per_kg_rp), money(row.harga_jual_per_ekor_rp)]));
+  if (!pageRows.length) $('salesTable').querySelector('tbody').innerHTML = '<tr><td class="sales-empty" colspan="9">Tidak ada transaksi yang cocok. Coba ubah kata pencarian atau filter.</td></tr>';
+  const shownStart = rows.length ? start + 1 : 0;
+  $('salesResultCount').textContent = `Menampilkan ${fmt(shownStart)}–${fmt(Math.min(start + pageSize, rows.length))} dari ${fmt(rows.length)} transaksi${query ? ' ditemukan' : ''}`;
+  $('pagination').innerHTML = `<button id="salesPrevious" class="btn btn-light" ${salesPage === 1 ? 'disabled' : ''}><i class="bi bi-chevron-left" aria-hidden="true"></i> Sebelumnya</button><span>Halaman ${fmt(salesPage)} dari ${fmt(pageCount)}</span><button id="salesNext" class="btn btn-light" ${salesPage === pageCount ? 'disabled' : ''}>Berikutnya <i class="bi bi-chevron-right" aria-hidden="true"></i></button>`;
+  $('salesPrevious').onclick = () => { salesPage--; renderSales(); };
+  $('salesNext').onclick = () => { salesPage++; renderSales(); };
 }
 async function sales() { salesRows = (await api('/api/sales?' + params())).rows; salesPage = 1; renderSales(); }
 function drawHeatmap(data) {
@@ -316,38 +370,85 @@ async function categories() {
   }).join('');
 }
 async function market() { const data = await api('/api/sales-channels?' + params()); chart('marketChart', 'bar', data.map(row => row.jalur_penjualan), [{label: 'Rata-rata harga/kg', data: data.map(row => row.harga_rata_rata), backgroundColor: '#0d9488'}, {label: 'Transaksi', data: data.map(row => row.transaksi), backgroundColor: '#f59e0b'}]); table('marketTable', ['Jalur penjualan', 'Transaksi', 'Babi terjual', 'Rata-rata/kg'], data.map(row => [row.jalur_penjualan, row.transaksi, row.jumlah_babi, money(row.harga_rata_rata)])); }
-async function quality() { const data = await api('/api/data-quality'); $('qualityCards').innerHTML = [['Total baris', data.total_baris], ['Total temuan', data.total_masalah], ['Jalur tersedia', data.channel_available]].map(item => `<div class="quality-card"><div class="kpi-value">${fmt(item[1])}</div>${item[0]}</div>`).join(''); table('qualityTable', ['Pemeriksaan', 'Jumlah', 'Status'], data.checks.map(row => [row.nama, row.jumlah, `<span class="${row.jumlah ? 'status-check' : 'status-valid'}">${row.status}</span>`])); }
+async function quality() {
+  const [data, dataset] = await Promise.all([api('/api/data-quality'), api('/api/dataset-info')]);
+  const hasIssues = data.total_masalah > 0;
+  $('qualityOverview').classList.toggle('has-issues', hasIssues);
+  $('qualityStatus').textContent = hasIssues ? 'Perlu pemeriksaan' : 'Dataset valid';
+  $('qualitySummary').textContent = hasIssues
+    ? `Terdapat ${fmt(data.total_masalah)} temuan pada ${fmt(data.total_baris)} baris data.`
+    : `${fmt(data.total_baris)} baris data telah melewati seluruh pemeriksaan.`;
+  $('qualitySource').textContent = dataset.source;
+  $('qualityCards').innerHTML = [
+    ['bi-table', 'Total baris', data.total_baris, 'baris dalam dataset'],
+    ['bi-exclamation-triangle', 'Total temuan', data.total_masalah, hasIssues ? 'perlu ditinjau' : 'tidak ada temuan'],
+    ['bi-signpost-split', 'Jalur tercatat', data.channel_available, 'transaksi memiliki jalur'],
+    ['bi-geo-alt', 'Wilayah tersedia', data.region_count, 'kecamatan dalam dataset']
+  ].map(([icon, label, value, note]) => `<article class="quality-card"><span class="quality-card-icon"><i class="bi ${icon}" aria-hidden="true"></i></span><div><small>${label}</small><strong>${fmt(value)}</strong><span>${note}</span></div></article>`).join('');
+  table('qualityTable', ['Pemeriksaan', 'Jumlah temuan', 'Status'], data.checks.map(row => [
+    row.nama, fmt(row.jumlah),
+    `<span class="quality-status-pill ${row.jumlah ? 'has-issues' : ''}"><i class="bi ${row.jumlah ? 'bi-exclamation-circle' : 'bi-check-circle'}" aria-hidden="true"></i>${row.status}</span>`
+  ]));
+}
 async function prediction() { const data = await api('/api/prediction-metrics'); $('metrics').innerHTML = Object.entries(data.models).map(([name, model]) => `<div class="metric-row"><div class="metric"><small>${name}</small><b>MAE ${money(model.mae)}</b></div><div class="metric"><small>RMSE</small><b>${money(model.rmse)}</b></div><div class="metric"><small>R²</small><b>${model.r2}</b></div></div>`).join('') + `<small>${data.warning}</small>`; const model = data.models[data.model_used]; chart('modelChart', 'line', model.actual.map((_, index) => index + 1), [{label: 'Aktual', data: model.actual, borderColor: '#0d9488'}, {label: 'Prediksi', data: model.predicted, borderColor: '#f59e0b'}]); }
 async function load(page) { try { if (page === 'overview') await overview(); if (page === 'trends') await trends(); if (page === 'population') await population(); if (page === 'sales') await sales(); if (page === 'categories') await categories(); if (page === 'market') await market(); if (page === 'quality') await quality(); if (page === 'prediction') await prediction(); } catch (error) { $('error').textContent = error.message; $('error').className = 'alert alert-danger'; } }
-function navigate(page) { document.querySelectorAll('.page').forEach(element => element.classList.toggle('active', element.id === page)); document.querySelectorAll('nav a').forEach(element => element.classList.toggle('active', element.dataset.page === page)); $('title').textContent = document.querySelector(`nav a[data-page="${page}"]`).textContent.trim(); $('pageHeader').classList.toggle('d-none', page === 'categories'); $('globalFilters').classList.toggle('d-none', page === 'categories'); $('error').className = 'alert d-none'; load(page); }
+function closeMobileNav() {
+  const sidebar = document.querySelector('.sidebar');
+  sidebar.classList.remove('open');
+  $('menu').setAttribute('aria-expanded', 'false');
+}
+function navigate(page) { closeMobileNav(); document.querySelectorAll('.page').forEach(element => element.classList.toggle('active', element.id === page)); document.querySelectorAll('nav a').forEach(element => element.classList.toggle('active', element.dataset.page === page)); $('title').textContent = document.querySelector(`nav a[data-page="${page}"]`).textContent.trim(); $('globalFilters').classList.toggle('d-none', page === 'categories'); $('error').textContent = ''; $('error').className = 'alert d-none'; load(page); }
 document.querySelectorAll('nav a').forEach(anchor => anchor.onclick = () => navigate(anchor.dataset.page));
-['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => $(id).onchange = () => load(document.querySelector('.page.active').id));
+['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => $(id).onchange = () => { updateExportLinks(); load(document.querySelector('.page.active').id); });
+$('weeklyMonth').onchange = () => load('trends');
 $('reset').onclick = () => {
   ['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => $(id).value = '');
   if ($('comparisonChannel')) $('comparisonChannel').value = '';
+  updateExportLinks();
   load(document.querySelector('.page.active').id);
 };
-$('search').oninput = renderSales; $('menu').onclick = () => document.querySelector('.sidebar').classList.toggle('open');
+$('search').oninput = renderSales;
+$('datasetFile').onchange = () => {
+  $('uploadFileName').textContent = $('datasetFile').files[0]?.name || 'Belum ada file dipilih';
+};
+$('menu').setAttribute('aria-label', 'Toggle navigation');
+$('menu').setAttribute('aria-expanded', 'false');
+$('menu').onclick = () => {
+  const open = document.querySelector('.sidebar').classList.toggle('open');
+  $('menu').setAttribute('aria-expanded', String(open));
+};
+document.addEventListener('pointerdown', event => {
+  const sidebar = document.querySelector('.sidebar');
+  if (window.matchMedia('(max-width: 767px)').matches && sidebar.classList.contains('open') &&
+      !sidebar.contains(event.target) && !$('menu').contains(event.target)) {
+    closeMobileNav();
+  }
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeMobileNav();
+});
 $('predictForm').onsubmit = async event => { event.preventDefault(); try { const data = await api('/api/predict', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(Object.fromEntries(new FormData(event.target)))}); $('predictionResult').innerHTML = `<div class="prediction-result">Estimasi harga/kg<br>${money(data.prediksi_harga_per_kg)}<small class="d-block">Estimasi per ekor: ${money(data.estimasi_per_ekor)}</small></div>`; } catch (error) { $('predictionResult').innerHTML = `<div class="alert alert-danger">${error.message}</div>`; } };
 async function loadOptions() {
+  ['kecamatan', 'predictionKecamatan', 'regionA', 'regionB', 'wilayah1', 'wilayah2', 'jalur_penjualan', 'predictionJalur', 'comparisonChannel'].forEach(id => { $(id).length = 1; });
   const rows = await api('/api/sales');
   const regions = [...new Set(rows.rows.map(row => row.kecamatan).filter(Boolean))];
   const channels = [...new Set(rows.rows.map(row => row.jalur_penjualan).filter(Boolean))];
   regions.forEach(value => {
-    $('kecamatan').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
-    $('predictionKecamatan').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
-    $('regionA').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
-    $('regionB').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
+    ['kecamatan', 'predictionKecamatan', 'regionA', 'regionB'].forEach(id => $(id).add(new Option(value, value)));
+    $('wilayah1').add(new Option(value, value));
+    $('wilayah2').add(new Option(value, value));
   });
   channels.forEach(value => {
-    $('jalur_penjualan').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
-    $('predictionJalur').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
-    $('comparisonChannel').insertAdjacentHTML('beforeend', `<option>${value}</option>`);
+    ['jalur_penjualan', 'predictionJalur', 'comparisonChannel'].forEach(id => $(id).add(new Option(value, value)));
   });
   if (regions.length > 1) {
     $('regionA').value = regions.find(value => value === 'Silaen') || regions[0];
     $('regionB').value = regions.find(value => value === 'Laguboti') || regions.find(value => value !== $('regionA').value) || regions[1];
+    $('wilayah1').value = $('regionA').value;
+    $('wilayah2').value = $('regionB').value;
   }
+  $('wilayah1').onchange = () => load('population');
+  $('wilayah2').onchange = () => load('population');
   $('regionA').onchange = () => {
     if ($('regionA').value === $('regionB').value) {
       $('regionB').value = [...$('regionB').options].map(option => option.value).find(value => value && value !== $('regionA').value) || '';
@@ -368,4 +469,27 @@ async function loadOptions() {
     categories();
   };
 }
+$('uploadForm').onsubmit = async event => {
+  event.preventDefault();
+  const formData = new FormData();
+  formData.append('file', $('datasetFile').files[0]);
+  $('uploadStatus').textContent = 'Mengunggah dataset...';
+  $('uploadStatus').className = 'upload-status is-loading';
+  const submitButton = $('uploadForm').querySelector('button');
+  submitButton.disabled = true;
+  try {
+    const result = await api('/api/upload', {method: 'POST', body: formData});
+    await loadOptions();
+    $('uploadStatus').textContent = `${result.message} (${fmt(result.rows)} baris).`;
+    $('uploadStatus').className = 'upload-status is-success';
+    $('datasetFile').value = '';
+    $('uploadFileName').textContent = 'Belum ada file dipilih';
+    await load('quality');
+  } catch (error) {
+    $('uploadStatus').textContent = error.message;
+    $('uploadStatus').className = 'upload-status is-error';
+  } finally {
+    submitButton.disabled = false;
+  }
+};
 loadOptions().then(() => load('overview'));
