@@ -25,6 +25,14 @@ function trendParams() {
     return result;
 }
 
+function marketParams() {
+    const result = new URLSearchParams();
+    ['start', 'end', 'kecamatan'].forEach(id => {
+        if ($(id).value) result.set(id, $(id).value);
+    });
+    return result;
+}
+
 async function api(url, options) {
   const response = await fetch(url, options);
   const data = await response.json();
@@ -273,11 +281,90 @@ async function categories() {
 
   $('categoryDataNote').textContent = 'Harga/kg kosong tidak diestimasi. Kategori Kurus digabung ke Kecil dan Gemuk ke Besar; kategori berat kosong dikelompokkan dari berat rata-rata aktual (Kecil <=30 kg, Sedang >30-60 kg, Besar >60 kg).';
 }
-async function market() { const data = await api('/api/sales-channels?' + params()); chart('marketChart', 'bar', data.map(row => row.jalur_penjualan), [{label: 'Rata-rata harga/kg', data: data.map(row => row.harga_rata_rata), backgroundColor: '#0d9488'}, {label: 'Transaksi', data: data.map(row => row.transaksi), backgroundColor: '#f59e0b'}]); table('marketTable', ['Jalur penjualan', 'Transaksi', 'Babi terjual', 'Rata-rata/kg'], data.map(row => [row.jalur_penjualan, row.transaksi, row.jumlah_babi, money(row.harga_rata_rata)])); }
+async function market() {
+    const data = await api('/api/sales-channels?' + marketParams());
+    if (charts.marketChart) {
+        charts.marketChart.destroy();
+    }
+    charts.marketChart = new Chart($('marketChart'), {
+        type: 'bar',
+        data: {
+            labels: data.map(row => row.jalur_penjualan),
+            datasets: [
+                {
+                    type: 'bar',
+                    label: 'Transaksi',
+                    data: data.map(row => row.transaksi),
+                    backgroundColor: '#f59e0b',
+                    borderRadius: 6,
+                    yAxisID: 'count'
+                },
+                {
+                    type: 'bar',
+                    label: 'Babi terjual',
+                    data: data.map(row => row.jumlah_babi),
+                    backgroundColor: '#0d9488',
+                    borderRadius: 6,
+                    yAxisID: 'count'
+                },
+                {
+                    type: 'bar',
+                    label: 'Rata-rata harga/kg',
+                    data: data.map(row => row.harga_rata_rata),
+                    backgroundColor: '#4f46e5',
+                    borderRadius: 6,
+                    yAxisID: 'price'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            interaction: {mode: 'index', intersect: false},
+            plugins: {legend: {position: 'bottom'}},
+            scales: {
+                count: {
+                    type: 'linear',
+                    position: 'left',
+                    beginAtZero: true,
+                    title: {display: true, text: 'Transaksi / ekor'},
+                    ticks: {callback: value => fmt(value)}
+                },
+                price: {
+                    type: 'linear',
+                    position: 'right',
+                    beginAtZero: true,
+                    title: {display: true, text: 'Harga per kg'},
+                    grid: {drawOnChartArea: false},
+                    ticks: {callback: value => money(value)}
+                }
+            }
+        }
+    });
+    table(
+        'marketTable',
+        ['Jalur penjualan', 'Transaksi', 'Babi terjual', 'Rata-rata/kg'],
+        data.map(row => [
+            row.jalur_penjualan,
+            fmt(row.transaksi),
+            row.jumlah_babi === null ? 'Data tidak tersedia' : fmt(row.jumlah_babi),
+            row.harga_rata_rata === null ? 'Data tidak tersedia' : money(row.harga_rata_rata)
+        ])
+    );
+}
 async function quality() { const data = await api('/api/data-quality'); $('qualityCards').innerHTML = [['Total baris', data.total_baris], ['Total temuan', data.total_masalah], ['Jalur tersedia', data.channel_available]].map(item => `<div class="quality-card"><div class="kpi-value">${fmt(item[1])}</div>${item[0]}</div>`).join(''); table('qualityTable', ['Pemeriksaan', 'Jumlah', 'Status'], data.checks.map(row => [row.nama, row.jumlah, `<span class="${row.jumlah ? 'status-check' : 'status-valid'}">${row.status}</span>`])); }
 async function prediction() { const data = await api('/api/prediction-metrics'); $('metrics').innerHTML = Object.entries(data.models).map(([name, model]) => `<div class="metric-row"><div class="metric"><small>${name}</small><b>MAE ${money(model.mae)}</b></div><div class="metric"><small>RMSE</small><b>${money(model.rmse)}</b></div><div class="metric"><small>R²</small><b>${model.r2}</b></div></div>`).join('') + `<small>${data.warning}</small>`; const model = data.models[data.model_used]; chart('modelChart', 'line', model.actual.map((_, index) => index + 1), [{label: 'Aktual', data: model.actual, borderColor: '#0d9488'}, {label: 'Prediksi', data: model.predicted, borderColor: '#f59e0b'}]); }
 async function load(page) { try { if (page === 'overview') await overview(); if (page === 'trends') await trends(); if (page === 'population') await population(); if (page === 'sales') await sales(); if (page === 'categories') await categories(); if (page === 'market') await market(); if (page === 'quality') await quality(); if (page === 'prediction') await prediction(); } catch (error) { $('error').textContent = error.message; $('error').className = 'alert alert-danger'; } }
-function navigate(page) { document.querySelectorAll('.page').forEach(element => element.classList.toggle('active', element.id === page)); document.querySelectorAll('nav a').forEach(element => element.classList.toggle('active', element.dataset.page === page)); $('title').textContent = document.querySelector(`nav a[data-page="${page}"]`).textContent.trim(); $('pageHeader').classList.toggle('d-none', page === 'categories'); $('globalFilters').classList.toggle('d-none', page === 'categories');$('kecamatanFilter').classList.toggle('d-none', page === 'population'); $('error').className = 'alert d-none'; load(page); }
+function navigate(page) {
+    document.querySelectorAll('.page').forEach(element => element.classList.toggle('active', element.id === page));
+    document.querySelectorAll('nav a').forEach(element => element.classList.toggle('active', element.dataset.page === page));
+    $('title').textContent = document.querySelector(`nav a[data-page="${page}"]`).textContent.trim();
+    $('pageHeader').classList.toggle('d-none', page === 'categories');
+    $('globalFilters').classList.toggle('d-none', page === 'categories');
+    $('kecamatanFilter').classList.toggle('d-none', page === 'population');
+    $('salesChannelFilter').classList.toggle('d-none', page === 'market');
+    $('error').className = 'alert d-none';
+    load(page);
+}
 document.querySelectorAll('nav a').forEach(anchor => anchor.onclick = () => navigate(anchor.dataset.page));
 ['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => $(id).onchange = () => load(document.querySelector('.page.active').id));
 $('wilayah1').onchange = () => load('population');

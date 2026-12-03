@@ -9,7 +9,7 @@ CATEGORIES = ["Kecil", "Sedang", "Besar"]
 CHANNELS = ["Toke", "Pedagang", "Konsumen Langsung"]
 
 
-def _number(value: Any) -> float | None:
+def parse_characteristics_number(value: Any) -> float | None:
     if pd.isna(value):
         return None
     if isinstance(value, (int, float)):
@@ -30,7 +30,7 @@ def _number(value: Any) -> float | None:
         return None
 
 
-def _channel(value: Any) -> str:
+def normalize_characteristics_channel(value: Any) -> str:
     label = str(value).strip().casefold()
     if label in ("konsumen", "konsumen langsung"):
         return "Konsumen Langsung"
@@ -53,10 +53,10 @@ def regional_characteristics_comparison(args: Any) -> dict[str, Any]:
     source = pd.read_csv(CHARACTERISTICS_DATA_PATH)
     source["kecamatan"] = source["kecamatan"].fillna("").astype(str).str.strip()
     source["kabupaten"] = source["kabupaten"].fillna("").astype(str).str.strip()
-    source["channel"] = source["pembeli"].fillna("").map(_channel)
+    source["channel"] = source["pembeli"].fillna("").map(normalize_characteristics_channel)
     source["category"] = source["kategori_berat"].fillna("").map(_category)
-    source["weight_kg"] = source["berat_rata_rata_kg"].map(_number)
-    source["price_per_kg"] = source["harga_jual_per_kg"].map(_number)
+    source["weight_kg"] = source["berat_rata_rata_kg"].map(parse_characteristics_number)
+    source["price_per_kg"] = source["harga_jual_per_kg"].map(parse_characteristics_number)
     missing_category = source["category"].eq("")
     weight_category = pd.cut(
         source["weight_kg"],
@@ -71,7 +71,7 @@ def regional_characteristics_comparison(args: Any) -> dict[str, Any]:
 
     region_a = str(args.get("region_a") or "")
     region_b = str(args.get("region_b") or "")
-    channel = _channel(args.get("sales_channel")) if args.get("sales_channel") else ""
+    channel = normalize_characteristics_channel(args.get("sales_channel")) if args.get("sales_channel") else ""
     data = source[source["price_per_kg"].gt(0)].copy()
     if channel:
         data = data[data["channel"] == channel]
