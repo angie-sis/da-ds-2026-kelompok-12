@@ -85,6 +85,48 @@ function horizontalChart(id, label, rows, key, format) {
   });
 }
 
+function horizontalChart(id, label, rows, field, formatter = fmt) {
+    if (charts[id]) {
+        charts[id].destroy();
+    }
+
+    charts[id] = new Chart($(id), {
+        type: 'bar',
+        data: {
+            labels: rows.map(row => row.kecamatan),
+            datasets: [{
+                label: label,
+                data: rows.map(row => row[field]),
+                backgroundColor: ['#0d9488', '#f59e0b'],
+                borderRadius: 6
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: value => formatter(value)
+                    }
+                },
+                y: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+}
+
 function table(id, heads, rows) {
   $(id).innerHTML = `<thead><tr>${heads.map(head => `<th>${head}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(value => `<td>${value ?? '-'}</td>`).join('')}</tr>`).join('')}</tbody>`;
 }
@@ -158,7 +200,7 @@ async function population() {
     query.set('wilayah1', wilayah1);
     query.set('wilayah2', wilayah2);
 
-    const result = await api('/api/regional-comparison?' + query);
+    const result = await api('/api/area-comparison?' + query);
     const data = result.data;
 
     horizontalChart(
@@ -392,6 +434,7 @@ async function quality() {
 }
 async function prediction() { const data = await api('/api/prediction-metrics'); $('metrics').innerHTML = Object.entries(data.models).map(([name, model]) => `<div class="metric-row"><div class="metric"><small>${name}</small><b>MAE ${money(model.mae)}</b></div><div class="metric"><small>RMSE</small><b>${money(model.rmse)}</b></div><div class="metric"><small>R²</small><b>${model.r2}</b></div></div>`).join('') + `<small>${data.warning}</small>`; const model = data.models[data.model_used]; chart('modelChart', 'line', model.actual.map((_, index) => index + 1), [{label: 'Aktual', data: model.actual, borderColor: '#0d9488'}, {label: 'Prediksi', data: model.predicted, borderColor: '#f59e0b'}]); }
 async function load(page) { try { if (page === 'overview') await overview(); if (page === 'trends') await trends(); if (page === 'population') await population(); if (page === 'sales') await sales(); if (page === 'categories') await categories(); if (page === 'market') await market(); if (page === 'quality') await quality(); if (page === 'prediction') await prediction(); } catch (error) { $('error').textContent = error.message; $('error').className = 'alert alert-danger'; } }
+
 function closeMobileNav() {
   const sidebar = document.querySelector('.sidebar');
   sidebar.classList.remove('open');
@@ -401,6 +444,13 @@ function navigate(page) { closeMobileNav(); document.querySelectorAll('.page').f
 document.querySelectorAll('nav a').forEach(anchor => anchor.onclick = () => navigate(anchor.dataset.page));
 ['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => $(id).onchange = () => { updateExportLinks(); load(document.querySelector('.page.active').id); });
 $('weeklyMonth').onchange = () => load('trends');
+=======
+function navigate(page) { document.querySelectorAll('.page').forEach(element => element.classList.toggle('active', element.id === page)); document.querySelectorAll('nav a').forEach(element => element.classList.toggle('active', element.dataset.page === page)); $('title').textContent = document.querySelector(`nav a[data-page="${page}"]`).textContent.trim(); $('pageHeader').classList.toggle('d-none', page === 'categories'); $('globalFilters').classList.toggle('d-none', page === 'categories');$('kecamatanFilter').classList.toggle('d-none', page === 'population'); $('error').className = 'alert d-none'; load(page); }
+document.querySelectorAll('nav a').forEach(anchor => anchor.onclick = () => navigate(anchor.dataset.page));
+['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => $(id).onchange = () => load(document.querySelector('.page.active').id));
+$('wilayah1').onchange = () => load('population');
+$('wilayah2').onchange = () => load('population');
+
 $('reset').onclick = () => {
   ['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => $(id).value = '');
   if ($('comparisonChannel')) $('comparisonChannel').value = '';
@@ -433,11 +483,30 @@ async function loadOptions() {
   const rows = await api('/api/sales');
   const regions = [...new Set(rows.rows.map(row => row.kecamatan).filter(Boolean))];
   const channels = [...new Set(rows.rows.map(row => row.jalur_penjualan).filter(Boolean))];
+
   regions.forEach(value => {
     ['kecamatan', 'predictionKecamatan', 'regionA', 'regionB'].forEach(id => $(id).add(new Option(value, value)));
     $('wilayah1').add(new Option(value, value));
     $('wilayah2').add(new Option(value, value));
   });
+=======
+ 
+regions.forEach(value => {
+    $('kecamatan').insertAdjacentHTML('beforeend', `<option value="${value}">${value}</option>`);
+    $('predictionKecamatan').insertAdjacentHTML('beforeend', `<option value="${value}">${value}</option>`);
+    $('regionA').insertAdjacentHTML('beforeend', `<option value="${value}">${value}</option>`);
+    $('regionB').insertAdjacentHTML('beforeend', `<option value="${value}">${value}</option>`);
+
+    // Mengisi pilihan untuk perbandingan Analisis Wilayah
+    $('wilayah1').insertAdjacentHTML('beforeend', `<option value="${value}">${value}</option>`);
+    $('wilayah2').insertAdjacentHTML('beforeend', `<option value="${value}">${value}</option>`);
+});
+
+if (regions.length > 1) {
+    $('wilayah1').value = regions[0];
+    $('wilayah2').value = regions.find(value => value !== regions[0]) || '';
+}
+
   channels.forEach(value => {
     ['jalur_penjualan', 'predictionJalur', 'comparisonChannel'].forEach(id => $(id).add(new Option(value, value)));
   });

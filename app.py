@@ -1,18 +1,58 @@
 import os
 
 import pandas as pd
+
 from flask import Flask, jsonify, render_template, request
 
 from services.data_service import load_data
 from services.prediction_service import predict, train
+=======
+from services.data_service import filtered, load_data, prepare_data, records, save_active_data
+from services.analytics_service import animal_categories, quality, price_trends, regional, regional_area_comparison, regional_comparison, sales_channels, summary
+from services.prediction_service import MODEL_PATH, predict, train
+
 
 app = Flask(__name__)
 
 
 @app.get("/")
 def home():
+
     api_base = os.environ.get("FARMSCOPE_API_BASE", "http://127.0.0.1:8080").rstrip("/")
     return render_template("index.html", api_base=api_base)
+
+    return render_template("index.html")
+
+@app.get("/api/summary")
+def api_summary(): return jsonify(summary(DATA, request.args))
+
+@app.get("/api/price-trends")
+def api_price_trends(): return jsonify(price_trends(DATA, request.args))
+
+@app.get("/api/regional-analysis")
+def api_regional(): return jsonify(regional(DATA, request.args))
+
+@app.get("/api/area-comparison")
+def api_area_comparison():
+    result = regional_area_comparison(DATA, request.args)
+
+    if "error" in result:
+        return jsonify(result), 400
+
+    return jsonify(result)
+
+@app.get("/api/regional-comparison")
+def api_regional_comparison():
+    result = regional_comparison(DATA, request.args)
+
+    if "error" in result:
+        return jsonify(result), 400
+
+    return jsonify(result)
+
+@app.get("/api/sales-channels")
+def api_sales_channels(): return jsonify(sales_channels(DATA, request.args))
+
 
 
 @app.get("/api/prediction-metrics")
