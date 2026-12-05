@@ -9,6 +9,7 @@ const params = () => {
   return result;
 };
 
+
 function trendParams() {
     const result = new URLSearchParams();
 
@@ -18,12 +19,17 @@ function trendParams() {
         }
     });
 
-    if ($('weeklyMonth').value) {
+    if ($('weeklyMonth')?.value) {
         result.set('weekly_month', $('weeklyMonth').value);
+    }
+
+    if ($('monthlyYear')?.value) {
+        result.set('monthly_year', $('monthlyYear').value);
     }
 
     return result;
 }
+
 
 async function api(url, options) {
   const response = await fetch(url, options);
@@ -364,6 +370,18 @@ async function load(page) { try { if (page === 'overview') await overview(); if 
 function navigate(page) { document.querySelectorAll('.page').forEach(element => element.classList.toggle('active', element.id === page)); document.querySelectorAll('nav a').forEach(element => element.classList.toggle('active', element.dataset.page === page)); $('title').textContent = document.querySelector(`nav a[data-page="${page}"]`).textContent.trim(); $('pageHeader').classList.toggle('d-none', page === 'categories'); $('globalFilters').classList.toggle('d-none', page === 'categories');$('kecamatanFilter').classList.toggle('d-none', page === 'population'); $('error').className = 'alert d-none'; load(page); }
 document.querySelectorAll('nav a').forEach(anchor => anchor.onclick = () => navigate(anchor.dataset.page));
 ['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => $(id).onchange = () => load(document.querySelector('.page.active').id));
+
+
+['weeklyMonth', 'monthlyYear'].forEach(id => {
+    if ($(id)) {
+        $(id).onchange = () => {
+            if ($('trends').classList.contains('active')) {
+                load('trends');
+            }
+        };
+    }
+});
+
 $('wilayah1').onchange = () => load('population');
 $('wilayah2').onchange = () => load('population');
 $('reset').onclick = () => {
