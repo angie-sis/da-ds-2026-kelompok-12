@@ -2,7 +2,9 @@ from pathlib import Path
 from flask import Flask, jsonify, render_template, request, send_file
 import pandas as pd
 from services.data_service import filtered, load_data, prepare_data, records, save_active_data
-from services.analytics_service import animal_categories, quality, price_trends, regional, regional_area_comparison, regional_comparison, sales_channels, summary
+from services.analytics_service import animal_categories, quality, price_trends, regional, regional_area_comparison, summary
+from services.characteristics_service import regional_characteristics_comparison
+from services.sales_channels_service import sales_channel_summary
 from services.prediction_service import MODEL_PATH, predict, train
 
 app = Flask(__name__)
@@ -33,15 +35,10 @@ def api_area_comparison():
 
 @app.get("/api/regional-comparison")
 def api_regional_comparison():
-    result = regional_comparison(DATA, request.args)
-
-    if "error" in result:
-        return jsonify(result), 400
-
-    return jsonify(result)
+    return jsonify(regional_characteristics_comparison(request.args))
 
 @app.get("/api/sales-channels")
-def api_sales_channels(): return jsonify(sales_channels(DATA, request.args))
+def api_sales_channels(): return jsonify(sales_channel_summary(request.args))
 
 @app.get("/api/sales")
 def api_sales():
@@ -52,7 +49,7 @@ def api_sales():
 def api_categories(): return jsonify(animal_categories(DATA, request.args))
 
 @app.get("/api/market-tokes")
-def api_market(): return jsonify(sales_channels(DATA, request.args))
+def api_market(): return jsonify(sales_channel_summary(request.args))
 
 @app.get("/api/data-quality")
 def api_quality(): return jsonify(quality(DATA))

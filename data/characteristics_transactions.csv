@@ -1,0 +1,291 @@
+id_transaksi,tanggal_penjualan,id_peternakan,kabupaten,kecamatan,pembeli,jumlah_babi,umur_ternak(bulan),jenis_kelamin,ras_ternak,total_berat_kg,berat_rata_rata_kg,kategori_berat,harga_jual_per_ekor,total_penjualan,harga_jual_per_kg
+TRX1,03/01/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,8,Betina,Durok,"72,0","72,0",,Rp2.556.000,Rp 2.556.000,
+TRX2,04/01/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,17,Jantan,Durok,"89,0","89,0",,Rp3.069.000,Rp 3.069.000,
+TRX3,07/01/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,6,Betina,Durok,"90,0","90,0",,Rp3.069.000,Rp 3.069.000,
+TRX4,07/01/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,8,Jantan,Durok,"92,0","92,0",,Rp3.069.000,Rp 3.069.000,
+TRX5,07/01/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,7,Betina,Durok,"96,0","96,0",,Rp3.069.000,Rp 3.069.000,
+TRX6,15/01/2026,PTN005,Kabupaten Toba,Laguboti,Konsumen,1,7,Jantan,Durok,"102,0","102,0",,Rp3.202.000,Rp 3.202.000,
+TRX7,10/02/2026,PTN003,Kabupaten Toba,Porsea,Konsumen,1,10,Jantan,Lokal,"89,1","89,1",,Rp3.202.000,Rp 3.202.000,
+TRX8,22/02/2026,PTN005,Kabupaten Toba,Laguboti,Toke,1,16,Jantan,Lokal,"106,0","106,0",,Rp3.344.000,Rp 3.344.000,
+TRX9,22/02/2026,PTN005,Kabupaten Toba,Laguboti,Toke,1,12,Jantan,Lokal,104,"104,0",,Rp3.344.000,Rp 3.344.000,
+TRX10,14/03/2026,PTN002,Kabupaten Toba,Porsea,Pedagang,1,5,Jantan,Durok,"51,3","51,3",,Rp1.840.000,Rp 1.840.000,
+TRX11,24/03/2026,PTN003,Kabupaten Toba,Porsea,Toke,1,14,Jantan,Lokal,"76,9","76,9",,Rp2.490.000,Rp 2.490.000,
+TRX12,26/03/2026,PTN002,Kabupaten Toba,Porsea,Toke,1,6,Jantan,Durok,"61,8","61,8",,Rp1.900.000,Rp 1.900.000,
+TRX13,20/04/2026,PTN003,Kabupaten Toba,Laguboti,Toke,1,6,Betina,Durok,"82,1","82,1",,Rp2.850.000,Rp 2.850.000,
+TRX14,28/04/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,6,Jantan,Durok,"87,7","87,7",,Rp2.980.000,Rp 2.980.000,
+TRX15,28/04/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,4,Jantan,Durok,"88,0","88,0",,Rp2.980.000,Rp 2.980.000,
+TRX16,27/05/2026,PTN007,Kabupaten Toba,Laguboti,Pedagang,1,8,Betina,Lokal,"80,0","80,0",,Rp2.940.000,Rp 2.940.000,
+TRX17,28/05/2026,PTN008,Kabupaten Toba,Porsea,Toke,1,5,Betina,Lokal,"62,8","62,8",,Rp1.980.000,Rp 1.980.000,
+TRX18,30/05/2026,PTN001,Kabupaten Toba,Laguboti,Konsumen,2,11,Jantan,Durok,"92,9","46,5",,Rp3.620.000,Rp 7.240.000,
+TRX19,02/04/2026,PTN005,Kabupaten Toba,Laguboti,Toke,1,16,Betina,LOCAL,"24,5","24,5",Sedang,Rp858.000,Rp 858.000,
+TRX20,02/04/2026,PTN005,Kabupaten Toba,Laguboti,Toke,1,16,Betina,LOCAL,"24,5","24,5",Sedang,Rp858.000,Rp 858.000,
+TRX21,29/04/2026,PTN005,Kabupaten Toba,Laguboti,Toke,1,13,Jantan,Durok,96,"96,0",Sedang,Rp3.450.000,Rp 3.450.000,
+TRX22,16/07/2026,PTN003,Kabupaten Toba,Porsea,Konsumen,1,11,Betina,local,"79,9","79,9",Sedang,Rp2.470.000,Rp 2.470.000,
+TRX23,26/06/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,7,Jantan,Lokal,"85,5","85,5",Sedang,Rp3.180.000,Rp 3.180.000,
+TRX24,01/06/2026,PTN001,Kabupaten Toba,Balige,Pedagang,1,10,Betina,durok,"64,9","64,9",Sedang,Rp2.340.000,Rp 2.340.000,
+TRX25,03/06/2026,PTN001,Kabupaten Toba,Balige,Toke,1,11,Jantan,Durok,"91,5","91,5",Sedang,Rp3.450.000,Rp 3.450.000,
+TRX26,08/06/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,18,Betina,Lokal,"64,4","64,4",Kurus,Rp2.190.000,Rp 2.190.000,
+TRX27,08/06/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,18,Betina,Lokal,"64,4","64,4",Kurus,Rp2.190.000,Rp 2.190.000,
+TRX28,08/06/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,18,Betina,Lokal,"64,4","64,4",Kurus,Rp2.190.000,Rp 2.190.000,
+TRX29,08/06/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,18,Betina,Lokal,"64,4","64,4",Kurus,Rp2.190.000,Rp 2.190.000,
+TRX30,08/06/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,1,8,Jantan,DUROC,"112,1","112,1",Sedang,Rp3.787.000,Rp 3.787.000,
+TRX31,08/06/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,1,8,Jantan,DUROC,"112,1","112,1",Sedang,Rp3.787.000,Rp 3.787.000,
+TRX32,09/06/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,18,Betina,duroc,"44,5","44,5",Gemuk,Rp1.335.000,Rp 1.335.000,
+TRX33,09/06/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,18,Betina,duroc,"44,5","44,5",Gemuk,Rp1.345.000,Rp 1.345.000,
+TRX34,09/06/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,18,Betina,duroc,"44,5","44,5",Gemuk,Rp1.335.000,Rp 1.335.000,
+TRX35,09/06/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,18,Betina,duroc,"44,5","44,5",Gemuk,Rp1.345.000,Rp 1.345.000,
+TRX36,09/06/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,18,Betina,duroc,"44,5","44,5",Gemuk,Rp1.335.000,Rp 1.335.000,
+TRX37,11/06/2026,PTN005,Kabupaten Toba,Laguboti,Toke,1,11,Jantan,LOCAL,95,"95,0",Sedang,Rp2.900.000,Rp 2.900.000,
+TRX38,11/06/2026,PTN005,Kabupaten Toba,Laguboti,Toke,1,11,Jantan,LOCAL,95,"95,0",Sedang,Rp2.990.000,Rp 2.990.000,
+TRX39,06/08/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,12,Jantan,duroc,130,"130,0",Sedang,Rp4.670.000,Rp 4.670.000,
+TRX40,07/08/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,7,Jantan,Duroc,"76,4","76,4",Sedang,Rp2.470.000,Rp 2.470.000,
+TRX41,07/08/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,7,Jantan,Duroc,"76,4","76,4",Sedang,Rp2.480.000,Rp 2.480.000,
+TRX42,08/08/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,18,Jantan,Duroc,"71,4","71,4",Sedang,Rp2.470.000,Rp 2.470.000,
+TRX43,08/08/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,18,Jantan,Duroc,"71,4","71,4",Sedang,Rp2.450.000,Rp 2.450.000,
+TRX44,08/08/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,18,Jantan,Duroc,"71,4","71,4",Sedang,Rp2.460.000,Rp 2.460.000,
+TRX45,10/08/2026,PTN002,Kabupaten Toba,Porsea,Konsumen,1,14,Betina,Duroc,"72,2","72,2",Sedang,Rp2.810.000,Rp 2.810.000,
+TRX46,10/08/2026,PTN002,Kabupaten Toba,Porsea,Konsumen,1,14,Betina,Duroc,"72,2","72,2",Sedang,Rp2.810.000,Rp 2.810.000,
+TRX47,11/08/2026,PTN001,Kabupaten Toba,Balige,Toke,1,9,Jantan,Duroc,116,"116,0",Gemuk,Rp41.400.000,Rp 41.400.000,
+TRX48,11/08/2026,PTN001,Kabupaten Toba,Balige,Toke,1,9,Jantan,Duroc,116,"116,0",Gemuk,Rp4.120.000,Rp 4.120.000,
+TRX49,13/08/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,7,Betina,duroc,"85,8","85,8",Sedang,Rp3.070.000,Rp 3.070.000,
+TRX50,13/08/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,7,Betina,duroc,"85,8","85,8",Sedang,Rp3.080.000,Rp 3.080.000,
+TRX51,13/08/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,7,Betina,duroc,"85,8","85,8",Sedang,Rp3.080.000,Rp 3.080.000,
+TRX52,16/08/2026,PTN002,Kabupaten Toba,Porsea,Pedagang,1,6,Betina,durok,"44,6","44,6",Gemuk,Rp1.510.000,Rp 1.510.000,
+TRX53,16/08/2026,PTN002,Kabupaten Toba,Porsea,Pedagang,1,6,Betina,durok,"44,6","44,6",Gemuk,Rp1.510.000,Rp 1.510.000,
+TRX54,16/08/2026,PTN002,Kabupaten Toba,Porsea,Pedagang,1,6,Betina,durok,"44,6","44,6",Gemuk,Rp1.520.000,Rp 1.520.000,
+TRX55,01/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Lokal,100,"100,0",,Rp5.100.000,Rp 5.100.000,Rp50.000
+TRX56,02/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Duroc,73,"73,0",,Rp3.650.000,Rp 3.650.000,Rp50.000
+TRX57,03/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Lokal,98,"98,0",,Rp4.900.000,Rp 4.900.000,Rp50.000
+TRX58,04/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Duroc,91,"91,0",,Rp4.550.000,Rp 4.550.000,Rp50.000
+TRX59,05/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Betina,Duroc,84,"84,0",,Rp4.200.000,Rp 4.200.000,Rp50.000
+TRX60,06/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,17,Jantan,Duroc,90,"90,0",,Rp4.500.000,Rp 4.500.000,Rp50.000
+TRX61,07/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Duroc,90,"90,0",,Rp4.500.000,Rp 4.500.000,Rp50.000
+TRX62,08/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Duroc,88,"88,0",,Rp4.400.000,Rp 4.400.000,Rp50.000
+TRX63,09/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Duroc,97,"97,0",,Rp4.850.000,Rp 4.850.000,Rp50.000
+TRX64,10/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Duroc,80,"80,0",,Rp4.000.000,Rp 4.000.000,Rp50.000
+TRX65,11/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,15,Jantan,Duroc,68,"68,0",,Rp3.400.000,Rp 3.400.000,Rp50.000
+TRX66,12/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,9,Jantan,Duroc,230,"76,7",,Rp3.833.333,Rp 11.499.999,Rp50.000
+TRX67,13/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Duroc,95,"95,0",,Rp4.750.000,Rp 4.750.000,Rp50.000
+TRX68,14/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Duroc,79,"79,0",,Rp3.950.000,Rp 3.950.000,Rp50.000
+TRX69,15/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Lokal,96,"96,0",,Rp4.800.000,Rp 4.800.000,Rp50.000
+TRX70,16/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Lokal,78,"78,0",,Rp3.900.000,Rp 3.900.000,Rp50.000
+TRX71,17/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,16,Jantan,Lokal,67,"67,0",,Rp3.350.000,Rp 3.350.000,Rp50.000
+TRX72,18/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,18,Jantan,Lokal,85,"85,0",,Rp4.250.000,Rp 4.250.000,Rp50.000
+TRX73,19/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,18,Jantan,Lokal,98,"98,0",,Rp4.900.000,Rp 4.900.000,Rp50.000
+TRX74,20/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,18,Jantan,Lokal,96,"96,0",,Rp4.800.000,Rp 4.800.000,Rp50.000
+TRX75,21/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Betina,Lokal,100,"100,0",,Rp5.150.000,Rp 5.150.000,Rp50.000
+TRX76,22/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Lokal,79,"79,0",,Rp3.950.000,Rp 3.950.000,Rp50.000
+TRX77,23/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Jantan,Lokal,96,"96,0",,Rp4.800.000,Rp 4.800.000,Rp50.000
+TRX78,24/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,17,Jantan,Lokal,70,"70,0",,Rp3.500.000,Rp 3.500.000,Rp50.000
+TRX79,25/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,18,Jantan,duroc,288,"96,0",,Rp4.800.000,Rp 14.400.000,Rp50.000
+TRX80,26/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,5,Betina,Lokal,82,"82,0",,Rp4.100.000,Rp 4.100.000,Rp50.000
+TRX81,27/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,18,Jantan,Lokal,204,"102,0",,Rp5.100.000,Rp 10.200.000,Rp50.000
+TRX82,28/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Betina,duroc,95,"95,0",,Rp4.750.000,Rp 4.750.000,Rp50.000
+TRX83,29/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,16,Jantan,duroc,133,"66,5",,Rp3.325.000,Rp 6.650.000,Rp50.000
+TRX84,30/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,16,Jantan,Lokal,252,"84,0",,Rp4.200.000,Rp 12.600.000,Rp50.000
+TRX85,31/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,12,Betina,Lokal,76,"38,0",,Rp1.900.000,Rp 3.800.000,Rp50.000
+TRX86,01/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,8,Betina,Lokal,198,"66,0",,Rp3.300.000,Rp 9.900.000,Rp50.000
+TRX87,02/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Lokal,106,"106,0",,Rp5.300.000,Rp 5.300.000,Rp50.000
+TRX88,03/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,10,Betina,Lokal,188,"94,0",,Rp4.700.000,Rp 9.400.000,Rp50.000
+TRX89,04/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Landrace,104,"104,0",,Rp5.200.000,Rp 5.200.000,Rp50.000
+TRX90,05/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Landrace,100,"100,0",,Rp5.000.000,Rp 5.000.000,Rp50.000
+TRX91,06/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Landrace,93,"93,0",,Rp4.650.000,Rp 4.650.000,Rp50.000
+TRX92,07/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Betina,Lokal,168,"84,0",,Rp4.200.000,Rp 8.400.000,Rp50.000
+TRX93,08/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,12,Jantan,Landrace,162,"81,0",,Rp4.050.000,Rp 8.100.000,Rp50.000
+TRX94,09/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Betina,Duroc,95,"95,0",,Rp4.750.000,Rp 4.750.000,Rp50.000
+TRX95,10/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Landrace,99,"99,0",,Rp4.950.000,Rp 4.950.000,Rp50.000
+TRX96,11/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Duroc,55,"55,0",,Rp2.750.000,Rp 2.750.000,Rp50.000
+TRX97,12/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Landrace,91,"91,0",,Rp4.550.000,Rp 4.550.000,Rp50.000
+TRX98,13/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Landrace,58,"58,0",,Rp2.900.000,Rp 2.900.000,Rp50.000
+TRX99,14/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,6,Jantan,Duroc,243,"81,0",,Rp4.050.000,Rp 12.150.000,Rp50.000
+TRX100,15/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,9,Betina,Lokal,237,"79,0",,Rp3.950.000,Rp 11.850.000,Rp50.000
+TRX101,16/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Lokal,108,"108,0",,Rp5.400.000,Rp 5.400.000,Rp50.000
+TRX102,17/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Duroc,112,"112,0",,Rp5.600.000,Rp 5.600.000,Rp50.000
+TRX103,18/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Duroc,102,"102,0",,Rp5.100.000,Rp 5.100.000,Rp50.000
+TRX104,19/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,13,Betina,Landrace,176,"88,0",,Rp4.400.000,Rp 8.800.000,Rp50.000
+TRX105,20/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Lokal,93,"93,0",,Rp4.650.000,Rp 4.650.000,Rp50.000
+TRX106,21/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,13,Betina,Lokal,204,"68,0",,Rp3.400.000,Rp 10.200.000,Rp50.000
+TRX107,22/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Jantan,Duroc,144,"72,0",,Rp3.600.000,Rp 7.200.000,Rp50.000
+TRX108,23/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Lokal,103,"103,0",,Rp5.150.000,Rp 5.150.000,Rp50.000
+TRX109,24/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Landrace,105,"105,0",,Rp5.250.000,Rp 5.250.000,Rp50.000
+TRX110,25/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Jantan,Landrace,202,"101,0",,Rp5.050.000,Rp 10.100.000,Rp50.000
+TRX111,26/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Duroc,102,"102,0",,Rp5.100.000,Rp 5.100.000,Rp50.000
+TRX112,27/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,7,Betina,Duroc,188,"94,0",,Rp4.700.000,Rp 9.400.000,Rp50.000
+TRX113,28/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,11,Jantan,Lokal,228,"76,0",,Rp3.800.000,Rp 11.400.000,Rp50.000
+TRX114,01/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,8,Betina,Lokal,198,"66,0",,Rp3.300.000,Rp 9.900.000,Rp50.000
+TRX115,02/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Lokal,106,"106,0",,Rp5.300.000,Rp 5.300.000,Rp50.000
+TRX116,03/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,10,Betina,Lokal,188,"94,0",,Rp4.700.000,Rp 9.400.000,Rp50.000
+TRX117,04/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Landrace,104,"104,0",,Rp5.200.000,Rp 5.200.000,Rp50.000
+TRX118,05/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Landrace,100,"100,0",,Rp5.000.000,Rp 5.000.000,Rp50.000
+TRX119,06/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Landrace,93,"93,0",,Rp4.650.000,Rp 4.650.000,Rp50.000
+TRX120,07/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Betina,Lokal,168,"84,0",,Rp4.200.000,Rp 8.400.000,Rp50.000
+TRX121,08/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,12,Jantan,Landrace,162,"81,0",,Rp4.050.000,Rp 8.100.000,Rp50.000
+TRX122,09/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Betina,Duroc,95,"95,0",,Rp4.750.000,Rp 4.750.000,Rp50.000
+TRX123,10/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Landrace,99,"99,0",,Rp4.950.000,Rp 4.950.000,Rp50.000
+TRX124,11/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Duroc,55,"55,0",,Rp2.750.000,Rp 2.750.000,Rp50.000
+TRX125,12/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Landrace,91,"91,0",,Rp4.550.000,Rp 4.550.000,Rp50.000
+TRX126,13/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Landrace,58,"58,0",,Rp2.900.000,Rp 2.900.000,Rp50.000
+TRX127,14/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,6,Jantan,Duroc,243,"81,0",,Rp4.050.000,Rp 12.150.000,Rp50.000
+TRX128,15/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,9,Betina,Lokal,237,"79,0",,Rp3.950.000,Rp 11.850.000,Rp50.000
+TRX129,16/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Lokal,108,"108,0",,Rp5.400.000,Rp 5.400.000,Rp50.000
+TRX130,17/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Duroc,112,"112,0",,Rp5.600.000,Rp 5.600.000,Rp50.000
+TRX131,18/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Duroc,102,"102,0",,Rp5.100.000,Rp 5.100.000,Rp50.000
+TRX132,19/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,13,Betina,Landrace,176,"88,0",,Rp4.400.000,Rp 8.800.000,Rp50.000
+TRX133,20/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Lokal,93,"93,0",,Rp4.650.000,Rp 4.650.000,Rp50.000
+TRX134,21/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,13,Betina,Lokal,204,"68,0",,Rp3.400.000,Rp 10.200.000,Rp50.000
+TRX135,22/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Jantan,Duroc,144,"72,0",,Rp3.600.000,Rp 7.200.000,Rp50.000
+TRX136,23/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Lokal,103,"103,0",,Rp5.150.000,Rp 5.150.000,Rp50.000
+TRX137,24/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Landrace,105,"105,0",,Rp5.250.000,Rp 5.250.000,Rp50.000
+TRX138,25/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Jantan,Landrace,202,"101,0",,Rp5.050.000,Rp 10.100.000,Rp50.000
+TRX139,26/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Duroc,102,"102,0",,Rp5.100.000,Rp 5.100.000,Rp50.000
+TRX140,27/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,7,Betina,Duroc,188,"94,0",,Rp4.700.000,Rp 9.400.000,Rp50.000
+TRX141,28/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,11,Jantan,Lokal,228,"76,0",,Rp3.800.000,Rp 11.400.000,Rp50.000
+TRX142,01/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,11,Jantan,Duroc,219,"73,0",,Rp3.650.000,Rp 10.950.000,Rp50.000
+TRX143,02/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,11,Betina,Lokal,160,"80,0",,Rp4.000.000,Rp 8.000.000,Rp50.000
+TRX144,03/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Landrace,64,"64,0",,Rp3.200.000,Rp 3.200.000,Rp50.000
+TRX145,04/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Betina,Duroc,79,"79,0",,Rp3.950.000,Rp 3.950.000,Rp50.000
+TRX146,05/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Lokal,85,"85,0",,Rp4.250.000,Rp 4.250.000,Rp50.000
+TRX147,06/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Landrace,88,"88,0",,Rp4.400.000,Rp 4.400.000,Rp50.000
+TRX148,07/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,13,Betina,Landrace,201,"67,0",,Rp3.350.000,Rp 10.050.000,Rp50.000
+TRX149,08/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,14,Betina,Landrace,174,"87,0",,Rp4.350.000,Rp 8.700.000,Rp50.000
+TRX150,09/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Lokal,55,"55,0",,Rp2.750.000,Rp 2.750.000,Rp50.000
+TRX151,10/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Lokal,94,"94,0",,Rp4.700.000,Rp 4.700.000,Rp50.000
+TRX152,11/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Lokal,75,"75,0",,Rp3.750.000,Rp 3.750.000,Rp50.000
+TRX153,12/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Betina,Duroc,75,"75,0",,Rp3.750.000,Rp 3.750.000,Rp50.000
+TRX154,13/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Betina,Lokal,97,"97,0",,Rp4.850.000,Rp 4.850.000,Rp50.000
+TRX155,14/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,8,Betina,Landrace,170,"85,0",,Rp4.250.000,Rp 8.500.000,Rp50.000
+TRX156,15/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,11,Betina,Lokal,273,"91,0",,Rp4.550.000,Rp 13.650.000,Rp50.000
+TRX157,16/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Lokal,89,"89,0",,Rp4.450.000,Rp 4.450.000,Rp50.000
+TRX158,17/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Duroc,104,"104,0",,Rp5.200.000,Rp 5.200.000,Rp50.000
+TRX159,18/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Duroc,96,"96,0",,Rp4.800.000,Rp 4.800.000,Rp50.000
+TRX160,19/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Lokal,84,"84,0",,Rp4.200.000,Rp 4.200.000,Rp50.000
+TRX161,20/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Lokal,104,"104,0",,Rp5.200.000,Rp 5.200.000,Rp50.000
+TRX162,21/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,11,Betina,Landrace,194,"97,0",,Rp4.850.000,Rp 9.700.000,Rp50.000
+TRX163,22/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,11,Jantan,Lokal,158,"79,0",,Rp3.950.000,Rp 7.900.000,Rp50.000
+TRX164,23/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Lokal,98,"98,0",,Rp4.900.000,Rp 4.900.000,Rp50.000
+TRX165,24/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Landrace,66,"66,0",,Rp3.300.000,Rp 3.300.000,Rp50.000
+TRX166,25/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Betina,Landrace,106,"106,0",,Rp5.300.000,Rp 5.300.000,Rp50.000
+TRX167,26/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Landrace,108,"108,0",,Rp5.400.000,Rp 5.400.000,Rp50.000
+TRX168,27/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Duroc,84,"84,0",,Rp4.200.000,Rp 4.200.000,Rp50.000
+TRX169,28/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,9,Jantan,Landrace,240,"80,0",,Rp4.000.000,Rp 12.000.000,Rp50.000
+TRX170,29/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,12,Betina,Duroc,186,"62,0",,Rp3.100.000,Rp 9.300.000,Rp50.000
+TRX171,30/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Betina,Landrace,56,"56,0",,Rp2.800.000,Rp 2.800.000,Rp50.000
+TRX172,31/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Duroc,93,"93,0",,Rp4.650.000,Rp 4.650.000,Rp50.000
+TRX173,01/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Lokal,71,"71,0",,Rp3.550.000,Rp 3.550.000,Rp50.000
+TRX174,02/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Jantan,Lokal,84,"84,0",,Rp4.200.000,Rp 4.200.000,Rp50.000
+TRX175,03/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Duroc,80,"80,0",,Rp4.000.000,Rp 4.000.000,Rp50.000
+TRX176,04/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,6,Betina,Duroc,291,"97,0",,Rp4.850.000,Rp 14.550.000,Rp50.000
+TRX177,05/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,7,Betina,Duroc,142,"71,0",,Rp3.550.000,Rp 7.100.000,Rp50.000
+TRX178,06/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Betina,Landrace,56,"56,0",,Rp2.800.000,Rp 2.800.000,Rp50.000
+TRX179,07/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Lokal,57,"57,0",,Rp2.850.000,Rp 2.850.000,Rp50.000
+TRX180,08/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,8,Jantan,Duroc,110,"55,0",,Rp2.750.000,Rp 5.500.000,Rp50.000
+TRX181,09/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Landrace,69,"69,0",,Rp3.450.000,Rp 3.450.000,Rp50.000
+TRX182,10/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Landrace,79,"79,0",,Rp3.950.000,Rp 3.950.000,Rp50.000
+TRX183,11/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,8,Betina,Landrace,318,"106,0",,Rp5.300.000,Rp 15.900.000,Rp50.000
+TRX184,12/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,13,Jantan,Duroc,130,"65,0",,Rp3.250.000,Rp 6.500.000,Rp50.000
+TRX185,13/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Duroc,59,"59,0",,Rp2.950.000,Rp 2.950.000,Rp50.000
+TRX186,14/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,11,Jantan,Duroc,144,"72,0",,Rp3.600.000,Rp 7.200.000,Rp50.000
+TRX187,15/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,14,Betina,Lokal,70,"70,0",,Rp3.500.000,Rp 3.500.000,Rp50.000
+TRX188,16/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,13,Betina,Lokal,128,"64,0",,Rp3.200.000,Rp 6.400.000,Rp50.000
+TRX189,17/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,10,Jantan,Duroc,120,"60,0",,Rp3.000.000,Rp 6.000.000,Rp50.000
+TRX190,18/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,13,Betina,Landrace,202,"101,0",,Rp5.050.000,Rp 10.100.000,Rp50.000
+TRX191,19/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Jantan,Lokal,210,"105,0",,Rp5.250.000,Rp 10.500.000,Rp50.000
+TRX192,20/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Lokal,68,"68,0",,Rp3.400.000,Rp 3.400.000,Rp50.000
+TRX193,21/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,12,Jantan,Duroc,124,"62,0",,Rp3.100.000,Rp 6.200.000,Rp50.000
+TRX194,22/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,9,Betina,Landrace,212,"106,0",,Rp5.300.000,Rp 10.600.000,Rp50.000
+TRX195,23/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Betina,Lokal,87,"87,0",,Rp4.350.000,Rp 4.350.000,Rp50.000
+TRX196,24/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Lokal,100,"100,0",,Rp5.000.000,Rp 5.000.000,Rp50.000
+TRX197,25/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,9,Betina,Duroc,306,"102,0",,Rp5.100.000,Rp 15.300.000,Rp50.000
+TRX198,26/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,14,Jantan,Duroc,116,"58,0",,Rp2.900.000,Rp 5.800.000,Rp50.000
+TRX199,27/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Betina,Duroc,188,"94,0",,Rp4.700.000,Rp 9.400.000,Rp50.000
+TRX200,28/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Duroc,103,"103,0",,Rp5.150.000,Rp 5.150.000,Rp50.000
+TRX201,29/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Landrace,103,"103,0",,Rp5.150.000,Rp 5.150.000,Rp50.000
+TRX202,30/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Duroc,60,"60,0",,Rp3.000.000,Rp 3.000.000,Rp50.000
+TRX203,18/11/2026,PTN017,Kabupaten Tapanuli Utara,Tarutung,Pedagang,1,12,Jantan,Duroc,120,"120,0",,Rp5.800.000,Rp 5.800.000,
+TRX204,04/07/2026,PTN020,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,6,Jantan,Lokal,60,"60,0",,Rp2.100.000,Rp 2.100.000,
+TRX205,05/11/2026,PTN019,Kabupaten Tapanuli Utara,Sipoholon,Pedagang,3,10,Jantan,Lokal,300,"100,0",,Rp2.100.000,Rp 6.300.000,
+TRX206,18/11/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Toke,2,10,Jantan,Lokal,138,"69,0",,Rp1.890.000,Rp 3.780.000,
+TRX207,18/11/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,8,Jantan,Lokal,80,"80,0",,Rp2.350.000,Rp 2.350.000,
+TRX208,16/06/2026,PTN008,Kabupaten Toba,Porsea,Toke,2,5,Betina,Duroc,"69,8","34,9",Sedang,Rp2.582.000,Rp 5.164.000,Rp 37.000
+TRX209,17/06/2026,PTN007,Kabupaten Toba,Laguboti,Konsumen,3,6,Betina,Lokal,"285,0","95,0",Sedang,Rp1.575.000,Rp 4.725.000,Rp 30.000
+TRX210,17/06/2026,PTN007,Kabupaten Toba,Laguboti,Konsumen,1,5,Jantan,Duroc,"64,5","64,5",Sedang,Rp2.489.000,Rp 2.489.000,Rp 34.000
+TRX211,25/08/2026,PTN008,Kabupaten Toba,Porsea,Konsumen Langsung,1,10,Jantan,Duroc,95,"95,0",Besar,Rp3.250.000,Rp 3.250.000,Rp 37.000
+TRX212,27/08/2026,PTN010,Kabupaten Toba,Laguboti,Toke,4,8,Betina,Duroc,310,"77,5",Besar,Rp3.171.000,Rp 12.684.000,Rp 40.000
+TRX213,03/09/2026,PTN007,Kabupaten Toba,Laguboti,Konsumen,2,6,Betina,Duroc,125,"62,5",Kecil,Rp1.255.000,Rp 2.510.000,Rp 37.000
+TRX214,03/11/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,10,Jantan,Lokal,"78,5","78,5",Sedang,Rp2.740.000,Rp 2.740.000,
+TRX215,07/11/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Toke,3,12,Jantan,Lokal,315,"105,0",,Rp3.998.000,Rp 11.994.000,
+TRX216,01/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Betina,Duroc,,,,,Rp 0,
+TRX217,02/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,4,11,Betina,Duroc,,,,,Rp 0,
+TRX218,03/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,4,14,Jantan,Lokal,,,,,Rp 0,
+TRX219,04/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,12,Jantan,Lokal,,,,,Rp 0,
+TRX220,05/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Duroc,,,,,Rp 0,
+TRX221,06/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Duroc,,,,,Rp 0,
+TRX222,07/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Landrace,,,,,Rp 0,
+TRX223,08/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,13,Betina,Landrace,,,,,Rp 0,
+TRX224,09/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,4,8,Betina,Lokal,,,,,Rp 0,
+TRX225,10/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,11,Betina,Duroc,,,,,Rp 0,
+TRX226,11/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,14,Betina,Duroc,,,,,Rp 0,
+TRX227,12/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Landrace,,,,,Rp 0,
+TRX228,13/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Lokal,,,,,Rp 0,
+TRX229,14/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Landrace,,,,,Rp 0,
+TRX230,15/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,8,Betina,Duroc,,,,,Rp 0,
+TRX231,16/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,11,Jantan,Duroc,,,,,Rp 0,
+TRX232,17/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,4,14,Jantan,Duroc,,,,,Rp 0,
+TRX233,18/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Duroc,,,,,Rp 0,
+TRX234,19/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Landrace,,,,,Rp 0,
+TRX235,20/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,11,Betina,Duroc,,,,,Rp 0,
+TRX236,21/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Duroc,,,,,Rp 0,
+TRX237,22/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,14,Betina,Landrace,,,,,Rp 0,
+TRX238,23/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,4,11,Jantan,Landrace,,,,,Rp 0,
+TRX239,24/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,4,4,Jantan,Duroc,,,,,Rp 0,
+TRX240,06/11/2026,PTN016,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,4,Betina,Lokal,"65,8","65,8",Kecil,Rp2.170.000,Rp 2.170.000,
+TRX241,16/09/2026,PTN016,Kabupaten Tapanuli Utara,Tarutung,Toke,3,12,Jantan,Lokal,295,"98,3",,Rp3.840.000,Rp 11.520.000,
+TRX242,08/11/2026,PTN017,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,8,Betina,Durok,"76,5","76,5",,Rp2.600.000,Rp 2.600.000,
+TRX243,07/11/2026,PTN017,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,10,Jantan,Durok,"89,6","89,6",,Rp3.020.000,Rp 3.020.000,
+TRX244,08/11/2026,PTN016,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,5,Jantan,Lokal,75,"75,0",,Rp2.170.000,Rp 2.170.000,
+TRX245,10/09/2026,PTN020,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,10,,,,,,,#REF!,
+TRX246,19/08/2026,PTN018,Kabupaten Tapanuli Utara,Tarutung,Toke,2,,,,,,,,#REF!,
+TRX247,02/07/2026,PTN019,Kabupaten Tapanuli Utara,Tarutung,Toke,5,,,,,,,,#REF!,
+TRX248,18/09/2026,PTN018,Kabupaten Tapanuli Utara,Tarutung,Konsumen,2,,,,,,,,#REF!,
+TRX249,16/09/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,,,,,,,,#REF!,
+TRX250,08/10/2026,PTN020,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,,,,,,,,#REF!,
+TRX251,28/11/2026,PTN021,Kabupaten Toba,Laguboti,Toke,,,,,,,,,Rp 0,
+TRX252,29/11/2026,PTN021,Kabupaten Toba,Laguboti,Toke,,,,,,,,,Rp 0,
+TRX253,30/11/2026,PTN021,Kabupaten Toba,Laguboti,Toke,,,,,,,,,Rp 0,
+TRX254,01/12/2026,PTN021,Kabupaten Toba,Laguboti,Toke,,,,,,,,,Rp 0,
+TRX255,02/12/2026,PTN021,Kabupaten Toba,Laguboti,Toke,,,,,,,,,Rp 0,
+TRX256,,,,,,,,,,,,,,Rp 0,
+TRX257,,,,,,,,,,,,,,Rp 0,
+TRX258,,,,,,,,,,,,,,Rp 0,
+TRX259,,,,,,,,,,,,,,Rp 0,
+TRX260,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
+,,,,,,,,,,,,,,Rp 0,
