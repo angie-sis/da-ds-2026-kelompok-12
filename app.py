@@ -1,3 +1,4 @@
+
 from pathlib import Path
 
 import pandas as pd
@@ -10,6 +11,7 @@ from services.data_service import (
     records,
     save_active_data,
 )
+
 from services.analytics_service import (
     animal_categories,
     price_trends,
@@ -20,11 +22,25 @@ from services.analytics_service import (
     sales_channels,
     summary,
 )
-from services.prediction_service import MODEL_PATH, predict, train
+
+from services.characteristics_service import (
+    regional_characteristics_comparison,
+)
+
+from services.sales_channels_service import (
+    sales_channel_summary,
+)
+
+from services.prediction_service import (
+    MODEL_PATH,
+    predict,
+    train,
+)
 
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
+
 DATA = load_data()
 
 
@@ -60,12 +76,7 @@ def api_area_comparison():
 
 @app.get("/api/regional-comparison")
 def api_regional_comparison():
-    result = regional_comparison(DATA, request.args)
-
-    if "error" in result:
-        return jsonify(result), 400
-
-    return jsonify(result)
+    return jsonify(regional_characteristics_comparison(request.args))
 
 
 @app.get("/api/sales-channels")
@@ -76,7 +87,11 @@ def api_sales_channels():
 @app.get("/api/sales")
 def api_sales():
     data = filtered(DATA, request.args).sort_values("tanggal_jual")
-    return jsonify({"rows": records(data), "total": len(data)})
+
+    return jsonify({
+        "rows": records(data),
+        "total": len(data),
+    })
 
 
 @app.get("/api/animal-categories")
@@ -86,7 +101,7 @@ def api_categories():
 
 @app.get("/api/market-tokes")
 def api_market():
-    return jsonify(sales_channels(DATA, request.args))
+    return jsonify(sales_channel_summary(request.args))
 
 
 @app.get("/api/data-quality")
@@ -111,10 +126,14 @@ def api_upload():
     upload = request.files.get("file")
 
     if upload is None or not upload.filename:
-        return jsonify({"error": "Pilih file CSV terlebih dahulu."}), 400
+        return jsonify({
+            "error": "Pilih file CSV terlebih dahulu."
+        }), 400
 
     if not upload.filename.lower().endswith(".csv"):
-        return jsonify({"error": "Format file harus CSV."}), 400
+        return jsonify({
+            "error": "Format file harus CSV."
+        }), 400
 
     try:
         candidate = prepare_data(pd.read_csv(upload.stream))
@@ -129,7 +148,11 @@ def api_upload():
             "rows": len(DATA),
         })
 
-    except (ValueError, UnicodeDecodeError, pd.errors.ParserError) as error:
+    except (
+        ValueError,
+        UnicodeDecodeError,
+        pd.errors.ParserError,
+    ) as error:
         return jsonify({"error": str(error)}), 400
 
 
@@ -152,34 +175,52 @@ def api_predict():
         "kondisi_tubuh_dominan",
     )
 
-    missing = [key for key in required if payload.get(key) in (None, "")]
+    missing = [
+        key for key in required
+        if payload.get(key) in (None, "")
+    ]
 
     if missing:
-        return jsonify({"error": "Input wajib: " + ", ".join(missing)}), 400
+        return jsonify({
+            "error": "Input wajib: " + ", ".join(missing)
+        }), 400
 
     try:
-        payload["berat_rata_rata_kg"] = float(payload["berat_rata_rata_kg"])
-        payload["umur_rata_rata_bulan"] = float(payload["umur_rata_rata_bulan"])
+        payload["berat_rata_rata_kg"] = float(
+            payload["berat_rata_rata_kg"]
+        )
+
+        payload["umur_rata_rata_bulan"] = float(
+            payload["umur_rata_rata_bulan"]
+        )
 
         region_data = DATA[
-            DATA["kecamatan"].astype(str) == str(payload["kecamatan"])
+            DATA["kecamatan"].astype(str)
+            == str(payload["kecamatan"])
         ]
 
         if region_data.empty:
-            return jsonify({"error": "Kecamatan belum memiliki data."}), 400
+            return jsonify({
+                "error": "Kecamatan belum memiliki data."
+            }), 400
 
         payload["populasi_babi_kecamatan_ekor"] = float(
             region_data["populasi_babi_kecamatan_ekor"].median()
         )
+
         payload["produksi_babi_bulanan_kecamatan_ekor"] = float(
-            region_data["produksi_babi_bulanan_kecamatan_ekor"].median()
+            region_data[
+                "produksi_babi_bulanan_kecamatan_ekor"
+            ].median()
         )
 
         if (
             payload["berat_rata_rata_kg"] <= 0
             or payload["umur_rata_rata_bulan"] <= 0
         ):
-            raise ValueError("Berat dan umur harus lebih besar dari nol.")
+            raise ValueError(
+                "Berat dan umur harus lebih besar dari nol."
+            )
 
         price = round(predict(payload, DATA))
 
@@ -196,7 +237,12 @@ def api_predict():
 
 def export_file(extension: str):
     data = filtered(DATA, request.args)
-    path = Path(app.instance_path) / f"farmscope_export.{extension}"
+
+    path = (
+        Path(app.instance_path)
+        / f"farmscope_export.{extension}"
+    )
+
     path.parent.mkdir(parents=True, exist_ok=True)
 
     if extension == "csv":
