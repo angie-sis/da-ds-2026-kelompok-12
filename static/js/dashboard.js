@@ -1111,6 +1111,12 @@ document.querySelectorAll('nav a').forEach(anchor => {
 $('wilayah1').onchange = () => load('population');
 $('wilayah2').onchange = () => load('population');
 
+$('weeklyMonth').onchange = () => {
+    if ($('trends').classList.contains('active')) {
+        load('trends');
+    }
+};
+
 $('reset').onclick = () => {
     ['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => {
         $(id).value = '';
