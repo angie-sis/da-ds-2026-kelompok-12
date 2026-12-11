@@ -1,8 +1,6 @@
 from typing import Any
-
 import numpy as np
 import pandas as pd
-
 from .data_service import filtered
 
 
@@ -83,7 +81,6 @@ def summary(df: pd.DataFrame, args: Any) -> dict[str, Any]:
         ),
         "total_pendapatan": safe_int(data["total_pendapatan_rp"].sum()),
     }
-
 
 def sales_channels(
     df: pd.DataFrame,
