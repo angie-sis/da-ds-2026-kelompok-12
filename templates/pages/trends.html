@@ -1,0 +1,34 @@
+<section id="trends" class="page">
+    <div class="intro">
+        <small class="eyebrow">ANALISIS HARGA</small>
+        <h2>Perubahan harga mingguan dan bulanan</h2>
+        <p>Bandingkan harga antarperiode dan wilayah.</p>
+    </div>
+
+    <div class="two">
+        <article class="card">
+            <h3>Tren Mingguan</h3>
+
+            <div class="weekly-filter">
+                <label for="weeklyMonth">Pilih Bulan dan Tahun</label>
+                <input type="month" id="weeklyMonth" class="form-control">
+            </div>
+
+            <div class="trend-chart-wrap">
+                <canvas id="trendChart"></canvas>
+            </div>
+        </article>
+
+        <article class="card">
+            <h3>Tren Bulanan</h3>
+            <canvas id="trendMonthlyChart"></canvas>
+        </article>
+    </div>
+
+    <article class="card">
+        <h3>Riwayat Transaksi</h3>
+        <div class="table-wrap">
+            <table id="trendTable"></table>
+        </div>
+    </article>
+</section>

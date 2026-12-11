@@ -71,7 +71,7 @@ def api_regional():
 
 @app.get("/api/area-comparison")
 def api_area_comparison():
-    result = regional_area_comparison(DATA, request.args)
+    result = regional_area_comparison(load_data(), request.args)
 
     if "error" in result:
         return jsonify(result), 400

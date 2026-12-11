@@ -1,0 +1,17 @@
+<section id="categories" class="page">
+  <div class="intro"><small class="eyebrow">KARAKTERISTIK TERNAK</small><h2>Perbandingan Harga Antarwilayah</h2><p>Bandingkan harga jual babi langsung antara dua kecamatan.</p></div>
+  <article class="card regional-controls">
+    <div class="region-selectors">
+      <label>Pilih Wilayah A<select id="regionA"><option value="">Pilih kecamatan</option></select></label>
+      <button id="swapRegions" class="swap-button" type="button" title="Tukar wilayah"><i class="bi bi-arrow-left-right"></i><span>Tukar</span></button>
+      <label>Pilih Wilayah B<select id="regionB"><option value="">Pilih kecamatan</option></select></label>
+      <label>Jalur penjualan<select id="comparisonChannel"><option value="">Semua jalur penjualan</option></select></label>
+    </div>
+  </article>
+  <div id="comparisonSummary" class="comparison-summary"></div>
+  <article class="card">
+    <h3>Perbandingan Rata-rata Harga Jual Berdasarkan Kategori Berat (Rp/kg)</h3>
+    <canvas id="regionalBar"></canvas>
+  </article>
+  <p id="categoryDataNote" class="text-muted small mt-3"></p>
+</section>

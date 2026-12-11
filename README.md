@@ -59,9 +59,9 @@ Jika upload gagal, data aktif sebelumnya tetap digunakan. Model prediksi lama di
 - `app.py`: halaman Flask dan layanan internal model prediksi Python.
 - `Backend/`: API Gin untuk analitik, transaksi, upload dataset, dan ekspor.
 - `services/`: pembacaan data serta model prediksi Python.
-- `templates/index.html`: satu halaman dashboard dengan navigasi sidebar.
-- `static/css/style.css`: gaya responsif.
-- `static/js/dashboard.js`: navigasi, filter, grafik, tabel, ekspor, dan formulir prediksi.
+- `templates/index.html`: shell dashboard; halaman terpisah sebagai partial Jinja di `templates/pages/`.
+- `static/css/style.css`: entry point stylesheet; aturan dasar, regional, transaksi/kualitas, dan responsive dipisahkan ke file CSS.
+- `static/js/dashboard.js`: entry point ES module; utilitas bersama ada di `static/js/modules/core/`, sedangkan tiap halaman ada di `static/js/modules/pages/`.
 
 API Go membaca dataset awal atau `data/active_dataset.csv`. Upload dataset melalui `/api/upload` mengganti dataset aktif dan menghapus model prediksi lama agar model dilatih kembali. Endpoint prediksi diakses melalui Gin, yang meneruskannya ke Flask pada `127.0.0.1:5000`.
 
