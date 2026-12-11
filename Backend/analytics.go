@@ -168,17 +168,19 @@ func priceTrends(records []Record, query url.Values) map[string]any {
 		monday := row.Date.AddDate(0, 0, -weekday)
 		addAggregate(weeklyGroups, monday.Format("2006-01-02"), row)
 	}
+	
 	weeklyKeys := sortedKeys(weeklyGroups)
 	weeklyLabels, weeklyAverage, weeklyHighest, weeklyLowest := []string{}, []int64{}, []int64{}, []int64{}
-	for _, key := range weeklyKeys {
-		start, _ := time.Parse("2006-01-02", key)
-		end := start.AddDate(0, 0, 6)
-		group := weeklyGroups[key]
-		weeklyLabels = append(weeklyLabels, start.Format("02 Jan")+"–"+end.Format("02 Jan"))
-		weeklyAverage = append(weeklyAverage, rounded(group.average/group.weight))
-		weeklyHighest = append(weeklyHighest, rounded(group.highest))
-		weeklyLowest = append(weeklyLowest, rounded(group.lowest))
+
+	for i, key := range weeklyKeys {
+    group := weeklyGroups[key]
+
+    weeklyLabels = append(weeklyLabels, "Minggu "+strconv.Itoa(i+1))
+    weeklyAverage = append(weeklyAverage, rounded(group.average/group.weight))
+    weeklyHighest = append(weeklyHighest, rounded(group.highest))
+    weeklyLowest = append(weeklyLowest, rounded(group.lowest))
 	}
+
 	monthlyGroups := make(map[string]*priceAggregate)
 	for _, row := range base {
 		addAggregate(monthlyGroups, row.Date.Format("2006-01"), row)
