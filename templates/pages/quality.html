@@ -1,0 +1,21 @@
+<section id="quality" class="page">
+  <div class="intro"><small class="eyebrow">GOVERNANCE</small><h2>Kualitas data</h2><p>Pantau kelengkapan dataset dan tinjau temuan sebelum menggunakan data untuk analisis.</p></div>
+  <article id="qualityOverview" class="quality-overview">
+    <div class="quality-overview-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
+    <div class="quality-overview-copy"><small>Status audit</small><h3 id="qualityStatus"></h3><p id="qualitySummary"></p></div>
+    <span id="qualitySource" class="quality-source"></span>
+  </article>
+  <div id="qualityCards" class="quality-grid"></div>
+  <article class="card quality-checks-card">
+    <div class="quality-section-heading"><div><h3>Pemeriksaan dataset</h3><p>Ringkasan validasi pada dataset yang sedang digunakan.</p></div></div>
+    <div class="table-wrap"><table id="qualityTable" class="quality-table"></table></div>
+  </article>
+  <article class="card upload-card">
+    <div class="upload-copy"><span class="upload-icon"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i></span><div><h3>Perbarui dataset</h3><p>Unggah CSV dengan struktur kolom FarmScope. Dataset awal tetap tersimpan sebagai cadangan.</p></div></div>
+    <form id="uploadForm" class="upload-form">
+      <label class="upload-file"><i class="bi bi-filetype-csv" aria-hidden="true"></i><span id="uploadFileName">Belum ada file dipilih</span><input id="datasetFile" type="file" accept=".csv,text/csv" required></label>
+      <button class="btn btn-primary"><i class="bi bi-arrow-up-circle" aria-hidden="true"></i> Upload & gunakan data</button>
+    </form>
+    <div id="uploadStatus" class="upload-status" role="status" aria-live="polite"></div>
+  </article>
+</section>
