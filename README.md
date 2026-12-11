@@ -1,17 +1,48 @@
 # FarmScope – Pig Farming Data Intelligence
 
-Dashboard web Flask untuk analisis transaksi, harga, populasi, produksi, kualitas data, dan eksperimen prediksi harga babi lintas kecamatan di Kabupaten Toba.
+Dashboard FarmScope menggunakan Flask untuk tampilan dan model prediksi Python, serta Gin/Go untuk API analitik, transaksi, upload, dan ekspor di Kabupaten Toba.
 
-## Menjalankan lokal
+## Menjalankan lokal (Windows / PowerShell)
+
+FarmScope memerlukan Python untuk halaman web dan layanan prediksi, serta Go untuk API analitik. Jalankan keduanya di **dua terminal terpisah** dari folder utama project.
+
+### 1. Jalankan halaman web dan layanan prediksi Python
+
+Buka terminal pertama di folder utama project, lalu jalankan:
 
 ```powershell
+python --version
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python app.py
 ```
 
-Buka `http://127.0.0.1:5000` di browser.
+Biarkan terminal ini tetap berjalan. Jika PowerShell menolak aktivasi virtual environment, izinkan script hanya untuk terminal saat ini, lalu aktifkan kembali:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
+### 2. Jalankan API Go
+
+Buka terminal PowerShell kedua di folder utama project. Go 1.25.2 atau yang lebih baru diperlukan.
+
+```powershell
+go version
+Set-Location Backend
+go run .
+```
+
+Biarkan terminal kedua tetap berjalan. Perintah pertama kali dapat mengunduh dependency Go yang tercantum di `Backend/go.mod`.
+
+### 3. Buka dan periksa aplikasi
+
+- Dashboard: <http://127.0.0.1:5000/>
+- Pemeriksaan API Go: <http://127.0.0.1:8080/api/health>
+
+Kedua terminal harus tetap berjalan agar dashboard dan API berfungsi. Flask menyajikan halaman dan menangani prediksi Python; API Go menangani analitik, transaksi, upload, dan ekspor. Untuk menghentikan layanan, tekan **Ctrl+C** pada masing-masing terminal.
 
 Dataset utama berada di `data_transaksi_farmscope_revisi.csv` dan tidak diubah oleh aplikasi. Dataset ini berisi 250 transaksi dari Laguboti, Balige, Silaen, Siborong-borong, dan Porsea, dengan jalur Toke, Pedagang, dan Konsumen Langsung. Dataset baru dapat menggunakan `kecamatan` dan `jalur_penjualan` sebagai dimensi penelitian; aplikasi juga masih dapat membaca kolom lama melalui alias kompatibilitas. Model Random Forest dibuat saat endpoint metrik/prediksi pertama kali dipanggil dan disimpan di `models/price_model.pkl`.
 
@@ -25,28 +56,25 @@ Jika upload gagal, data aktif sebelumnya tetap digunakan. Model prediksi lama di
 
 ## Struktur
 
-- `app.py`: Flask routes dan REST API.
-- `services/`: pembacaan data, analitik, serta model prediksi.
-- `templates/index.html`: satu halaman dashboard dengan navigasi sidebar.
-- `static/css/style.css`: gaya responsif.
-- `static/js/dashboard.js`: navigasi, filter, grafik, tabel, ekspor, dan formulir prediksi.
+- `app.py`: halaman Flask dan layanan internal model prediksi Python.
+- `Backend/`: API Gin untuk analitik, transaksi, upload dataset, dan ekspor.
+- `services/`: pembacaan data serta model prediksi Python.
+- `templates/index.html`: shell dashboard; halaman terpisah sebagai partial Jinja di `templates/pages/`.
+- `static/css/style.css`: entry point stylesheet; aturan dasar, regional, transaksi/kualitas, dan responsive dipisahkan ke file CSS.
+- `static/js/dashboard.js`: entry point ES module; utilitas bersama ada di `static/js/modules/core/`, sedangkan tiap halaman ada di `static/js/modules/pages/`.
+
+API Go membaca dataset awal atau `data/active_dataset.csv`. Upload dataset melalui `/api/upload` mengganti dataset aktif dan menghapus model prediksi lama agar model dilatih kembali. Endpoint prediksi diakses melalui Gin, yang meneruskannya ke Flask pada `127.0.0.1:5000`.
+
+Alamat layanan dapat disesuaikan dengan environment variable:
+
+- `FARMSCOPE_API_BASE`: alamat API Gin yang dipakai halaman Flask.
+- `FARMSCOPE_API_ADDR`: alamat bind API Gin, default `127.0.0.1:8080`.
+- `FARMSCOPE_MODEL_URL`: alamat layanan Flask untuk prediksi, default `http://127.0.0.1:5000`.
+- `FARMSCOPE_DATA_DIR`: direktori dataset, default terdeteksi dari lokasi project.
+- `FARMSCOPE_WEB_ORIGINS`: origin halaman yang diizinkan CORS, dipisahkan koma. Default menerima `http://127.0.0.1:5000` dan `http://localhost:5000`.
 
 ## Deployment
 
-Gunakan hosting Python yang menyediakan filesystem untuk dataset dan dependensi. Pasang `requirements.txt`, salin dataset, kemudian jalankan:
-
-```powershell
-waitress-serve --listen=0.0.0.0:8000 app:app
-```
-
-Jika hosting menggunakan Gunicorn, gunakan `gunicorn app:app`. Jangan gunakan mode `debug` di production; ubah blok `app.run(debug=True)` menjadi `app.run()` bila menjalankan langsung di server.
+Jalankan Flask dan API Go sebagai dua proses layanan. Untuk production, jangan gunakan Flask debug server; gunakan server WSGI yang sudah tercantum di `requirements.txt`, lalu atur alamat layanan dan origin CORS sesuai jaringan deployment.
 
 Model hanya merupakan prototipe eksperimen dengan time-split dan tidak menggunakan ID transaksi, ID peternak, atau ID pembeli sebagai prediktor. Dataset lama yang hanya memiliki satu kecamatan atau belum memiliki `jalur_penjualan` akan menampilkan “Belum tersedia”, bukan membuat data historis baru. Hasil belum cukup untuk menyimpulkan kemampuan generalisasi harga lapangan atau tren jangka panjang.
-
-
-Golang Backend
-
-cd Backend
-go get github.com/gin-gonic/gin
-go mod tidy
-go run .

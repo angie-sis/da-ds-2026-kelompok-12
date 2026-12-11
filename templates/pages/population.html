@@ -1,0 +1,68 @@
+<section id="population" class="page">
+    <div class="intro">
+        <small class="eyebrow">ANALISIS WILAYAH</small>
+        <h2>Perbandingan Antar Kecamatan</h2>
+        <p>
+            Bandingkan harga jual, populasi, dan produksi babi
+            dari dua kecamatan yang dipilih.
+        </p>
+    </div>
+
+    <article class="card">
+        <h3>Pilih Wilayah yang Dibandingkan</h3>
+
+        <div class="regional-filters">
+            <label>
+                Wilayah 1
+                <select id="wilayah1">
+                    <option value="">Pilih kecamatan</option>
+                </select>
+            </label>
+
+            <label>
+                Wilayah 2
+                <select id="wilayah2">
+                    <option value="">Pilih kecamatan</option>
+                </select>
+            </label>
+        </div>
+
+        <p class="muted">
+            Filter tanggal dan jalur penjualan tetap mengikuti filter utama.
+            Filter kecamatan utama tidak digunakan pada perbandingan ini.
+        </p>
+    </article>
+
+    <div class="regional-charts">
+        <article class="card regional-chart-card">
+            <h3>Perbandingan Harga Jual</h3>
+            <p>Harga jual rata-rata per kilogram (Rp/kg).</p>
+            <div class="regional-chart-wrap">
+                <canvas id="priceCompareChart"></canvas>
+            </div>
+        </article>
+
+        <article class="card regional-chart-card">
+            <h3>Perbandingan Populasi</h3>
+            <p>Jumlah populasi babi di setiap kecamatan (ekor).</p>
+            <div class="regional-chart-wrap">
+                <canvas id="populationCompareChart"></canvas>
+            </div>
+        </article>
+
+        <article class="card regional-chart-card">
+            <h3>Perbandingan Produksi</h3>
+            <p>Jumlah produksi babi bulanan di setiap kecamatan (ekor/bulan).</p>
+            <div class="regional-chart-wrap">
+                <canvas id="productionCompareChart"></canvas>
+            </div>
+        </article>
+    </div>
+
+    <article class="card">
+        <h3>Ringkasan Perbandingan Wilayah</h3>
+        <div class="table-wrap">
+            <table id="popTable"></table>
+        </div>
+    </article>
+</section>
