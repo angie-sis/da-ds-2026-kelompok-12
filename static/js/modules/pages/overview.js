@@ -21,11 +21,10 @@ export async function overview() {
     ]);
 
     const cards = [
-        ['Total transaksi', fmt(summary.total_transaksi), 'transaksi'],
+        ['Total transaksi', fmt(summary.total_transaksi), 'transaksi tercatat'],
         ['Babi terjual', fmt(summary.total_babi_terjual), 'ekor'],
-        ['Rata-rata harga/kg', money(summary.rata_harga_kg), 'tertimbang'],
-        ['Jumlah kecamatan', fmt(summary.jumlah_kecamatan), 'wilayah tersedia'],
-        ['Rata-rata populasi', fmt(summary.rata_populasi), 'ekor per wilayah']
+        ['Harga rata-rata/kg', money(summary.rata_harga_kg), 'rata-rata tertimbang'],
+        ['Kecamatan', fmt(summary.jumlah_kecamatan), 'wilayah tersedia']
     ];
 
     $('kpis').innerHTML = cards.map(card => `
@@ -36,62 +35,97 @@ export async function overview() {
         </div>
     `).join('');
 
-    chart('priceChart', 'line', trends.monthly.labels, [
+    const monthLabels = {
+        Jan: 'Jan', Feb: 'Feb', Mar: 'Mar', Apr: 'Apr',
+        May: 'Mei', Jun: 'Jun', Jul: 'Jul', Aug: 'Agu',
+        Sep: 'Sep', Oct: 'Okt', Nov: 'Nov', Dec: 'Des'
+    };
+
+    chart('priceChart', 'line', trends.monthly.labels.map(
+        label => monthLabels[label] || label
+    ), [
         {
-            label: 'Rata-rata',
+            label: 'Rata-rata (Rp/kg)',
             data: trends.monthly.average,
             borderColor: '#0d9488',
             backgroundColor: '#0d948822',
-            fill: true
+            fill: true,
+            tension: 0.3
         },
         {
-            label: 'Tertinggi',
+            label: 'Tertinggi (Rp/kg)',
             data: trends.monthly.highest,
-            borderColor: '#f59e0b'
+            borderColor: '#f59e0b',
+            borderDash: [6, 4],
+            pointRadius: 2
         },
         {
-            label: 'Terendah',
+            label: 'Terendah (Rp/kg)',
             data: trends.monthly.lowest,
-            borderColor: '#4f46e5'
+            borderColor: '#4f46e5',
+            borderDash: [6, 4],
+            pointRadius: 2
+        }
+    ], {maintainAspectRatio: false});
+
+    const sortedRegions = [...regional].sort(
+        (a, b) => b.transaksi - a.transaksi
+    );
+
+    chart('regionChart', 'bar', sortedRegions.map(row => row.kecamatan), [
+        {
+            label: 'Transaksi',
+            data: sortedRegions.map(row => row.transaksi),
+            backgroundColor: '#0d9488',
+            borderRadius: 5
+        },
+        {
+            label: 'Babi terjual',
+            data: sortedRegions.map(row => row.jumlah_ternak),
+            backgroundColor: '#f59e0b',
+            borderRadius: 5
         }
     ]);
-
-    chart(
-        'popChart',
-        'bar',
-        regional.map(row => row.kecamatan),
-        [
-            {
-                label: 'Populasi',
-                data: regional.map(row => row.populasi),
-                backgroundColor: '#0d9488'
-            },
-            {
-                label: 'Produksi',
-                data: regional.map(row => row.produksi),
-                backgroundColor: '#f59e0b'
-            }
-        ]
-    );
 
     chart('catChart', 'doughnut', categories.labels, [
         {
+            label: 'Babi terjual',
             data: categories.jumlah,
-            backgroundColor: colors
+            backgroundColor: colors,
+            borderWidth: 0,
+            hoverOffset: 6
         }
     ]);
+
+    const validChecks = quality.checks.filter(
+        check => check.status === 'Valid'
+    ).length;
+    const checksNeedingReview = quality.checks.length - validChecks;
+
+    chart('qualityChart', 'doughnut', [
+        'Pemeriksaan valid',
+        'Perlu pemeriksaan'
+    ], [
+        {
+            data: [validChecks, checksNeedingReview],
+            backgroundColor: ['#0d9488', '#ef6b6b'],
+            borderWidth: 0,
+            hoverOffset: 6
+        }
+    ], {maintainAspectRatio: false});
 
     $('qualityMini').innerHTML = `
         <div class="metric-row">
             <div class="metric">
                 <small>Baris data</small>
-                <b>${quality.total_baris}</b>
+                <b>${fmt(quality.total_baris)}</b>
             </div>
             <div class="metric">
                 <small>Temuan</small>
-                <b>${quality.total_masalah}</b>
+                <b>${fmt(quality.total_masalah)}</b>
             </div>
         </div>
+        <p>${validChecks} dari ${quality.checks.length} pemeriksaan berstatus valid.</p>
         <p class="${quality.total_masalah ? 'status-check' : 'status-valid'}">
             ${quality.total_masalah ? 'Perlu pemeriksaan' : 'Dataset valid'}
         </p>

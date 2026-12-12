@@ -1,5 +1,5 @@
 .shell { width: 100%; }
-.kpis { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .kpi, .card { min-width: 0; }
 .filters label { min-width: 0; }
@@ -23,6 +23,11 @@
     .sidebar { width: 218px; }
     main { padding: 20px; }
     .two { grid-template-columns: minmax(0, 1fr); }
+    .overview-grid { grid-template-columns: minmax(0, 1fr); }
+    .overview-card-wide { grid-column: auto; }
+    .overview-chart { height: 270px; }
+    .quality-overview { grid-template-columns: minmax(0, 1fr); }
+    .overview-chart-quality { height: 230px; }
     .region-selectors { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
     .comparison-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .regional-visuals { grid-template-columns: minmax(0, 1fr); }
