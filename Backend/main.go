@@ -35,25 +35,52 @@ func (d *dataset) replace(records []Record) {
 	d.records = records
 }
 
+
 func projectRoot() (string, error) {
-	if root := os.Getenv("FARMSCOPE_DATA_DIR"); root != "" {
-		return filepath.Abs(root)
+	if envDir := os.Getenv("FARMSCOPE_DATA_DIR"); envDir != "" {
+		root, err := filepath.Abs(envDir)
+		if err != nil {
+			return "", err}
+
+		activeDataset := filepath.Join(
+			root,
+			"data",
+			"preprocessed",
+			"active_dataset.csv",)
+
+		if _, err := os.Stat(activeDataset); err == nil {
+			return root, nil}
+
+		return "", fmt.Errorf(
+			"dataset tidak ditemukan: %s",
+			activeDataset,)
 	}
-	current, err := os.Getwd()
+
+	currentDir, err := os.Getwd()
 	if err != nil {
 		return "", err
 	}
-	for directory := current; ; directory = filepath.Dir(directory) {
-		if fileExists(filepath.Join(directory, "data_transaksi_farmscope_revisi.csv")) {
-			return directory, nil
-		}
-		parent := filepath.Dir(directory)
-		if parent == directory {
-			break
-		}
+
+	for {
+		activeDataset := filepath.Join(
+			currentDir,
+			"data",
+			"preprocessed",
+			"active_dataset.csv",)
+
+		if _, err := os.Stat(activeDataset); err == nil {
+			return currentDir, nil}
+		parentDir := filepath.Dir(currentDir)
+		if parentDir == currentDir {
+			break}
+
+		currentDir = parentDir
 	}
-	return "", errors.New("tidak menemukan data_transaksi_farmscope_revisi.csv; atur FARMSCOPE_DATA_DIR")
+	return "", fmt.Errorf(
+		"root project tidak ditemukan: data/preprocessed/active_dataset.csv",
+	)
 }
+
 
 func cors() gin.HandlerFunc {
 	origins := strings.Split(os.Getenv("FARMSCOPE_WEB_ORIGINS"), ",")
@@ -168,7 +195,7 @@ func main() {
 	})
 	router.GET("/api/dataset-info", func(c *gin.Context) {
 		source := "Dataset awal"
-		if fileExists(filepath.Join(root, "data", "active_dataset.csv")) {
+		if fileExists(filepath.Join(root, "data", "preprocessed", "active_dataset.csv")) {
 			source = "Dataset aktif"
 		}
 		c.JSON(http.StatusOK, gin.H{"rows": len(data.snapshot()), "source": source})

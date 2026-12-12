@@ -14,42 +14,45 @@ import (
 )
 
 var numericColumns = []string{
-	"jumlah_babi", "berat_rata_rata_kg", "umur_rata_rata_bulan",
-	"harga_per_kg_rp", "harga_jual_per_ekor_rp", "total_pendapatan_rp",
-	"populasi_babi_kecamatan_ekor", "produksi_babi_bulanan_kecamatan_ekor",
+	"jumlah_ternak",
+	"umur_ternak(bulan)",
+	"total_berat_kg",
+	"berat_rata_rata_kg",
+	"harga_jual_per_ekor",
+	"total_penjualan",
+	"harga_jual_per_kg",
 }
 
 var requiredColumns = []string{
-	"id_transaksi", "tanggal_jual", "id_peternak", "kabupaten", "kecamatan",
-	"jalur_penjualan", "jenis_pembeli", "id_pembeli", "jumlah_babi",
-	"berat_rata_rata_kg", "umur_rata_rata_bulan", "harga_per_kg_rp",
-	"harga_jual_per_ekor_rp", "total_pendapatan_rp",
-	"populasi_babi_kecamatan_ekor", "produksi_babi_bulanan_kecamatan_ekor",
-	"jenis_kelamin_dominan", "kondisi_tubuh_dominan",
+	"id_transaksi",
+	"tanggal_penjualan",
+	"id_peternakan",
+	"kabupaten",
+	"kecamatan",
+	"jenis_pembeli",
+	"jumlah_ternak",
+	"umur_ternak(bulan)",
+	"jenis_kelamin",
+	"ras_ternak",
+	"total_berat_kg",
+	"berat_rata_rata_kg",
+	"kategori_berat",
+	"harga_jual_per_ekor",
+	"total_penjualan",
+	"harga_jual_per_kg",
+	"faktor_perubahan_harga",
 }
 
 var csvColumns = []string{
-	"id_transaksi", "tanggal_jual", "id_peternak", "id_pembeli", "kabupaten",
-	"kecamatan", "jalur_penjualan", "jenis_pembeli", "jumlah_babi",
-	"berat_rata_rata_kg", "umur_rata_rata_bulan", "jenis_kelamin_dominan",
-	"kondisi_tubuh_dominan", "harga_per_kg_rp", "harga_jual_per_ekor_rp",
-	"total_pendapatan_rp", "populasi_babi_kecamatan_ekor",
-	"produksi_babi_bulanan_kecamatan_ekor",
-}
-
-var aliases = map[string]string{
-	"berat_kg":                   "berat_rata_rata_kg",
-	"umur_bulan":                 "umur_rata_rata_bulan",
-	"jenis_kelamin":              "jenis_kelamin_dominan",
-	"kondisi_tubuh":              "kondisi_tubuh_dominan",
-	"produksi_babi_bulanan_ekor": "produksi_babi_bulanan_kecamatan_ekor",
-	"id_toke":                    "id_pembeli",
+	"id_transaksi", "tanggal_penjualan", "id_peternakan", "kabupaten",
+	"kecamatan", "jenis_pembeli", "jumlah_ternak", "umur_ternak(bulan)", "jenis_kelamin",
+	"ras_ternak", "total_berat_kg", "berat_rata_rata_kg", "kategori_berat",
+	"harga_jual_per_ekor", "total_penjualan", "harga_jual_per_kg", "faktor_perubahan_harga",
 }
 
 var requiredNumeric = map[string]bool{
-	"jumlah_babi": true, "berat_rata_rata_kg": true,
-	"umur_rata_rata_bulan": true, "harga_per_kg_rp": true,
-	"harga_jual_per_ekor_rp": true, "total_pendapatan_rp": true,
+	"jumlah_ternak": true, "total_berat_kg": true, "berat_rata_rata_kg": true,
+	"harga_jual_per_ekor": true, "total_penjualan": true, "harga_jual_per_kg": true,
 }
 
 type Record struct {
@@ -63,6 +66,9 @@ type Record struct {
 	BuyerType     string
 	Gender        string
 	BodyCondition string
+	Breed         string
+	Category      string
+	PriceFactor   string
 	Missing       int
 	Numbers       map[string]*float64
 }
@@ -76,12 +82,18 @@ func (r Record) value(name string) float64 {
 
 func (r Record) json() map[string]any {
 	result := map[string]any{
-		"id_transaksi": r.ID, "tanggal_jual": r.Date.Format("2006-01-02"),
-		"id_peternak": nullableString(r.FarmerID), "id_pembeli": nullableString(r.BuyerID),
-		"kabupaten": nullableString(r.Regency), "kecamatan": nullableString(r.Region),
-		"jalur_penjualan": nullableString(r.Channel), "jenis_pembeli": nullableString(r.BuyerType),
-		"jenis_kelamin_dominan": nullableString(r.Gender), "kondisi_tubuh_dominan": nullableString(r.BodyCondition),
+		"id_transaksi":           r.ID,
+		"tanggal_penjualan":      r.Date.Format("2006-01-02"),
+		"id_peternakan":          nullableString(r.FarmerID),
+		"kabupaten":              nullableString(r.Regency),
+		"kecamatan":              nullableString(r.Region),
+		"jenis_pembeli":          nullableString(r.BuyerType),
+		"jenis_kelamin":          nullableString(r.Gender),
+		"ras_ternak":             nullableString(r.Breed),
+		"kategori_berat":         nullableString(r.Category),
+		"faktor_perubahan_harga": nullableString(r.PriceFactor),
 	}
+
 	for _, column := range numericColumns {
 		if value := r.Numbers[column]; value != nil {
 			result[column] = *value
@@ -101,15 +113,21 @@ func nullableString(value string) any {
 
 func parseDate(value string) (time.Time, error) {
 	value = strings.TrimSpace(value)
-	for _, layout := range []string{
-		"2006-01-02", time.RFC3339, "2006-01-02 15:04:05",
-		"1/2/2006", "02/01/2006",
-	} {
-		if date, err := time.Parse(layout, value); err == nil {
+
+	layouts := []string{
+		"02/01/2006", "2/1/2006", "02/1/2006", "2/01/2006",
+		"2006-01-02", "2006-01-02 15:04:05",
+		time.RFC3339,
+	}
+
+	for _, layout := range layouts {
+		date, err := time.Parse(layout, value)
+		if err == nil {
 			return date, nil
 		}
 	}
-	return time.Time{}, errors.New("invalid date")
+
+	return time.Time{}, errors.New("format tanggal tidak valid")
 }
 
 func prepareCSV(reader io.Reader) ([]Record, error) {
@@ -126,35 +144,25 @@ func prepareCSV(reader io.Reader) ([]Record, error) {
 		header = strings.TrimPrefix(strings.TrimSpace(header), "\ufeff")
 		headers[header] = index
 	}
-	for old, current := range aliases {
-		if _, exists := headers[current]; !exists {
-			if oldIndex, found := headers[old]; found {
-				headers[current] = oldIndex
-			}
-		}
-	}
-	defaults := map[string]string{
-		"jalur_penjualan": "Belum tersedia", "jenis_pembeli": "Belum tersedia",
-		"id_pembeli": "Belum tersedia", "jenis_kelamin_dominan": "Belum tersedia",
-		"kondisi_tubuh_dominan": "Belum tersedia", "kabupaten": "Kabupaten Toba",
-	}
-	for key := range defaults {
-		if _, exists := headers[key]; !exists {
-			headers[key] = -1
-		}
-	}
-	missing := make([]string, 0)
+
+	var missingColumns []string
+
 	for _, column := range requiredColumns {
 		if _, exists := headers[column]; !exists {
-			missing = append(missing, column)
+			missingColumns = append(missingColumns, column)
 		}
 	}
-	if len(missing) > 0 {
-		return nil, fmt.Errorf("Kolom wajib tidak ditemukan: %s", strings.Join(missing, ", "))
+
+	if len(missingColumns) > 0 {
+		return nil, fmt.Errorf(
+			"Kolom wajib tidak ditemukan: %s",
+			strings.Join(missingColumns, ", "),
+		)
 	}
+
 	get := func(row []string, column string) string {
-		index := headers[column]
-		if index < 0 {
+		index, exists := headers[column]
+		if !exists || index >= len(row) {
 			return ""
 		}
 		return strings.TrimSpace(row[index])
@@ -162,88 +170,135 @@ func prepareCSV(reader io.Reader) ([]Record, error) {
 
 	result := make([]Record, 0, len(rows)-1)
 	seen := make(map[string]bool, len(rows)-1)
+
 	for rowIndex, row := range rows[1:] {
 		if len(row) != len(rows[0]) {
-			return nil, fmt.Errorf("CSV tidak valid pada baris %d.", rowIndex+2)
+			return nil, fmt.Errorf(
+				"Jumlah kolom tidak sesuai pada baris %d.",
+				rowIndex+2,
+			)
 		}
-		date, err := parseDate(get(row, "tanggal_jual"))
+
+		dateValue := get(row, "tanggal_penjualan")
+		date, err := parseDate(dateValue)
 		if err != nil {
-			return nil, errors.New("Ada tanggal_jual yang tidak valid.")
+			return nil, fmt.Errorf(
+				"Tanggal tidak valid pada baris CSV %d: %q",
+				rowIndex+2,
+				dateValue,
+			)
 		}
+
 		record := Record{
-			ID: get(row, "id_transaksi"), Date: date, FarmerID: get(row, "id_peternak"),
-			BuyerID: get(row, "id_pembeli"), Regency: get(row, "kabupaten"),
-			Region: get(row, "kecamatan"), Channel: get(row, "jalur_penjualan"),
-			BuyerType: get(row, "jenis_pembeli"), Gender: get(row, "jenis_kelamin_dominan"),
-			BodyCondition: get(row, "kondisi_tubuh_dominan"),
-			Numbers:       make(map[string]*float64, len(numericColumns)),
+			ID:          get(row, "id_transaksi"),
+			Date:        date,
+			FarmerID:    get(row, "id_peternakan"),
+			Regency:     get(row, "kabupaten"),
+			Region:      get(row, "kecamatan"),
+			BuyerType:   get(row, "jenis_pembeli"),
+			Gender:      get(row, "jenis_kelamin"),
+			Breed:       get(row, "ras_ternak"),
+			Category:    get(row, "kategori_berat"),
+			PriceFactor: get(row, "faktor_perubahan_harga"),
+			Numbers:     make(map[string]*float64, len(numericColumns)),
 		}
-		for column, fallback := range defaults {
-			if value := get(row, column); value == "" {
-				switch column {
-				case "jalur_penjualan":
-					record.Channel = fallback
-				case "jenis_pembeli":
-					record.BuyerType = fallback
-				case "id_pembeli":
-					record.BuyerID = fallback
-				case "jenis_kelamin_dominan":
-					record.Gender = fallback
-				case "kondisi_tubuh_dominan":
-					record.BodyCondition = fallback
-				case "kabupaten":
-					record.Regency = fallback
-				}
-			}
-		}
+
 		if record.ID == "" || seen[record.ID] {
 			return nil, errors.New("id_transaksi wajib terisi dan unik.")
 		}
 		seen[record.ID] = true
-		for _, column := range []string{"id_peternak", "kabupaten", "kecamatan"} {
-			if headers[column] >= 0 && get(row, column) == "" {
+
+		stringColumns := []string{
+			"id_peternakan",
+			"kabupaten",
+			"kecamatan",
+			"jenis_pembeli",
+			"jenis_kelamin",
+			"ras_ternak",
+			"kategori_berat",
+			"faktor_perubahan_harga",
+		}
+
+		for _, column := range stringColumns {
+			if get(row, column) == "" {
 				record.Missing++
 			}
 		}
+
 		for _, column := range numericColumns {
 			value := get(row, column)
 			if value == "" {
 				if requiredNumeric[column] {
-					return nil, errors.New("Ada nilai numerik transaksi kosong atau tidak valid.")
+					return nil, fmt.Errorf(
+						"Nilai %s kosong pada baris %d.",
+						column,
+						rowIndex+2,
+					)
 				}
+
 				record.Numbers[column] = nil
 				record.Missing++
 				continue
 			}
+
 			number, parseErr := strconv.ParseFloat(value, 64)
-			if parseErr != nil || math.IsNaN(number) || math.IsInf(number, 0) {
+			if parseErr != nil ||
+				math.IsNaN(number) ||
+				math.IsInf(number, 0) {
+
 				if requiredNumeric[column] {
-					return nil, errors.New("Ada nilai numerik transaksi kosong atau tidak valid.")
+					return nil, fmt.Errorf(
+						"Nilai %s tidak valid pada baris %d.",
+						column,
+						rowIndex+2,
+					)
 				}
+
 				record.Numbers[column] = nil
 				record.Missing++
 				continue
 			}
 			record.Numbers[column] = &number
 		}
-		if record.value("berat_rata_rata_kg") <= 0 || record.value("harga_per_kg_rp") <= 0 {
-			return nil, errors.New("Berat dan harga per kg harus lebih besar dari nol.")
+
+		if record.value("berat_rata_rata_kg") <= 0 {
+			return nil, fmt.Errorf(
+				"Berat rata-rata harus lebih besar dari nol pada baris %d.",
+				rowIndex+2,
+			)
 		}
+
+		if record.value("harga_jual_per_kg") <= 0 {
+			return nil, fmt.Errorf(
+				"Harga jual per kg harus lebih besar dari nol pada baris %d.",
+				rowIndex+2,
+			)
+		}
+
 		result = append(result, record)
 	}
+
 	return result, nil
 }
 
 func loadDataset(root string) ([]Record, error) {
-	path := filepath.Join(root, "data_transaksi_farmscope_revisi.csv")
-	if active := filepath.Join(root, "data", "active_dataset.csv"); fileExists(active) {
-		path = active
-	}
+	path := filepath.Join(
+		root,
+		"data",
+		"preprocessed",
+		"active_dataset.csv",
+	)
+
 	file, err := os.Open(path)
 	if err != nil {
-		return nil, fmt.Errorf("gagal membuka dataset %s: %w", path, err)
+		return nil, fmt.Errorf(
+			"gagal membuka dataset %s: %w",
+			path,
+			err,
+		)
 	}
 	defer file.Close()
+
 	return prepareCSV(file)
 }
 
@@ -253,21 +308,30 @@ func fileExists(path string) bool {
 }
 
 func saveDataset(root string, records []Record) error {
-	directory := filepath.Join(root, "data")
+	directory := filepath.Join(
+		root,
+		"data",
+		"preprocessed",
+	)
+
 	if err := os.MkdirAll(directory, 0755); err != nil {
 		return err
 	}
+
 	file, err := os.CreateTemp(directory, "active_dataset-*.tmp")
 	if err != nil {
 		return err
 	}
+
 	tempPath := file.Name()
 	defer os.Remove(tempPath)
 	writer := csv.NewWriter(file)
+
 	if err := writer.Write(csvColumns); err != nil {
 		file.Close()
 		return err
 	}
+
 	for _, record := range records {
 		values := record.csvValues()
 		if err := writer.Write(values); err != nil {
@@ -275,15 +339,23 @@ func saveDataset(root string, records []Record) error {
 			return err
 		}
 	}
+
 	writer.Flush()
 	if err := writer.Error(); err != nil {
 		file.Close()
 		return err
 	}
+
 	if err := file.Close(); err != nil {
 		return err
 	}
-	return os.Rename(tempPath, filepath.Join(directory, "active_dataset.csv"))
+
+	destination := filepath.Join(
+		directory,
+		"active_dataset.csv",
+	)
+
+	return os.Rename(tempPath, destination)
 }
 
 func (r Record) csvValues() []string {
@@ -292,24 +364,25 @@ func (r Record) csvValues() []string {
 		switch column {
 		case "id_transaksi":
 			values = append(values, r.ID)
-		case "tanggal_jual":
-			values = append(values, r.Date.Format("2006-01-02"))
-		case "id_peternak":
+		case "tanggal_penjualan":
+			values = append(values, r.Date.Format("02/01/2006"))
+		case "id_peternakan":
 			values = append(values, r.FarmerID)
-		case "id_pembeli":
-			values = append(values, r.BuyerID)
 		case "kabupaten":
 			values = append(values, r.Regency)
 		case "kecamatan":
 			values = append(values, r.Region)
-		case "jalur_penjualan":
-			values = append(values, r.Channel)
 		case "jenis_pembeli":
 			values = append(values, r.BuyerType)
-		case "jenis_kelamin_dominan":
+		case "jenis_kelamin":
 			values = append(values, r.Gender)
-		case "kondisi_tubuh_dominan":
-			values = append(values, r.BodyCondition)
+		case "ras_ternak":
+			values = append(values, r.Breed)
+		case "kategori_berat":
+			values = append(values, r.Category)
+		case "faktor_perubahan_harga":
+			values = append(values, r.PriceFactor)
+
 		default:
 			if value := r.Numbers[column]; value != nil {
 				values = append(values, strconv.FormatFloat(*value, 'f', -1, 64))
