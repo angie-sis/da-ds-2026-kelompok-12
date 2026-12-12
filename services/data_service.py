@@ -1,97 +1,205 @@
+
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-ORIGINAL_DATA_PATH = ROOT / "data_transaksi_farmscope_revisi.csv"
-ACTIVE_DATA_PATH = ROOT / "data" / "active_dataset.csv"
+ACTIVE_DATA_PATH = (
+    ROOT / "data" / "preprocessed" / "active_dataset.csv"
+)
 
 NUMERIC_COLUMNS = [
-    "jumlah_babi", "berat_rata_rata_kg", "umur_rata_rata_bulan",
-    "harga_per_kg_rp", "harga_jual_per_ekor_rp", "total_pendapatan_rp",
-    "populasi_babi_kecamatan_ekor", "produksi_babi_bulanan_kecamatan_ekor",
+    "jumlah_ternak",
+    "umur_ternak(bulan)",
+    "total_berat_kg",
+    "berat_rata_rata_kg",
+    "harga_jual_per_ekor",
+    "total_penjualan",
+    "harga_jual_per_kg",
 ]
+
 REQUIRED_COLUMNS = [
-    "id_transaksi", "tanggal_jual", "id_peternak", "kabupaten", "kecamatan",
-    "jalur_penjualan", "jenis_pembeli", "id_pembeli", *NUMERIC_COLUMNS,
-    "jenis_kelamin_dominan", "kondisi_tubuh_dominan",
+    "id_transaksi",
+    "tanggal_penjualan",
+    "id_peternakan",
+    "kabupaten",
+    "kecamatan",
+    "jenis_pembeli",
+    "jumlah_ternak",
+    "umur_ternak(bulan)",
+    "jenis_kelamin",
+    "ras_ternak",
+    "total_berat_kg",
+    "berat_rata_rata_kg",
+    "kategori_berat",
+    "harga_jual_per_ekor",
+    "total_penjualan",
+    "harga_jual_per_kg",
+    "faktor_perubahan_harga",
 ]
-ALIASES = {
-    "berat_kg": "berat_rata_rata_kg",
-    "umur_bulan": "umur_rata_rata_bulan",
-    "jenis_kelamin": "jenis_kelamin_dominan",
-    "kondisi_tubuh": "kondisi_tubuh_dominan",
-    "produksi_babi_bulanan_ekor": "produksi_babi_bulanan_kecamatan_ekor",
-    "id_toke": "id_pembeli",
-}
 
 
 def load_data(path: Path | None = None) -> pd.DataFrame:
-    source = path or (ACTIVE_DATA_PATH if ACTIVE_DATA_PATH.exists() else ORIGINAL_DATA_PATH)
+    source = path or ACTIVE_DATA_PATH
+
+    if not source.exists():
+        raise FileNotFoundError(
+            f"Dataset aktif tidak ditemukan: {source}"
+        )
+
     return prepare_data(pd.read_csv(source))
 
 
 def prepare_data(df: pd.DataFrame) -> pd.DataFrame:
     if df.empty:
         raise ValueError("File dataset tidak boleh kosong.")
+
     result = df.copy()
-    for old, new in ALIASES.items():
-        if new not in result.columns and old in result.columns:
-            result[new] = result[old]
-    if "jalur_penjualan" not in result:
-        result["jalur_penjualan"] = pd.NA
-    if "jenis_pembeli" not in result:
-        result["jenis_pembeli"] = pd.NA
-    if "id_pembeli" not in result:
-        result["id_pembeli"] = pd.NA
-    if "kabupaten" not in result:
-        result["kabupaten"] = "Kabupaten Toba"
-    missing = [column for column in REQUIRED_COLUMNS if column not in result.columns]
+    missing = [
+        column for column in REQUIRED_COLUMNS
+        if column not in result.columns
+    ]
+
     if missing:
-        raise ValueError(f"Kolom wajib tidak ditemukan: {', '.join(missing)}")
+        raise ValueError(
+            f"Kolom wajib tidak ditemukan: {', '.join(missing)}"
+        )
     result = result[REQUIRED_COLUMNS].copy()
-    for column in ("jalur_penjualan", "jenis_pembeli", "id_pembeli", "jenis_kelamin_dominan", "kondisi_tubuh_dominan"):
-        result[column] = result[column].fillna("Belum tersedia")
-    result["tanggal_jual"] = pd.to_datetime(result["tanggal_jual"], errors="coerce")
-    if result["tanggal_jual"].isna().any():
-        raise ValueError("Ada tanggal_jual yang tidak valid.")
+    categorical_columns = [
+        "id_transaksi",
+        "id_peternakan",
+        "kabupaten",
+        "kecamatan",
+        "jenis_pembeli",
+        "jenis_kelamin",
+        "ras_ternak",
+        "kategori_berat",
+        "faktor_perubahan_harga",
+    ]
+
+    for column in categorical_columns:
+        result[column] = (
+            result[column]
+            .astype("string")
+            .str.strip()
+            .replace("", pd.NA)
+        )
+    result["tanggal_penjualan"] = pd.to_datetime(
+        result["tanggal_penjualan"],
+        errors="coerce",
+        dayfirst=True,
+    )
+
+    if result["tanggal_penjualan"].isna().any():
+        raise ValueError(
+            "Ada tanggal_penjualan yang tidak valid."
+        )
+
     for column in NUMERIC_COLUMNS:
-        result[column] = pd.to_numeric(result[column], errors="coerce")
-    required_numeric = ["jumlah_babi", "berat_rata_rata_kg", "umur_rata_rata_bulan", "harga_per_kg_rp", "harga_jual_per_ekor_rp", "total_pendapatan_rp"]
+        result[column] = pd.to_numeric(
+            result[column],
+            errors="coerce",
+        )
+    if (
+        result["id_transaksi"].isna().any()
+        or result["id_transaksi"].duplicated().any()
+    ):
+        raise ValueError(
+            "id_transaksi wajib terisi dan unik."
+        )
+
+    required_numeric = [
+        "jumlah_ternak",
+        "total_berat_kg",
+        "berat_rata_rata_kg",
+        "harga_jual_per_kg",
+    ]
+
     if result[required_numeric].isna().any().any():
-        raise ValueError("Ada nilai numerik transaksi kosong atau tidak valid.")
-    if result["id_transaksi"].isna().any() or result["id_transaksi"].duplicated().any():
-        raise ValueError("id_transaksi wajib terisi dan unik.")
-    if (result["berat_rata_rata_kg"] <= 0).any() or (result["harga_per_kg_rp"] <= 0).any():
-        raise ValueError("Berat dan harga per kg harus lebih besar dari nol.")
+        raise ValueError(
+            "Ada nilai numerik wajib yang kosong atau tidak valid."
+        )
+
+    if (
+        (result["jumlah_ternak"] <= 0).any()
+        or (result["total_berat_kg"] <= 0).any()
+        or (result["berat_rata_rata_kg"] <= 0).any()
+        or (result["harga_jual_per_kg"] <= 0).any()
+    ):
+        raise ValueError(
+            "Jumlah ternak, berat, dan harga harus lebih besar dari nol."
+        )
+
     return result
 
 
 def save_active_data(df: pd.DataFrame) -> None:
-    ACTIVE_DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
-    temporary_path = ACTIVE_DATA_PATH.with_suffix(".tmp")
-    df.to_csv(temporary_path, index=False)
-    temporary_path.replace(ACTIVE_DATA_PATH)
+    """
+    Fungsi ini tidak digunakan untuk menimpa dataset ETL.
+    Dataset aktif dikelola melalui pipeline ETL.
+    """
+    raise NotImplementedError(
+        "Dataset aktif dikelola oleh pipeline ETL. "
+        "Upload melalui dashboard belum diaktifkan."
+    )
 
 
 def filtered(df: pd.DataFrame, args: Any) -> pd.DataFrame:
     result = df.copy()
-    start = pd.to_datetime(args.get("start"), errors="coerce")
-    end = pd.to_datetime(args.get("end"), errors="coerce")
+
+    start = pd.to_datetime(
+        args.get("start"),
+        errors="coerce",
+    )
+
+    end = pd.to_datetime(
+        args.get("end"),
+        errors="coerce",
+    )
+
     if pd.notna(start):
-        result = result[result["tanggal_jual"] >= start]
+        result = result[
+            result["tanggal_penjualan"] >= start
+        ]
+
     if pd.notna(end):
-        result = result[result["tanggal_jual"] <= end]
-    for column in ("kecamatan", "jalur_penjualan", "jenis_kelamin_dominan", "kondisi_tubuh_dominan", "id_peternak"):
+        result = result[
+            result["tanggal_penjualan"] <= end
+        ]
+
+    filter_columns = [
+        "id_peternakan",
+        "kabupaten",
+        "kecamatan",
+        "jenis_pembeli",
+        "jenis_kelamin",
+        "ras_ternak",
+        "kategori_berat",
+    ]
+
+    for column in filter_columns:
         value = args.get(column)
+
         if value:
-            result = result[result[column].fillna("").astype(str) == value]
+            result = result[
+                result[column].astype("string") == str(value)
+            ]
+
     return result
 
 
 def records(df: pd.DataFrame) -> list[dict[str, Any]]:
     result = df.copy()
-    if "tanggal_jual" in result:
-        result["tanggal_jual"] = result["tanggal_jual"].dt.strftime("%Y-%m-%d")
-    return result.where(pd.notna(result), None).to_dict(orient="records")
+
+    if "tanggal_penjualan" in result.columns:
+        result["tanggal_penjualan"] = (
+            result["tanggal_penjualan"]
+            .dt.strftime("%Y-%m-%d")
+        )
+
+    return (
+        result.astype(object)
+        .where(pd.notna(result), None)
+        .to_dict(orient="records")
+    )

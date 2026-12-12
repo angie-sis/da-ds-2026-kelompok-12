@@ -1,6 +1,9 @@
+
 from typing import Any
+
 import numpy as np
 import pandas as pd
+
 from .data_service import filtered
 
 
@@ -8,25 +11,27 @@ def weighted_price(df: pd.DataFrame) -> float:
     if df.empty:
         return 0.0
 
-    prices = pd.to_numeric(df["harga_per_kg_rp"], errors="coerce")
-    weights = (
-        pd.to_numeric(df["berat_rata_rata_kg"], errors="coerce")
-        * pd.to_numeric(df["jumlah_babi"], errors="coerce")
+    prices = pd.to_numeric(
+        df["harga_jual_per_kg"], errors="coerce"
     )
 
-    valid = prices.notna() & weights.notna() & (prices > 0) & (weights > 0)
+    weights = pd.to_numeric(
+        df["total_berat_kg"], errors="coerce"
+    )
+
+    valid = (
+        prices.notna()
+        & weights.notna()
+        & (prices > 0)
+        & (weights > 0)
+    )
 
     if not valid.any():
         return 0.0
 
-    return float(np.average(prices[valid], weights=weights[valid]))
-
-
-def safe_mean(series: pd.Series) -> float:
-    values = pd.to_numeric(series, errors="coerce").dropna()
-    if values.empty:
-        return 0.0
-    return float(values.mean())
+    return float(
+        np.average(prices[valid], weights=weights[valid])
+    )
 
 
 def safe_int(value: Any) -> int:
@@ -35,14 +40,9 @@ def safe_int(value: Any) -> int:
     return int(round(float(value)))
 
 
-def empty_region(name: str) -> dict[str, Any]:
-    return {
-        "kecamatan": name,
-        "transaksi": 0,
-        "harga_rata_rata": 0,
-        "populasi": 0,
-        "produksi": 0,
-    }
+def safe_mean(series: pd.Series) -> float:
+    values = pd.to_numeric(series, errors="coerce").dropna()
+    return float(values.mean()) if not values.empty else 0.0
 
 
 def summary(df: pd.DataFrame, args: Any) -> dict[str, Any]:
@@ -54,33 +54,21 @@ def summary(df: pd.DataFrame, args: Any) -> dict[str, Any]:
             "total_babi_terjual": 0,
             "rata_harga_kg": 0,
             "jumlah_kecamatan": 0,
-            "rata_populasi": 0,
-            "rata_produksi": 0,
             "total_pendapatan": 0,
         }
 
-    context = data.drop_duplicates(
-        [
-            "kecamatan",
-            "tanggal_jual",
-            "populasi_babi_kecamatan_ekor",
-            "produksi_babi_bulanan_kecamatan_ekor",
-        ]
-    )
-
     return {
         "total_transaksi": len(data),
-        "total_babi_terjual": safe_int(data["jumlah_babi"].sum()),
+        "total_babi_terjual": safe_int(
+            data["jumlah_ternak"].sum()
+        ),
         "rata_harga_kg": safe_int(weighted_price(data)),
         "jumlah_kecamatan": int(data["kecamatan"].nunique()),
-        "rata_populasi": safe_int(
-            safe_mean(context["populasi_babi_kecamatan_ekor"])
+        "total_pendapatan": safe_int(
+            data["total_penjualan"].sum()
         ),
-        "rata_produksi": safe_int(
-            safe_mean(context["produksi_babi_bulanan_kecamatan_ekor"])
-        ),
-        "total_pendapatan": safe_int(data["total_pendapatan_rp"].sum()),
     }
+
 
 def sales_channels(
     df: pd.DataFrame,
@@ -93,15 +81,21 @@ def sales_channels(
 
     results = []
 
-    for channel, group in data.groupby("jalur_penjualan", dropna=False):
+    for buyer, group in data.groupby(
+        "jenis_pembeli", dropna=False
+    ):
         results.append({
-            "jalur_penjualan": (
-                str(channel) if pd.notna(channel)
+            "jenis_pembeli": (
+                str(buyer) if pd.notna(buyer)
                 else "Belum tersedia"
             ),
             "transaksi": len(group),
-            "jumlah_babi": safe_int(group["jumlah_babi"].sum()),
-            "harga_rata_rata": safe_int(weighted_price(group)),
+            "jumlah_babi": safe_int(
+                group["jumlah_ternak"].sum()
+            ),
+            "harga_rata_rata": safe_int(
+                weighted_price(group)
+            ),
         })
 
     return results
@@ -112,22 +106,22 @@ def animal_categories(
     args: Any,
 ) -> dict[str, Any]:
     data = filtered(df, args).copy()
-    labels = ["Kecil", "Sedang", "Besar"]
+
+    labels = [
+        "Prestarter",
+        "Starter",
+        "Grower",
+        "Finisher",
+    ]
 
     if data.empty:
         return {
             "labels": labels,
-            "jumlah": [0, 0, 0],
-            "rata_harga": [0, 0, 0],
-            "pendapatan": [0, 0, 0],
+            "jumlah": [0] * 4,
+            "rata_harga": [0] * 4,
+            "pendapatan": [0] * 4,
             "gender": {},
         }
-
-    data["kategori_berat"] = pd.cut(
-        data["berat_rata_rata_kg"],
-        [-np.inf, 30, 60, np.inf],
-        labels=labels,
-    )
 
     results = {
         "jumlah": [],
@@ -136,18 +130,27 @@ def animal_categories(
     }
 
     for category in labels:
-        group = data[data["kategori_berat"] == category]
-        results["jumlah"].append(safe_int(group["jumlah_babi"].sum()))
-        results["rata_harga"].append(safe_int(weighted_price(group)))
+        group = data[
+            data["kategori_berat"].astype(str) == category
+        ]
+
+        results["jumlah"].append(
+            safe_int(group["jumlah_ternak"].sum())
+        )
+
+        results["rata_harga"].append(
+            safe_int(weighted_price(group))
+        )
+
         results["pendapatan"].append(
-            safe_int(group["total_pendapatan_rp"].sum())
+            safe_int(group["total_penjualan"].sum())
         )
 
     gender = (
         data.groupby(
-            "jenis_kelamin_dominan",
+            "jenis_kelamin",
             dropna=False,
-        )["jumlah_babi"]
+        )["jumlah_ternak"]
         .sum()
         .fillna(0)
         .astype(int)
@@ -169,28 +172,32 @@ def regional_comparison(
 
     region_a = str(args.get("region_a") or "")
     region_b = str(args.get("region_b") or "")
-    channel = str(args.get("sales_channel") or "")
+    buyer_type = str(args.get("jenis_pembeli") or "")
 
-    if channel:
-        data = data[data["jalur_penjualan"].astype(str) == channel]
+    if buyer_type:
+        data = data[
+            data["jenis_pembeli"].astype(str) == buyer_type
+        ]
 
-    categories = ["Kecil", "Sedang", "Besar"]
+    categories = [
+        "Prestarter",
+        "Starter",
+        "Grower",
+        "Finisher",
+    ]
 
     def summarize(
         region: str,
         category: str | None = None,
     ) -> dict[str, Any]:
-        subset = data[data["kecamatan"].astype(str) == region]
+        subset = data[
+            data["kecamatan"].astype(str) == region
+        ]
 
-        if category == "Kecil":
-            subset = subset[subset["berat_rata_rata_kg"] <= 30]
-        elif category == "Sedang":
+        if category:
             subset = subset[
-                (subset["berat_rata_rata_kg"] > 30)
-                & (subset["berat_rata_rata_kg"] <= 60)
+                subset["kategori_berat"].astype(str) == category
             ]
-        elif category == "Besar":
-            subset = subset[subset["berat_rata_rata_kg"] > 60]
 
         if subset.empty:
             return {
@@ -200,144 +207,136 @@ def regional_comparison(
                 "stats": None,
             }
 
-        average = weighted_price(subset)
         values = (
-            subset["harga_per_kg_rp"]
+            subset["harga_jual_per_kg"]
             .dropna()
             .astype(float)
             .tolist()
         )
+
         series = pd.Series(values)
+
+        stats = None
 
         if len(series) >= 2:
             q1 = float(series.quantile(0.25))
             median = float(series.median())
             q3 = float(series.quantile(0.75))
             iqr = q3 - q1
-            lower_fence = q1 - 1.5 * iqr
-            upper_fence = q3 + 1.5 * iqr
-
-            in_fence = series[
-                (series >= lower_fence) & (series <= upper_fence)
-            ]
-            outliers = series[
-                (series < lower_fence) | (series > upper_fence)
-            ].tolist()
 
             stats = {
-                "minimum": float(
-                    in_fence.min() if not in_fence.empty else series.min()
-                ),
+                "minimum": float(series.min()),
                 "q1": q1,
                 "median": median,
                 "q3": q3,
-                "maximum": float(
-                    in_fence.max() if not in_fence.empty else series.max()
+                "maximum": float(series.max()),
+                "outliers": (
+                    series[
+                        (series < q1 - 1.5 * iqr)
+                        | (series > q3 + 1.5 * iqr)
+                    ].tolist()
                 ),
-                "outliers": outliers,
             }
-        else:
-            stats = None
 
         return {
-            "average": safe_int(average),
+            "average": safe_int(weighted_price(subset)),
             "transactions": len(subset),
             "values": values,
             "stats": stats,
         }
 
-    region_a_overall = summarize(region_a)
-    region_b_overall = summarize(region_b)
+    a = summarize(region_a)
+    b = summarize(region_b)
 
-    average_a = region_a_overall["average"]
-    average_b = region_b_overall["average"]
+    average_a = a["average"]
+    average_b = b["average"]
 
     if average_a is not None and average_b is not None:
         difference = abs(average_a - average_b)
         percentage = (
             difference / average_b * 100
-            if average_b != 0
-            else None
+            if average_b else None
         )
-
-        if difference == 0:
-            higher_region = "Sama"
-        else:
-            higher_region = region_a if average_a > average_b else region_b
+        higher = (
+            "Sama" if difference == 0
+            else region_a if average_a > average_b
+            else region_b
+        )
     else:
         difference = None
         percentage = None
-        higher_region = "Data tidak tersedia"
+        higher = "Data tidak tersedia"
 
-    category_comparison = {}
+    comparisons = {}
     heatmap = []
     boxplot = []
 
     for category in categories:
-        a = summarize(region_a, category)
-        b = summarize(region_b, category)
+        ca = summarize(region_a, category)
+        cb = summarize(region_b, category)
 
-        if a["average"] is not None and b["average"] is not None:
-            if a["average"] == b["average"]:
-                category_higher = "Sama"
-            else:
-                category_higher = (
-                    region_a if a["average"] > b["average"] else region_b
-                )
+        if ca["average"] is not None and cb["average"] is not None:
+            category_higher = (
+                "Sama" if ca["average"] == cb["average"]
+                else region_a if ca["average"] > cb["average"]
+                else region_b
+            )
         else:
             category_higher = "Data tidak tersedia"
 
-        category_comparison[category] = {
-            "A": a,
-            "B": b,
+        comparisons[category] = {
+            "A": ca,
+            "B": cb,
             "higher": category_higher,
         }
 
         heatmap.append({
             "category": category,
-            "A": a["average"],
-            "B": b["average"],
+            "A": ca["average"],
+            "B": cb["average"],
         })
 
         boxplot.append({
             "category": category,
-            "A": a["stats"],
-            "B": b["stats"],
-            "A_values": a["values"],
-            "B_values": b["values"],
+            "A": ca["stats"],
+            "B": cb["stats"],
+            "A_values": ca["values"],
+            "B_values": cb["values"],
         })
 
     regions = sorted(
         data["kecamatan"].dropna().astype(str).unique().tolist()
     )
-    channels = sorted(
-        data["jalur_penjualan"].dropna().astype(str).unique().tolist()
-    )
 
-    if region_a and region_a not in regions:
-        regions.append(region_a)
-    if region_b and region_b not in regions:
-        regions.append(region_b)
+    for region in [region_a, region_b]:
+        if region and region not in regions:
+            regions.append(region)
+
+    buyers = sorted(
+        data["jenis_pembeli"].dropna().astype(str).unique().tolist()
+    )
 
     return {
         "regions": sorted(set(regions)),
-        "channels": channels,
+        "channels": buyers,
         "region_a": region_a,
         "region_b": region_b,
-        "sales_channel": channel,
+        "sales_channel": buyer_type,
         "categories": categories,
         "overall": {
-            "A": region_a_overall,
-            "B": region_b_overall,
+            "A": a,
+            "B": b,
             "difference": (
-                safe_int(difference) if difference is not None else None
+                safe_int(difference)
+                if difference is not None else None
             ),
             "percentage": (
-                round(percentage, 1) if percentage is not None else None
+                round(percentage, 1)
+                if percentage is not None else None
             ),
-            "higher": higher_region,
+            "higher": higher,
         },
-        "category_comparison": category_comparison,
+        "category_comparison": comparisons,
         "heatmap": heatmap,
         "boxplot": boxplot,
     }
