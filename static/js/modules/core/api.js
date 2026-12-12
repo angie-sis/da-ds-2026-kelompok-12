@@ -1,6 +1,6 @@
+const API_BASE = document.querySelector('meta[name="api-base"]')?.content.trim()
+    || window.location.origin;
 
-const API_BASE = document.querySelector('meta[name="api-base"]').content
-    || 'http://127.0.0.1:8080';
 export const $ = id => document.getElementById(id);
 export const money = value => new Intl.NumberFormat('id-ID', {style: 'currency', currency: 'IDR', maximumFractionDigits: 0}).format(value || 0);
 export const fmt = value => new Intl.NumberFormat('id-ID').format(value || 0);
