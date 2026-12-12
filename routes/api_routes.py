@@ -1,6 +1,8 @@
+
 import pandas as pd
 
 from pathlib import Path
+
 from flask import (
     Blueprint,
     current_app,
@@ -18,6 +20,7 @@ from services.data_service import (
 from services.analytics_service import (
     summary,
     sales_channels,
+    sales_channel_trends,
     animal_categories,
 )
 
@@ -43,6 +46,7 @@ api_bp = Blueprint("api", __name__)
 def api_summary():
     data = current_app.config["DATA"]
     return jsonify(summary(data, request.args))
+
 
 @api_bp.get("/api/price-trends")
 def api_price_trends():
@@ -88,6 +92,15 @@ def api_sales_channels():
     )
 
 
+@api_bp.get("/api/sales-channel-trends")
+def api_sales_channel_trends():
+    data = current_app.config["DATA"]
+
+    return jsonify(
+        sales_channel_trends(data, request.args)
+    )
+
+
 @api_bp.get("/api/sales")
 def api_sales():
     data = current_app.config["DATA"]
@@ -119,10 +132,12 @@ def api_market():
         sales_channel_summary(request.args)
     )
 
+
 @api_bp.get("/api/data-quality")
 def api_quality():
     data = current_app.config["DATA"]
     return jsonify(quality(data))
+
 
 @api_bp.get("/api/dataset-info")
 def api_dataset_info():
@@ -139,6 +154,7 @@ def api_dataset_info():
         "filename": ACTIVE_DATA_PATH.name,
     })
 
+
 @api_bp.post("/api/upload")
 def api_upload():
     return jsonify({
@@ -148,6 +164,7 @@ def api_upload():
             "pipeline ETL."
         )
     }), 403
+
 
 @api_bp.get("/api/prediction-metrics")
 def api_metrics():
@@ -161,6 +178,7 @@ def api_predict():
     return jsonify({
         "error": "Fitur prediksi belum diaktifkan."
     }), 501
+
 
 def export_file(extension: str):
     data = current_app.config["DATA"]
