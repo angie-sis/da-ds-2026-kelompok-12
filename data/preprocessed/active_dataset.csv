@@ -1,0 +1,701 @@
+id_transaksi,tanggal_penjualan,id_peternakan,kabupaten,kecamatan,jenis_pembeli,jumlah_ternak,umur_ternak(bulan),jenis_kelamin,ras_ternak,total_berat_kg,berat_rata_rata_kg,kategori_berat,harga_jual_per_ekor,total_penjualan,harga_jual_per_kg,faktor_perubahan_harga
+TRX1,03/01/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,1,5,Betina,Durok,72.0,72.0,Finisher,2880000,2880000,40000,Tidak ada
+TRX2,04/01/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,1,9,Jantan,Durok,89.0,89.0,Finisher,3560000,3560000,40000,Tidak ada
+TRX3,07/01/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,1,6,Betina,Durok,90.0,90.0,Finisher,3600000,3600000,40000,Tidak ada
+TRX4,10/01/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,1,8,Jantan,Durok,92.0,92.0,Finisher,3680000,3680000,40000,Tidak ada
+TRX5,13/01/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,1,7,Betina,Durok,96.0,96.0,Finisher,3840000,3840000,40000,Tidak ada
+TRX6,15/01/2026,PTN005,Kabupaten Toba,Laguboti,Konsumen,1,7,Jantan,Durok,105.0,105.0,Finisher,4200000,4200000,40000,Tidak ada
+TRX7,10/02/2026,PTN003,Kabupaten Toba,Porsea,Konsumen,1,10,Jantan,Lokal,89.0,89.0,Finisher,3560000,3560000,40000,Tidak ada
+TRX8,22/02/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,9,Jantan,Lokal,105.0,105.0,Finisher,4200000,4200000,40000,Tidak ada
+TRX9,22/02/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,7,Jantan,Lokal,100.0,100.0,Finisher,4000000,4000000,40000,Tidak ada
+TRX10,14/03/2026,PTN002,Kabupaten Toba,Porsea,Pedagang,1,5,Jantan,Durok,50.0,50.0,Grower,2050000,2050000,41000,Tidak ada
+TRX11,24/03/2026,PTN003,Kabupaten Toba,Porsea,Pedagang,1,7,Jantan,Lokal,80.0,80.0,Finisher,3200000,3200000,40000,Tidak ada
+TRX12,26/03/2026,PTN002,Kabupaten Toba,Porsea,Pedagang,1,6,Jantan,Durok,90.0,90.0,Finisher,3690000,3690000,41000,Tidak ada
+TRX13,20/04/2026,PTN003,Kabupaten Toba,Porsea,Pedagang,1,6,Betina,Durok,82.0,82.0,Finisher,3280000,3280000,40000,Tidak ada
+TRX14,28/04/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,6,Jantan,Durok,88.0,88.0,Finisher,3520000,3520000,40000,Tidak ada
+TRX15,28/04/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,4,Jantan,Durok,85.0,85.0,Finisher,3400000,3400000,40000,Tidak ada
+TRX16,27/05/2026,PTN007,Kabupaten Toba,Laguboti,Pedagang,1,6,Betina,Lokal,80.0,80.0,Finisher,3360000,3360000,42000,Tidak ada
+TRX17,28/05/2026,PTN008,Kabupaten Toba,Porsea,Pedagang,1,5,Betina,Lokal,65.0,65.0,Finisher,2600000,2600000,40000,Tidak ada
+TRX18,30/05/2026,PTN001,Kabupaten Toba,Balige,Konsumen,2,5,Jantan,Durok,90.0,45.0,Grower,1800000,3600000,40000,Tidak ada
+TRX19,02/04/2026,PTN005,Kabupaten Toba,Laguboti,Konsumen,1,3,Betina,Lokal,25.0,25.0,Starter,925000,925000,37000,Tidak ada
+TRX20,02/04/2026,PTN005,Kabupaten Toba,Laguboti,Konsumen,1,3,Betina,Lokal,26.0,26.0,Starter,962000,962000,37000,Tidak ada
+TRX21,29/04/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,6,Jantan,Durok,95.0,95.0,Finisher,3515000,3515000,37000,Tidak ada
+TRX22,16/07/2026,PTN003,Kabupaten Toba,Porsea,Konsumen,1,4,Betina,Lokal,85.0,85.0,Finisher,3315000,3315000,39000,Tidak ada
+TRX23,26/06/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,1,5,Jantan,Lokal,80.0,80.0,Finisher,3200000,3200000,40000,Tidak ada
+TRX24,01/06/2026,PTN001,Kabupaten Toba,Balige,Pedagang,1,10,Betina,Durok,65.0,65.0,Finisher,2470000,2470000,38000,Tidak ada
+TRX25,03/06/2026,PTN001,Kabupaten Toba,Balige,Pedagang,1,11,Jantan,Durok,95.0,95.0,Finisher,3610000,3610000,38000,Tidak ada
+TRX26,04/06/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,4,Betina,Lokal,65.0,65.0,Finisher,2535000,2535000,39000,Tidak ada
+TRX27,16/06/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,5,Jantan,Lokal,60.0,60.0,Finisher,2340000,2340000,39000,Tidak ada
+TRX28,18/06/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,4,Jantan,Lokal,62.0,62.0,Finisher,2418000,2418000,39000,Tidak ada
+TRX29,23/06/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,5,Betina,Lokal,65.0,65.0,Finisher,2535000,2535000,39000,Tidak ada
+TRX30,08/06/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,1,8,Jantan,Durok,115.0,115.0,Finisher,4945000,4945000,43000,Tidak ada
+TRX31,08/06/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,1,8,Jantan,Durok,110.0,110.0,Finisher,4730000,4730000,43000,Tidak ada
+TRX32,25/06/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,3,Betina,Durok,45.0,45.0,Grower,1755000,1755000,39000,Tidak ada
+TRX33,27/06/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,4,Betina,Durok,50.0,50.0,Grower,1950000,1950000,39000,Tidak ada
+TRX34,30/06/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,5,Betina,Durok,45.0,45.0,Grower,1755000,1755000,39000,Tidak ada
+TRX35,01/07/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,5,Betina,Durok,55.0,55.0,Grower,2200000,2200000,40000,Tidak ada
+TRX36,02/07/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,5,Betina,Durok,45.5,45.5,Grower,1820000,1820000,40000,Tidak ada
+TRX37,11/06/2026,PTN005,Kabupaten Toba,Laguboti,Toke,1,11,Jantan,Lokal,95.0,95.0,Finisher,3705000,3705000,39000,Tidak ada
+TRX38,19/06/2026,PTN005,Kabupaten Toba,Laguboti,Toke,1,11,Jantan,Lokal,90.0,90.0,Finisher,3510000,3510000,39000,Tidak ada
+TRX39,06/08/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,12,Jantan,Durok,130.0,130.0,Finisher,5460000,5460000,42000,Tidak ada
+TRX40,07/08/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,7,Jantan,Durok,75.0,75.0,Finisher,3150000,3150000,42000,Tidak ada
+TRX41,08/08/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,7,Jantan,Durok,70.0,70.0,Finisher,2940000,2940000,42000,Tidak ada
+TRX42,03/08/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,5,Jantan,Durok,72.0,72.0,Finisher,2880000,2880000,40000,Tidak ada
+TRX43,06/08/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,5,Jantan,Durok,71.5,71.5,Finisher,2860000,2860000,40000,Tidak ada
+TRX44,08/08/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,6,Jantan,Durok,80.0,80.0,Finisher,3200000,3200000,40000,Tidak ada
+TRX45,10/08/2026,PTN002,Kabupaten Toba,Porsea,Konsumen,1,5,Betina,Durok,72.0,72.0,Finisher,2880000,2880000,40000,Tidak ada
+TRX46,12/08/2026,PTN002,Kabupaten Toba,Porsea,Konsumen,1,4,Betina,Durok,60.0,60.0,Finisher,2400000,2400000,40000,Tidak ada
+TRX47,14/08/2026,PTN001,Kabupaten Toba,Balige,Toke,1,9,Jantan,Durok,110.0,110.0,Finisher,4510000,4510000,41000,Tidak ada
+TRX48,11/08/2026,PTN001,Kabupaten Toba,Balige,Toke,1,9,Jantan,Durok,115.0,115.0,Finisher,4715000,4715000,41000,Tidak ada
+TRX49,14/08/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,7,Jantan,Durok,85.0,85.0,Finisher,3570000,3570000,42000,Tidak ada
+TRX50,13/08/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,7,Betina,Durok,90.0,90.0,Finisher,3780000,3780000,42000,Tidak ada
+TRX51,15/08/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,7,Jantan,Durok,100.0,100.0,Finisher,4200000,4200000,42000,Tidak ada
+TRX52,16/08/2026,PTN002,Kabupaten Toba,Porsea,Pedagang,1,4,Jantan,Durok,45.0,45.0,Grower,1800000,1800000,40000,Tidak ada
+TRX53,25/08/2026,PTN002,Kabupaten Toba,Porsea,Pedagang,1,5,Jantan,Durok,55.0,55.0,Grower,2200000,2200000,40000,Tidak ada
+TRX54,31/08/2026,PTN002,Kabupaten Toba,Porsea,Pedagang,1,5,Betina,Durok,50.0,50.0,Grower,2200000,2200000,44000,Tidak ada
+TRX55,01/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Lokal,100.0,100.0,Finisher,5000000,5000000,50000,Tidak ada
+TRX56,02/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Durok,73.0,73.0,Finisher,3650000,3650000,50000,Tidak ada
+TRX57,03/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Lokal,98.0,98.0,Finisher,4900000,4900000,50000,Tidak ada
+TRX58,04/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Betina,Durok,91.0,91.0,Finisher,4550000,4550000,50000,Tidak ada
+TRX59,05/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Betina,Durok,84.0,84.0,Finisher,4200000,4200000,50000,Tidak ada
+TRX60,06/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Durok,90.0,90.0,Finisher,4500000,4500000,50000,Tidak ada
+TRX61,07/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Durok,90.0,90.0,Finisher,4500000,4500000,50000,Tidak ada
+TRX62,08/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Durok,88.0,88.0,Finisher,4400000,4400000,50000,Tidak ada
+TRX63,09/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Durok,97.0,97.0,Finisher,4850000,4850000,50000,Tidak ada
+TRX64,10/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Durok,80.0,80.0,Finisher,4000000,4000000,50000,Tidak ada
+TRX65,11/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Durok,68.0,68.0,Finisher,3400000,3400000,50000,Tidak ada
+TRX66,12/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,9,Jantan,Durok,230.0,76.7,Finisher,3833333,11499999,50000,Tidak ada
+TRX67,13/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Durok,95.0,95.0,Finisher,4750000,4750000,50000,Tidak ada
+TRX68,14/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Durok,79.0,79.0,Finisher,3950000,3950000,50000,Tidak ada
+TRX69,15/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Lokal,96.0,96.0,Finisher,4800000,4800000,50000,Tidak ada
+TRX70,16/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Lokal,78.0,78.0,Finisher,3900000,3900000,50000,Tidak ada
+TRX71,17/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Lokal,67.0,67.0,Finisher,3350000,3350000,50000,Tidak ada
+TRX72,18/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Lokal,85.0,85.0,Finisher,4250000,4250000,50000,Tidak ada
+TRX73,19/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Lokal,98.0,98.0,Finisher,4900000,4900000,50000,Tidak ada
+TRX74,20/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Lokal,96.0,96.0,Finisher,4800000,4800000,50000,Tidak ada
+TRX75,21/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Betina,Lokal,100.0,100.0,Finisher,5000000,5000000,50000,Tidak ada
+TRX76,22/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Lokal,79.0,79.0,Finisher,3950000,3950000,50000,Tidak ada
+TRX77,23/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Jantan,Lokal,96.0,96.0,Finisher,4800000,4800000,50000,Tidak ada
+TRX78,24/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Lokal,70.0,70.0,Finisher,3500000,3500000,50000,Tidak ada
+TRX79,25/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,18,Jantan,Durok,288.0,96.0,Finisher,4800000,14400000,50000,Tidak ada
+TRX80,26/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,5,Betina,Lokal,82.0,82.0,Finisher,4100000,4100000,50000,Tidak ada
+TRX81,27/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,18,Jantan,Lokal,204.0,102.0,Finisher,5100000,10200000,50000,Tidak ada
+TRX82,28/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Betina,Durok,95.0,95.0,Finisher,4750000,4750000,50000,Tidak ada
+TRX83,29/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,12,Jantan,Durok,133.0,66.5,Finisher,3325000,6650000,50000,Tidak ada
+TRX84,30/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,16,Jantan,Lokal,252.0,84.0,Finisher,4200000,12600000,50000,Tidak ada
+TRX85,31/01/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,12,Betina,Lokal,76.0,38.0,Grower,1900000,3800000,50000,Tidak ada
+TRX86,01/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,8,Betina,Lokal,198.0,66.0,Finisher,3300000,9900000,50000,Tidak ada
+TRX87,02/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Lokal,106.0,106.0,Finisher,5300000,5300000,50000,Tidak ada
+TRX88,03/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,10,Betina,Lokal,188.0,94.0,Finisher,4700000,9400000,50000,Tidak ada
+TRX89,04/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Landrace,104.0,104.0,Finisher,5200000,5200000,50000,Tidak ada
+TRX90,05/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Landrace,100.0,100.0,Finisher,5000000,5000000,50000,Tidak ada
+TRX91,06/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Landrace,93.0,93.0,Finisher,4650000,4650000,50000,Tidak ada
+TRX92,07/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Betina,Lokal,168.0,84.0,Finisher,4200000,8400000,50000,Tidak ada
+TRX93,08/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,12,Jantan,Landrace,162.0,81.0,Finisher,4050000,8100000,50000,Tidak ada
+TRX94,09/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Betina,Durok,95.0,95.0,Finisher,4750000,4750000,50000,Tidak ada
+TRX95,10/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Landrace,99.0,99.0,Finisher,4950000,4950000,50000,Tidak ada
+TRX96,11/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Durok,55.0,55.0,Grower,2750000,2750000,50000,Tidak ada
+TRX97,12/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Landrace,91.0,91.0,Finisher,4550000,4550000,50000,Tidak ada
+TRX98,13/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Landrace,58.0,58.0,Finisher,2900000,2900000,50000,Tidak ada
+TRX99,14/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,6,Jantan,Durok,243.0,81.0,Finisher,4050000,12150000,50000,Tidak ada
+TRX100,15/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,9,Betina,Lokal,237.0,79.0,Finisher,3950000,11850000,50000,Tidak ada
+TRX101,16/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Lokal,108.0,108.0,Finisher,5400000,5400000,50000,Tidak ada
+TRX102,17/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Durok,112.0,112.0,Finisher,5600000,5600000,50000,Tidak ada
+TRX103,18/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Durok,102.0,102.0,Finisher,5100000,5100000,50000,Tidak ada
+TRX104,19/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,13,Betina,Landrace,176.0,88.0,Finisher,4400000,8800000,50000,Tidak ada
+TRX105,20/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Lokal,93.0,93.0,Finisher,4650000,4650000,50000,Tidak ada
+TRX106,21/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,13,Betina,Lokal,204.0,68.0,Finisher,3400000,10200000,50000,Tidak ada
+TRX107,22/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Jantan,Durok,144.0,72.0,Finisher,3600000,7200000,50000,Tidak ada
+TRX108,23/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Lokal,103.0,103.0,Finisher,5150000,5150000,50000,Tidak ada
+TRX109,24/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Landrace,105.0,105.0,Finisher,5250000,5250000,50000,Tidak ada
+TRX110,25/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Jantan,Landrace,202.0,101.0,Finisher,5050000,10100000,50000,Tidak ada
+TRX111,26/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Durok,102.0,102.0,Finisher,5100000,5100000,50000,Tidak ada
+TRX112,27/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,7,Betina,Durok,188.0,94.0,Finisher,4700000,9400000,50000,Tidak ada
+TRX113,28/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,11,Jantan,Lokal,228.0,76.0,Finisher,3800000,11400000,50000,Tidak ada
+TRX114,01/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,8,Betina,Lokal,198.0,66.0,Finisher,3300000,9900000,50000,Tidak ada
+TRX115,02/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Lokal,106.0,106.0,Finisher,5300000,5300000,50000,Tidak ada
+TRX116,03/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,10,Betina,Lokal,188.0,94.0,Finisher,4700000,9400000,50000,Tidak ada
+TRX117,04/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Landrace,104.0,104.0,Finisher,5200000,5200000,50000,Tidak ada
+TRX118,05/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Landrace,100.0,100.0,Finisher,5000000,5000000,50000,Tidak ada
+TRX119,06/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Landrace,93.0,93.0,Finisher,4650000,4650000,50000,Tidak ada
+TRX120,07/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Betina,Lokal,168.0,84.0,Finisher,4200000,8400000,50000,Tidak ada
+TRX121,08/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,12,Jantan,Landrace,162.0,81.0,Finisher,4050000,8100000,50000,Tidak ada
+TRX122,09/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Betina,Durok,95.0,95.0,Finisher,4750000,4750000,50000,Tidak ada
+TRX123,10/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Landrace,99.0,99.0,Finisher,4950000,4950000,50000,Tidak ada
+TRX124,11/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Durok,55.0,55.0,Grower,2750000,2750000,50000,Tidak ada
+TRX125,12/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Landrace,91.0,91.0,Finisher,4550000,4550000,50000,Tidak ada
+TRX126,13/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Landrace,58.0,58.0,Finisher,2900000,2900000,50000,Tidak ada
+TRX127,14/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,6,Jantan,Durok,243.0,81.0,Finisher,4050000,12150000,50000,Tidak ada
+TRX128,15/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,9,Betina,Lokal,237.0,79.0,Finisher,3950000,11850000,50000,Tidak ada
+TRX129,16/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Lokal,108.0,108.0,Finisher,5400000,5400000,50000,Tidak ada
+TRX130,17/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Durok,112.0,112.0,Finisher,5600000,5600000,50000,Tidak ada
+TRX131,18/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Durok,102.0,102.0,Finisher,5100000,5100000,50000,Tidak ada
+TRX132,19/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,13,Betina,Landrace,176.0,88.0,Finisher,4400000,8800000,50000,Tidak ada
+TRX133,20/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Lokal,93.0,93.0,Finisher,4650000,4650000,50000,Tidak ada
+TRX134,21/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,13,Betina,Lokal,204.0,68.0,Finisher,3400000,10200000,50000,Tidak ada
+TRX135,22/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Jantan,Durok,144.0,72.0,Finisher,3600000,7200000,50000,Tidak ada
+TRX136,23/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Lokal,103.0,103.0,Finisher,5150000,5150000,50000,Tidak ada
+TRX137,24/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Landrace,105.0,105.0,Finisher,5250000,5250000,50000,Tidak ada
+TRX138,25/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Jantan,Landrace,202.0,101.0,Finisher,5050000,10100000,50000,Tidak ada
+TRX139,26/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Durok,102.0,102.0,Finisher,5100000,5100000,50000,Tidak ada
+TRX140,27/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,7,Betina,Durok,188.0,94.0,Finisher,4700000,9400000,50000,Tidak ada
+TRX141,28/02/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,11,Jantan,Lokal,228.0,76.0,Finisher,3800000,11400000,50000,Tidak ada
+TRX142,01/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,11,Jantan,Durok,219.0,73.0,Finisher,3650000,10950000,50000,Tidak ada
+TRX143,02/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,11,Betina,Lokal,160.0,80.0,Finisher,4000000,8000000,50000,Tidak ada
+TRX144,03/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Landrace,64.0,64.0,Finisher,3200000,3200000,50000,Tidak ada
+TRX145,04/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Betina,Durok,79.0,79.0,Finisher,3950000,3950000,50000,Tidak ada
+TRX146,05/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Lokal,85.0,85.0,Finisher,4250000,4250000,50000,Tidak ada
+TRX147,06/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Landrace,88.0,88.0,Finisher,4400000,4400000,50000,Tidak ada
+TRX148,07/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,13,Betina,Landrace,201.0,67.0,Finisher,3350000,10050000,50000,Tidak ada
+TRX149,08/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,14,Betina,Landrace,174.0,87.0,Finisher,4350000,8700000,50000,Tidak ada
+TRX150,09/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Lokal,55.0,55.0,Grower,2750000,2750000,50000,Tidak ada
+TRX151,10/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Lokal,94.0,94.0,Finisher,4700000,4700000,50000,Tidak ada
+TRX152,11/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Lokal,75.0,75.0,Finisher,3750000,3750000,50000,Tidak ada
+TRX153,12/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Betina,Durok,75.0,75.0,Finisher,3750000,3750000,50000,Tidak ada
+TRX154,13/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Betina,Lokal,97.0,97.0,Finisher,4850000,4850000,50000,Tidak ada
+TRX155,14/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,8,Betina,Landrace,170.0,85.0,Finisher,4250000,8500000,50000,Tidak ada
+TRX156,15/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,11,Betina,Lokal,273.0,91.0,Finisher,4550000,13650000,50000,Tidak ada
+TRX157,16/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Lokal,89.0,89.0,Finisher,4450000,4450000,50000,Tidak ada
+TRX158,17/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Durok,104.0,104.0,Finisher,5200000,5200000,50000,Tidak ada
+TRX159,18/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Durok,96.0,96.0,Finisher,4800000,4800000,50000,Tidak ada
+TRX160,19/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Lokal,84.0,84.0,Finisher,4200000,4200000,50000,Tidak ada
+TRX161,20/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Lokal,104.0,104.0,Finisher,5200000,5200000,50000,Tidak ada
+TRX162,21/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,11,Betina,Landrace,194.0,97.0,Finisher,4850000,9700000,50000,Tidak ada
+TRX163,22/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,11,Jantan,Lokal,158.0,79.0,Finisher,3950000,7900000,50000,Tidak ada
+TRX164,23/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Lokal,98.0,98.0,Finisher,4900000,4900000,50000,Tidak ada
+TRX165,24/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Landrace,66.0,66.0,Finisher,3300000,3300000,50000,Tidak ada
+TRX166,25/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Betina,Landrace,106.0,106.0,Finisher,5300000,5300000,50000,Tidak ada
+TRX167,26/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Landrace,108.0,108.0,Finisher,5400000,5400000,50000,Tidak ada
+TRX168,27/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Durok,84.0,84.0,Finisher,4200000,4200000,50000,Tidak ada
+TRX169,28/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,9,Jantan,Landrace,240.0,80.0,Finisher,4000000,12000000,50000,Tidak ada
+TRX170,29/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,12,Betina,Durok,186.0,62.0,Finisher,3100000,9300000,50000,Tidak ada
+TRX171,30/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Betina,Landrace,56.0,56.0,Finisher,2800000,2800000,50000,Tidak ada
+TRX172,31/03/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Durok,93.0,93.0,Finisher,4650000,4650000,50000,Tidak ada
+TRX173,01/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Lokal,71.0,71.0,Finisher,3550000,3550000,50000,Tidak ada
+TRX174,02/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Jantan,Lokal,84.0,84.0,Finisher,4200000,4200000,50000,Tidak ada
+TRX175,03/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Durok,80.0,80.0,Finisher,4000000,4000000,50000,Tidak ada
+TRX176,04/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,6,Betina,Durok,291.0,97.0,Finisher,4850000,14550000,50000,Tidak ada
+TRX177,05/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,7,Betina,Durok,142.0,71.0,Finisher,3550000,7100000,50000,Tidak ada
+TRX178,06/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Betina,Landrace,56.0,56.0,Finisher,2800000,2800000,50000,Tidak ada
+TRX179,07/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Lokal,57.0,57.0,Finisher,2850000,2850000,50000,Tidak ada
+TRX180,08/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,8,Jantan,Durok,110.0,55.0,Grower,2750000,5500000,50000,Tidak ada
+TRX181,09/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Landrace,69.0,69.0,Finisher,3450000,3450000,50000,Tidak ada
+TRX182,10/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Landrace,79.0,79.0,Finisher,3950000,3950000,50000,Tidak ada
+TRX183,11/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,8,Betina,Landrace,318.0,106.0,Finisher,5300000,15900000,50000,Tidak ada
+TRX184,12/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,13,Jantan,Durok,130.0,65.0,Finisher,3250000,6500000,50000,Tidak ada
+TRX185,13/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Durok,59.0,59.0,Finisher,2950000,2950000,50000,Tidak ada
+TRX186,14/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,11,Jantan,Durok,144.0,72.0,Finisher,3600000,7200000,50000,Tidak ada
+TRX187,15/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,14,Betina,Lokal,70.0,70.0,Finisher,3500000,3500000,50000,Tidak ada
+TRX188,16/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,13,Betina,Lokal,128.0,64.0,Finisher,3200000,6400000,50000,Tidak ada
+TRX189,17/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,10,Jantan,Durok,120.0,60.0,Finisher,3000000,6000000,50000,Tidak ada
+TRX190,18/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,13,Betina,Landrace,202.0,101.0,Finisher,5050000,10100000,50000,Tidak ada
+TRX191,19/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Jantan,Lokal,210.0,105.0,Finisher,5250000,10500000,50000,Tidak ada
+TRX192,20/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Lokal,68.0,68.0,Finisher,3400000,3400000,50000,Tidak ada
+TRX193,21/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,12,Jantan,Durok,124.0,62.0,Finisher,3100000,6200000,50000,Tidak ada
+TRX194,22/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,9,Betina,Landrace,212.0,106.0,Finisher,5300000,10600000,50000,Tidak ada
+TRX195,23/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Betina,Lokal,87.0,87.0,Finisher,4350000,4350000,50000,Tidak ada
+TRX196,24/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Lokal,100.0,100.0,Finisher,5000000,5000000,50000,Tidak ada
+TRX197,25/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,9,Betina,Durok,306.0,102.0,Finisher,5100000,15300000,50000,Tidak ada
+TRX198,26/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,14,Jantan,Durok,116.0,58.0,Finisher,2900000,5800000,50000,Tidak ada
+TRX199,27/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Betina,Durok,188.0,94.0,Finisher,4700000,9400000,50000,Tidak ada
+TRX200,28/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Durok,103.0,103.0,Finisher,5150000,5150000,50000,Tidak ada
+TRX201,29/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Landrace,103.0,103.0,Finisher,5150000,5150000,50000,Tidak ada
+TRX202,30/04/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Durok,60.0,60.0,Finisher,3000000,3000000,50000,Tidak ada
+TRX203,18/11/2026,PTN017,Kabupaten Tapanuli Utara,Tarutung,Pedagang,1,9,Jantan,Durok,120.0,120.0,Finisher,6600000,6600000,55000,Tidak ada
+TRX204,04/07/2026,PTN020,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,1,4,Jantan,Lokal,60.0,60.0,Finisher,3300000,3300000,55000,Tidak ada
+TRX205,05/11/2026,PTN019,Kabupaten Tapanuli Utara,Sipoholon,Pedagang,3,10,Jantan,Lokal,300.0,100.0,Finisher,5500000,16500000,55000,Tidak ada
+TRX206,18/11/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Toke,2,10,Jantan,Lokal,138.0,69.0,Finisher,3105000,6210000,45000,Tidak ada
+TRX207,18/11/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,8,Jantan,Lokal,80.0,80.0,Finisher,3600000,3600000,45000,Tidak ada
+TRX208,16/06/2026,PTN008,Kabupaten Toba,Porsea,Pedagang,2,5,Betina,Durok,70.0,35.0,Starter,1575000,3150000,45000,Tidak ada
+TRX209,17/06/2026,PTN007,Kabupaten Toba,Laguboti,Konsumen,3,6,Betina,Lokal,285.0,95.0,Finisher,4275000,12825000,45000,Tidak ada
+TRX210,17/06/2026,PTN007,Kabupaten Toba,Laguboti,Konsumen,1,5,Jantan,Durok,65.0,65.0,Finisher,2925000,2925000,45000,Tidak ada
+TRX211,25/08/2026,PTN008,Kabupaten Toba,Porsea,Konsumen Langsung,1,10,Jantan,Durok,95.0,95.0,Finisher,3800000,3800000,40000,Tidak ada
+TRX212,27/08/2026,PTN010,Kabupaten Toba,Laguboti,Toke,4,8,Betina,Durok,308.0,77.0,Finisher,3465000,13860000,45000,Tidak ada
+TRX213,03/09/2026,PTN007,Kabupaten Toba,Laguboti,Konsumen,2,6,Betina,Durok,125.0,62.5,Finisher,2500000,5000000,40000,Tidak ada
+TRX214,03/11/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,10,Jantan,Lokal,78.0,78.0,Finisher,3120000,3120000,40000,Tidak ada
+TRX215,07/11/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Toke,3,12,Jantan,Lokal,315.0,105.0,Finisher,4200000,12600000,40000,Tidak ada
+TRX216,01/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Betina,Durok,218.0,109.0,Finisher,4360000,8720000,40000,Tidak ada
+TRX217,02/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,4,11,Betina,Durok,280.0,70.0,Finisher,2800000,11200000,40000,Tidak ada
+TRX218,03/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,4,14,Jantan,Lokal,408.0,102.0,Finisher,4080000,16320000,40000,Tidak ada
+TRX219,04/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,12,Jantan,Lokal,146.0,73.0,Finisher,2920000,5840000,40000,Tidak ada
+TRX220,05/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Durok,70.0,70.0,Finisher,2800000,2800000,40000,Tidak ada
+TRX221,06/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Durok,109.0,109.0,Finisher,4360000,4360000,40000,Tidak ada
+TRX222,07/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Landrace,64.0,64.0,Finisher,2560000,2560000,40000,Tidak ada
+TRX223,08/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,13,Betina,Landrace,130.0,65.0,Finisher,2600000,5200000,40000,Tidak ada
+TRX224,09/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,4,8,Betina,Lokal,300.0,75.0,Finisher,3000000,12000000,40000,Tidak ada
+TRX225,10/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,11,Betina,Durok,180.0,60.0,Finisher,2400000,7200000,40000,Tidak ada
+TRX226,11/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,14,Betina,Durok,136.0,68.0,Finisher,2720000,5440000,40000,Tidak ada
+TRX227,12/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Landrace,105.0,105.0,Finisher,4200000,4200000,40000,Tidak ada
+TRX228,13/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Lokal,99.0,99.0,Finisher,3960000,3960000,40000,Tidak ada
+TRX229,14/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Landrace,87.0,87.0,Finisher,3480000,3480000,40000,Tidak ada
+TRX230,15/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,8,Betina,Durok,216.0,108.0,Finisher,4320000,8640000,40000,Tidak ada
+TRX231,16/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,11,Jantan,Durok,264.0,88.0,Finisher,3520000,10560000,40000,Tidak ada
+TRX232,17/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,4,14,Jantan,Durok,268.0,67.0,Finisher,2680000,10720000,40000,Tidak ada
+TRX233,18/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Durok,103.0,103.0,Finisher,4120000,4120000,40000,Tidak ada
+TRX234,19/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Landrace,110.0,110.0,Finisher,4400000,4400000,40000,Tidak ada
+TRX235,20/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,11,Betina,Durok,120.0,60.0,Finisher,2400000,4800000,40000,Tidak ada
+TRX236,21/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Durok,73.0,73.0,Finisher,2920000,2920000,40000,Tidak ada
+TRX237,22/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,14,Betina,Landrace,210.0,105.0,Finisher,4200000,8400000,40000,Tidak ada
+TRX238,23/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,4,11,Jantan,Landrace,396.0,99.0,Finisher,3960000,15840000,40000,Tidak ada
+TRX239,24/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,4,4,Jantan,Durok,372.0,93.0,Finisher,3720000,14880000,40000,Tidak ada
+TRX240,06/11/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,4,Betina,Lokal,65.0,65.0,Finisher,2925000,2925000,45000,Tidak ada
+TRX241,16/09/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Toke,3,12,Jantan,Lokal,270.0,90.0,Finisher,3870000,11610000,43000,Tidak ada
+TRX242,07/11/2026,PTN017,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,6,Betina,Durok,76.5,76.5,Finisher,4131000,4131000,54000,Tidak ada
+TRX243,08/11/2026,PTN017,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,7,Jantan,Durok,90.0,90.0,Finisher,4860000,4860000,54000,Tidak ada
+TRX244,09/11/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,5,Jantan,Lokal,65.0,65.0,Finisher,2925000,2925000,45000,Tidak ada
+TRX245,10/09/2026,PTN020,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,1,10,Betina,Durok,95.0,95.0,Finisher,5130000,5130000,54000,Tidak ada
+TRX246,19/08/2026,PTN018,Kabupaten Tapanuli Utara,Tarutung,Toke,2,10,Jantan,Lokal,215.0,107.5,Finisher,5160000,10320000,48000,Tidak ada
+TRX247,02/07/2026,PTN019,Kabupaten Tapanuli Utara,Sipoholon,Toke,5,13,Jantan,Lokal,520.0,104.0,Finisher,5096000,25480000,49000,Tidak ada
+TRX248,18/09/2026,PTN018,Kabupaten Tapanuli Utara,Tarutung,Konsumen,2,10,Jantan,Lokal,140.0,70.0,Finisher,3360000,6720000,48000,Tidak ada
+TRX249,16/09/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,10,Jantan,Lokal,82.0,82.0,Finisher,3690000,3690000,45000,Tidak ada
+TRX250,08/10/2026,PTN020,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,1,8,Betina,Lokal,80.0,80.0,Finisher,3600000,3600000,45000,Tidak ada
+TRX251,28/11/2026,PTN021,Kabupaten Toba,Laguboti,Konsumen,1,8,Jantan,Lokal,45.0,45.0,Grower,2025000,2025000,45000,Tidak ada
+TRX252,29/11/2026,PTN021,Kabupaten Toba,Laguboti,Konsumen,1,8,Betina,Lokal,48.0,48.0,Grower,2160000,2160000,45000,Tidak ada
+TRX253,30/11/2026,PTN021,Kabupaten Toba,Laguboti,Toke,4,8,Jantan,Lokal,200.0,50.0,Grower,2250000,9000000,45000,Tidak ada
+TRX254,01/12/2026,PTN021,Kabupaten Toba,Laguboti,Toke,3,8,Jantan,Lokal,135.0,45.0,Grower,2025000,6075000,45000,Tidak ada
+TRX255,02/12/2026,PTN021,Kabupaten Toba,Laguboti,Pedagang,1,8,Betina,Lokal,46.0,46.0,Grower,2070000,2070000,45000,Tidak ada
+TRX256,25/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Betina,Durok,140.0,70.0,Finisher,3570000,7140000,51000,Tidak ada
+TRX257,26/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Durok,60.0,60.0,Finisher,3060000,3060000,51000,Tidak ada
+TRX258,27/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Landrace,95.0,95.0,Finisher,4845000,4845000,51000,Tidak ada
+TRX259,28/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Jantan,Durok,90.0,90.0,Finisher,4590000,4590000,51000,Tidak ada
+TRX260,29/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,9,Betina,Landrace,210.0,105.0,Finisher,5355000,10710000,51000,Tidak ada
+TRX261,30/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,4,14,Betina,Landrace,440.0,110.0,Finisher,5610000,22440000,51000,Tidak ada
+TRX262,31/05/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,4,10,Jantan,Durok,400.0,100.0,Finisher,5000000,20000000,50000,Tidak ada
+TRX263,01/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Landrace,92.0,92.0,Finisher,3220000,3220000,35000,Gangguan pasokan akibat wabah ASF
+TRX264,02/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Betina,Lokal,73.0,73.0,Finisher,2555000,2555000,35000,Gangguan pasokan akibat wabah ASF
+TRX265,03/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Lokal,100.0,100.0,Finisher,3500000,3500000,35000,Gangguan pasokan akibat wabah ASF
+TRX266,04/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Durok,73.0,73.0,Finisher,2555000,2555000,35000,Gangguan pasokan akibat wabah ASF
+TRX267,05/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Durok,72.0,72.0,Finisher,2520000,2520000,35000,Gangguan pasokan akibat wabah ASF
+TRX268,06/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,14,Jantan,Lokal,82.0,82.0,Finisher,2870000,2870000,35000,Gangguan pasokan akibat wabah ASF
+TRX269,07/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Lokal,95.0,95.0,Finisher,3325000,3325000,35000,Gangguan pasokan akibat wabah ASF
+TRX270,08/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Landrace,62.0,62.0,Finisher,2170000,2170000,35000,Gangguan pasokan akibat wabah ASF
+TRX271,09/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,14,Betina,Lokal,98.0,98.0,Finisher,3430000,3430000,35000,Gangguan pasokan akibat wabah ASF
+TRX272,10/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Lokal,92.0,92.0,Finisher,3220000,3220000,35000,Gangguan pasokan akibat wabah ASF
+TRX273,11/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Durok,84.0,84.0,Finisher,2940000,2940000,35000,Gangguan pasokan akibat wabah ASF
+TRX274,12/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Betina,Landrace,71.0,71.0,Finisher,2485000,2485000,35000,Gangguan pasokan akibat wabah ASF
+TRX275,13/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Durok,89.0,89.0,Finisher,3115000,3115000,35000,Gangguan pasokan akibat wabah ASF
+TRX276,14/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Lokal,99.0,99.0,Finisher,3465000,3465000,35000,Gangguan pasokan akibat wabah ASF
+TRX277,15/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Durok,65.0,65.0,Finisher,2275000,2275000,35000,Gangguan pasokan akibat wabah ASF
+TRX278,16/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Lokal,74.0,74.0,Finisher,2590000,2590000,35000,Gangguan pasokan akibat wabah ASF
+TRX279,17/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,14,Jantan,Durok,77.0,77.0,Finisher,2695000,2695000,35000,Gangguan pasokan akibat wabah ASF
+TRX280,18/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Landrace,108.0,108.0,Finisher,3780000,3780000,35000,Gangguan pasokan akibat wabah ASF
+TRX281,19/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,14,Jantan,Durok,88.0,88.0,Finisher,3080000,3080000,35000,Gangguan pasokan akibat wabah ASF
+TRX282,20/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Lokal,70.0,70.0,Finisher,2450000,2450000,35000,Gangguan pasokan akibat wabah ASF
+TRX283,21/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Durok,93.0,93.0,Finisher,3255000,3255000,35000,Gangguan pasokan akibat wabah ASF
+TRX284,22/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Durok,95.0,95.0,Finisher,3325000,3325000,35000,Gangguan pasokan akibat wabah ASF
+TRX285,23/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Lokal,69.0,69.0,Finisher,2415000,2415000,35000,Gangguan pasokan akibat wabah ASF
+TRX286,24/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Jantan,Lokal,83.0,83.0,Finisher,2905000,2905000,35000,Gangguan pasokan akibat wabah ASF
+TRX287,25/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Landrace,78.0,78.0,Finisher,2730000,2730000,35000,Gangguan pasokan akibat wabah ASF
+TRX288,26/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Lokal,99.0,99.0,Finisher,3465000,3465000,35000,Gangguan pasokan akibat wabah ASF
+TRX289,27/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Landrace,86.0,86.0,Finisher,3010000,3010000,35000,Gangguan pasokan akibat wabah ASF
+TRX290,28/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Lokal,95.0,95.0,Finisher,3325000,3325000,35000,Gangguan pasokan akibat wabah ASF
+TRX291,23/11/2026,PTN022,Kabupaten Toba,Laguboti,Toke,1,9,Betina,Lokal,45.5,45.5,Grower,2047500,2047500,45000,Tidak ada
+TRX292,23/11/2026,PTN022,Kabupaten Toba,Laguboti,Pedagang,1,8,Betina,Lokal,45.5,45.5,Grower,2047500,2047500,45000,Tidak ada
+TRX293,25/11/2026,PTN022,Kabupaten Toba,Laguboti,Toke,3,9,Jantan,Lokal,135.0,45.0,Grower,2025000,6075000,45000,Tidak ada
+TRX294,27/11/2026,PTN022,Kabupaten Toba,Laguboti,Toke,4,9,Jantan,Lokal,192.0,48.0,Grower,2160000,8640000,45000,Tidak ada
+TRX295,30/11/2026,PTN022,Kabupaten Toba,Laguboti,Pedagang,1,9,Betina,Lokal,46.0,46.0,Grower,2070000,2070000,45000,Tidak ada
+TRX296,29/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Durok,105.0,105.0,Finisher,3675000,3675000,35000,Gangguan pasokan akibat wabah ASF
+TRX297,30/06/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,5,Jantan,Landrace,72.0,72.0,Finisher,2520000,2520000,35000,Gangguan pasokan akibat wabah ASF
+TRX298,01/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Durok,65.0,65.0,Finisher,2925000,2925000,45000,Tidak ada
+TRX299,02/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Betina,Landrace,60.0,60.0,Finisher,2700000,2700000,45000,Tidak ada
+TRX300,03/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,4,9,Jantan,Landrace,240.0,60.0,Finisher,2700000,10800000,45000,Tidak ada
+TRX301,04/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,13,Betina,Durok,156.0,78.0,Finisher,3510000,7020000,45000,Tidak ada
+TRX302,05/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,11,Betina,Lokal,136.0,68.0,Finisher,3060000,6120000,45000,Tidak ada
+TRX303,06/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Betina,Landrace,74.0,74.0,Finisher,3330000,3330000,45000,Tidak ada
+TRX304,07/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Betina,Durok,66.0,66.0,Finisher,2970000,2970000,45000,Tidak ada
+TRX305,08/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,14,Betina,Lokal,77.0,77.0,Finisher,3465000,3465000,45000,Tidak ada
+TRX306,09/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,14,Betina,Landrace,69.0,69.0,Finisher,3105000,3105000,45000,Tidak ada
+TRX307,10/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,4,12,Betina,Durok,212.0,53.0,Grower,2385000,9540000,45000,Tidak ada
+TRX308,11/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,12,Jantan,Lokal,124.0,62.0,Finisher,2790000,5580000,45000,Tidak ada
+TRX309,12/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,8,Betina,Landrace,213.0,71.0,Finisher,3195000,9585000,45000,Tidak ada
+TRX310,13/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Lokal,76.0,76.0,Finisher,3420000,3420000,45000,Tidak ada
+TRX311,14/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Landrace,59.0,59.0,Finisher,2655000,2655000,45000,Tidak ada
+TRX312,15/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Durok,77.0,77.0,Finisher,3465000,3465000,45000,Tidak ada
+TRX313,16/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Landrace,71.0,71.0,Finisher,3195000,3195000,45000,Tidak ada
+TRX314,17/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,10,Jantan,Landrace,210.0,70.0,Finisher,3150000,9450000,45000,Tidak ada
+TRX315,18/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,6,Jantan,Lokal,160.0,80.0,Finisher,3600000,7200000,45000,Tidak ada
+TRX316,19/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,12,Betina,Landrace,132.0,66.0,Finisher,2970000,5940000,45000,Tidak ada
+TRX317,20/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Lokal,63.0,63.0,Finisher,2835000,2835000,45000,Tidak ada
+TRX318,21/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Lokal,75.0,75.0,Finisher,3375000,3375000,45000,Tidak ada
+TRX319,22/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Landrace,76.0,76.0,Finisher,3420000,3420000,45000,Tidak ada
+TRX320,23/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Betina,Durok,75.0,75.0,Finisher,3375000,3375000,45000,Tidak ada
+TRX321,24/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,4,11,Betina,Landrace,232.0,58.0,Finisher,2610000,10440000,45000,Tidak ada
+TRX322,25/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,14,Betina,Durok,231.0,77.0,Finisher,3465000,10395000,45000,Tidak ada
+TRX323,26/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,11,Betina,Landrace,234.0,78.0,Finisher,3510000,10530000,45000,Tidak ada
+TRX324,27/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Lokal,78.0,78.0,Finisher,3510000,3510000,45000,Tidak ada
+TRX325,28/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Durok,57.0,57.0,Finisher,2565000,2565000,45000,Tidak ada
+TRX326,29/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Durok,57.0,57.0,Finisher,2565000,2565000,45000,Tidak ada
+TRX327,30/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Jantan,Lokal,59.0,59.0,Finisher,2655000,2655000,45000,Tidak ada
+TRX328,31/07/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,7,Betina,Landrace,122.0,61.0,Finisher,2745000,5490000,45000,Tidak ada
+TRX329,01/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Durok,70.0,70.0,Finisher,3290000,3290000,47000,Tidak ada
+TRX330,02/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,7,Jantan,Lokal,201.0,67.0,Finisher,3149000,9447000,47000,Tidak ada
+TRX331,03/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Landrace,81.0,81.0,Finisher,3807000,3807000,47000,Tidak ada
+TRX332,04/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Durok,66.0,66.0,Finisher,3102000,3102000,47000,Tidak ada
+TRX333,05/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,9,Jantan,Landrace,276.0,92.0,Finisher,4324000,12972000,47000,Tidak ada
+TRX334,06/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Lokal,74.0,74.0,Finisher,3478000,3478000,47000,Tidak ada
+TRX335,07/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Durok,109.0,109.0,Finisher,5123000,5123000,47000,Tidak ada
+TRX336,08/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,8,Betina,Landrace,225.0,75.0,Finisher,3525000,10575000,47000,Tidak ada
+TRX337,09/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Lokal,67.0,67.0,Finisher,3149000,3149000,47000,Tidak ada
+TRX338,10/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Betina,Durok,104.0,104.0,Finisher,4888000,4888000,47000,Tidak ada
+TRX339,11/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,7,Betina,Landrace,234.0,78.0,Finisher,3666000,10998000,47000,Tidak ada
+TRX340,12/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Lokal,78.0,78.0,Finisher,3666000,3666000,47000,Tidak ada
+TRX341,13/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Durok,84.0,84.0,Finisher,3948000,3948000,47000,Tidak ada
+TRX342,14/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,6,Betina,Landrace,234.0,78.0,Finisher,3666000,10998000,47000,Tidak ada
+TRX343,15/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Betina,Lokal,75.0,75.0,Finisher,3525000,3525000,47000,Tidak ada
+TRX344,16/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Durok,76.0,76.0,Finisher,3572000,3572000,47000,Tidak ada
+TRX345,17/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,10,Betina,Landrace,186.0,93.0,Finisher,4371000,8742000,47000,Tidak ada
+TRX346,18/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Lokal,75.0,75.0,Finisher,3525000,3525000,47000,Tidak ada
+TRX347,19/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Durok,77.0,77.0,Finisher,3619000,3619000,47000,Tidak ada
+TRX348,20/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,9,Jantan,Landrace,190.0,95.0,Finisher,4465000,8930000,47000,Tidak ada
+TRX349,21/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Lokal,64.0,64.0,Finisher,3008000,3008000,47000,Tidak ada
+TRX350,22/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Durok,107.0,107.0,Finisher,5029000,5029000,47000,Tidak ada
+TRX351,23/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,8,Jantan,Landrace,282.0,94.0,Finisher,4418000,13254000,47000,Tidak ada
+TRX352,24/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,6,Betina,Lokal,57.0,57.0,Finisher,2679000,2679000,47000,Tidak ada
+TRX353,25/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Jantan,Durok,98.0,98.0,Finisher,4606000,4606000,47000,Tidak ada
+TRX354,26/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,7,Jantan,Landrace,210.0,70.0,Finisher,3290000,9870000,47000,Tidak ada
+TRX355,27/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Lokal,94.0,94.0,Finisher,4418000,4418000,47000,Tidak ada
+TRX356,28/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Durok,87.0,87.0,Finisher,4089000,4089000,47000,Tidak ada
+TRX357,29/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,6,Betina,Landrace,207.0,69.0,Finisher,3243000,9729000,47000,Tidak ada
+TRX358,30/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Jantan,Lokal,86.0,86.0,Finisher,4042000,4042000,47000,Tidak ada
+TRX359,31/08/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,7,Jantan,Durok,164.0,82.0,Finisher,3854000,7708000,47000,Tidak ada
+TRX360,01/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,8,Jantan,Durok,158.0,79.0,Finisher,3950000,7900000,50000,Tidak ada
+TRX361,02/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,9,Betina,Landrace,152.0,76.0,Finisher,3800000,7600000,50000,Tidak ada
+TRX362,03/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Lokal,59.0,59.0,Finisher,2950000,2950000,50000,Tidak ada
+TRX363,04/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,10,Betina,Durok,172.0,86.0,Finisher,4300000,8600000,50000,Tidak ada
+TRX364,05/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,11,Jantan,Landrace,255.0,85.0,Finisher,4250000,12750000,50000,Tidak ada
+TRX365,06/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,8,Betina,Lokal,120.0,60.0,Finisher,3000000,6000000,50000,Tidak ada
+TRX366,07/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Durok,91.0,91.0,Finisher,4550000,4550000,50000,Tidak ada
+TRX367,08/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,9,Betina,Landrace,148.0,74.0,Finisher,3700000,7400000,50000,Tidak ada
+TRX368,09/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,13,Jantan,Lokal,264.0,88.0,Finisher,4400000,13200000,50000,Tidak ada
+TRX369,10/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,10,Betina,Durok,170.0,85.0,Finisher,4250000,8500000,50000,Tidak ada
+TRX370,11/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,7,Betina,Lokal,112.0,56.0,Finisher,2800000,5600000,50000,Tidak ada
+TRX371,12/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Durok,94.0,94.0,Finisher,4700000,4700000,50000,Tidak ada
+TRX372,13/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,8,Betina,Landrace,148.0,74.0,Finisher,3700000,7400000,50000,Tidak ada
+TRX373,14/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,12,Jantan,Durok,279.0,93.0,Finisher,4650000,13950000,50000,Tidak ada
+TRX374,15/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,14,Betina,Landrace,206.0,103.0,Finisher,5150000,10300000,50000,Tidak ada
+TRX375,16/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,9,Jantan,Lokal,140.0,70.0,Finisher,3500000,7000000,50000,Tidak ada
+TRX376,17/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Durok,83.0,83.0,Finisher,4150000,4150000,50000,Tidak ada
+TRX377,18/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,13,Jantan,Landrace,194.0,97.0,Finisher,4850000,9700000,50000,Tidak ada
+TRX378,19/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,8,Betina,Lokal,192.0,64.0,Finisher,3200000,9600000,50000,Tidak ada
+TRX379,20/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,11,Jantan,Durok,188.0,94.0,Finisher,4700000,9400000,50000,Tidak ada
+TRX380,21/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,12,Betina,Landrace,186.0,93.0,Finisher,4650000,9300000,50000,Tidak ada
+TRX381,22/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,7,Jantan,Lokal,128.0,64.0,Finisher,3200000,6400000,50000,Tidak ada
+TRX382,23/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Betina,Durok,75.0,75.0,Finisher,3750000,3750000,50000,Tidak ada
+TRX383,24/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,14,Jantan,Landrace,212.0,106.0,Finisher,5300000,10600000,50000,Tidak ada
+TRX384,25/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,10,Betina,Durok,237.0,79.0,Finisher,3950000,11850000,50000,Tidak ada
+TRX385,26/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,8,Jantan,Lokal,126.0,63.0,Finisher,3150000,6300000,50000,Tidak ada
+TRX386,27/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Landrace,96.0,96.0,Finisher,4800000,4800000,50000,Tidak ada
+TRX387,28/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,11,Jantan,Durok,184.0,92.0,Finisher,4600000,9200000,50000,Tidak ada
+TRX388,29/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,9,Betina,Lokal,192.0,64.0,Finisher,3200000,9600000,50000,Tidak ada
+TRX389,30/09/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,12,Jantan,Landrace,182.0,91.0,Finisher,4550000,9100000,50000,Tidak ada
+TRX390,01/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Durok,68.0,68.0,Finisher,2924000,2924000,43000,Tidak ada
+TRX391,02/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Betina,Landrace,67.0,67.0,Finisher,2881000,2881000,43000,Tidak ada
+TRX392,03/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Lokal,54.0,54.0,Grower,2322000,2322000,43000,Tidak ada
+TRX393,04/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Durok,83.0,83.0,Finisher,3569000,3569000,43000,Tidak ada
+TRX394,05/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Landrace,79.0,79.0,Finisher,3397000,3397000,43000,Tidak ada
+TRX395,06/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Lokal,63.0,63.0,Finisher,2709000,2709000,43000,Tidak ada
+TRX396,07/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Durok,87.0,87.0,Finisher,3741000,3741000,43000,Tidak ada
+TRX397,08/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Betina,Landrace,71.0,71.0,Finisher,3053000,3053000,43000,Tidak ada
+TRX398,09/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Lokal,85.0,85.0,Finisher,3655000,3655000,43000,Tidak ada
+TRX399,10/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Durok,79.0,79.0,Finisher,3397000,3397000,43000,Tidak ada
+TRX400,11/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Betina,Lokal,60.0,60.0,Finisher,2580000,2580000,43000,Tidak ada
+TRX401,12/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Durok,87.0,87.0,Finisher,3741000,3741000,43000,Tidak ada
+TRX402,13/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Landrace,61.0,61.0,Finisher,2623000,2623000,43000,Tidak ada
+TRX403,14/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Durok,90.0,90.0,Finisher,3870000,3870000,43000,Tidak ada
+TRX404,15/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,14,Betina,Landrace,93.0,93.0,Finisher,3999000,3999000,43000,Tidak ada
+TRX405,16/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Jantan,Lokal,67.0,67.0,Finisher,2881000,2881000,43000,Tidak ada
+TRX406,17/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Durok,74.0,74.0,Finisher,3182000,3182000,43000,Tidak ada
+TRX407,18/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Landrace,92.0,92.0,Finisher,3956000,3956000,43000,Tidak ada
+TRX408,19/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Lokal,64.0,64.0,Finisher,2752000,2752000,43000,Tidak ada
+TRX409,20/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Durok,82.0,82.0,Finisher,3526000,3526000,43000,Tidak ada
+TRX410,21/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Betina,Landrace,82.0,82.0,Finisher,3526000,3526000,43000,Tidak ada
+TRX411,22/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,7,Jantan,Lokal,58.0,58.0,Finisher,2494000,2494000,43000,Tidak ada
+TRX412,23/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Betina,Durok,76.0,76.0,Finisher,3268000,3268000,43000,Tidak ada
+TRX413,24/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,14,Jantan,Landrace,96.0,96.0,Finisher,4128000,4128000,43000,Tidak ada
+TRX414,25/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Durok,84.0,84.0,Finisher,3612000,3612000,43000,Tidak ada
+TRX415,26/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Lokal,64.0,64.0,Finisher,2752000,2752000,43000,Tidak ada
+TRX416,27/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Landrace,87.0,87.0,Finisher,3741000,3741000,43000,Tidak ada
+TRX417,28/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Durok,89.0,89.0,Finisher,3827000,3827000,43000,Tidak ada
+TRX418,29/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Betina,Lokal,61.0,61.0,Finisher,2623000,2623000,43000,Tidak ada
+TRX419,30/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Landrace,85.0,85.0,Finisher,3655000,3655000,43000,Tidak ada
+TRX420,31/10/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Durok,82.0,82.0,Finisher,3526000,3526000,43000,Tidak ada
+TRX421,01/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Durok,82.0,82.0,Finisher,3936000,3936000,48000,Tidak ada
+TRX422,02/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Durok,66.0,66.0,Finisher,3168000,3168000,48000,Tidak ada
+TRX423,03/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,12,Betina,Landrace,162.0,81.0,Finisher,3888000,7776000,48000,Tidak ada
+TRX424,04/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Landrace,70.0,70.0,Finisher,3360000,3360000,48000,Tidak ada
+TRX425,05/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Lokal,74.0,74.0,Finisher,3552000,3552000,48000,Tidak ada
+TRX426,06/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,8,Jantan,Durok,172.0,57.0,Finisher,2752000,8256000,48000,Tidak ada
+TRX427,07/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Betina,Landrace,84.0,84.0,Finisher,4032000,4032000,48000,Tidak ada
+TRX428,08/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,12,Jantan,Landrace,82.0,82.0,Finisher,3936000,3936000,48000,Tidak ada
+TRX429,09/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,9,Betina,Landrace,119.0,60.0,Finisher,2856000,5712000,48000,Tidak ada
+TRX430,10/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Betina,Landrace,59.0,59.0,Finisher,2832000,2832000,48000,Tidak ada
+TRX431,11/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,14,Jantan,Durok,90.0,90.0,Finisher,4320000,4320000,48000,Tidak ada
+TRX432,12/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Jantan,Landrace,70.0,70.0,Finisher,3360000,3360000,48000,Tidak ada
+TRX433,13/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,9,Betina,Landrace,129.0,65.0,Finisher,3096000,6192000,48000,Tidak ada
+TRX434,14/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Betina,Durok,62.0,62.0,Finisher,2976000,2976000,48000,Tidak ada
+TRX435,15/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Lokal,51.0,51.0,Grower,2448000,2448000,48000,Tidak ada
+TRX436,16/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Durok,67.0,67.0,Finisher,3216000,3216000,48000,Tidak ada
+TRX437,17/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,10,Jantan,Durok,145.0,72.0,Finisher,3480000,6960000,48000,Tidak ada
+TRX438,18/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Betina,Landrace,67.0,67.0,Finisher,3216000,3216000,48000,Tidak ada
+TRX439,19/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Landrace,78.0,78.0,Finisher,3744000,3744000,48000,Tidak ada
+TRX440,20/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,14,Jantan,Landrace,94.0,94.0,Finisher,4512000,4512000,48000,Tidak ada
+TRX441,21/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,8,Betina,Lokal,103.0,52.0,Grower,2472000,4944000,48000,Tidak ada
+TRX442,22/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Lokal,64.0,64.0,Finisher,3072000,3072000,48000,Tidak ada
+TRX443,23/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Durok,76.0,76.0,Finisher,3648000,3648000,48000,Tidak ada
+TRX444,24/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,2,13,Betina,Lokal,165.0,83.0,Finisher,3960000,7920000,48000,Tidak ada
+TRX445,25/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Jantan,Durok,67.0,67.0,Finisher,3216000,3216000,48000,Tidak ada
+TRX446,26/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,10,Betina,Lokal,64.0,64.0,Finisher,3072000,3072000,48000,Tidak ada
+TRX447,27/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,13,Jantan,Lokal,79.0,79.0,Finisher,3792000,3792000,48000,Tidak ada
+TRX448,28/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,3,14,Betina,Durok,267.0,89.0,Finisher,4272000,12816000,48000,Tidak ada
+TRX449,29/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,11,Jantan,Landrace,76.0,76.0,Finisher,3648000,3648000,48000,Tidak ada
+TRX450,30/11/2026,PTN014,Kabupaten Toba,Silaen,Konsumen,1,9,Jantan,Lokal,63.0,63.0,Finisher,3024000,3024000,48000,Tidak ada
+TRX451,02/02/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,2,7,Jantan,Durok,130.0,65.0,Finisher,2795000,5590000,43000,Tidak ada
+TRX452,05/02/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,2,7,Jantan,Durok,120.0,60.0,Finisher,2580000,5160000,43000,Tidak ada
+TRX453,09/02/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,5,8,Jantan,Durok,350.0,70.0,Finisher,3010000,15050000,43000,Tidak ada
+TRX454,10/02/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,7,Betina,Durok,80.0,80.0,Finisher,3440000,3440000,43000,Tidak ada
+TRX455,15/02/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,3,6,Jantan,Durok,210.0,70.0,Finisher,3010000,9030000,43000,Tidak ada
+TRX456,18/02/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,2,8,Jantan,Durok,150.0,75.0,Finisher,3225000,6450000,43000,Tidak ada
+TRX457,22/02/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,6,7,Jantan,Durok,540.0,90.0,Finisher,3150000,18900000,35000,Tidak ada
+TRX458,28/02/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,3,6,Jantan,Durok,201.0,67.0,Finisher,3015000,9045000,45000,Tidak ada
+TRX459,02/03/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,1,9,Betina,Durok,85.0,85.0,Finisher,3825000,3825000,45000,Tidak ada
+TRX460,12/03/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,10,8,Jantan,Durok,670.0,67.0,Finisher,3015000,30150000,45000,Tidak ada
+TRX461,20/03/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,12,Betina,Durok,78.0,78.0,Finisher,3510000,3510000,45000,Tidak ada
+TRX462,24/03/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,2,7,Betina,Durok,140.0,70.0,Finisher,3010000,6020000,43000,Tidak ada
+TRX463,22/07/2026,PTN001,Kabupaten Toba,Balige,Konsumen,1,12,Jantan,Durok,205.0,205.0,Finisher,10250000,10250000,50000,Tidak ada
+TRX464,19/08/2026,PTN001,Kabupaten Toba,Balige,Toke,3,7,Jantan,Durok,258.0,86.0,Finisher,4300000,12900000,50000,Tidak ada
+TRX465,25/08/2026,PTN001,Kabupaten Toba,Balige,Pedagang,1,5,Jantan,Durok,85.0,85.0,Finisher,4250000,4250000,50000,Tidak ada
+TRX466,21/09/2026,PTN001,Kabupaten Toba,Balige,Konsumen,1,4,Betina,Durok,90.0,90.0,Finisher,4590000,4590000,51000,Tidak ada
+TRX467,01/10/2026,PTN001,Kabupaten Toba,Balige,Konsumen,2,18,Jantan,Durok,300.0,150.0,Finisher,7950000,15900000,53000,Tidak ada
+TRX468,14/10/2026,PTN009,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,4,Jantan,Lokal,60.0,60.0,Finisher,3000000,3000000,50000,Tidak ada
+TRX469,28/10/2026,PTN009,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,5,Betina,Lokal,75.0,75.0,Finisher,3750000,3750000,50000,Tidak ada
+TRX470,09/11/2026,PTN011,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,8,Jantan,Lokal,72.0,72.0,Finisher,3600000,3600000,50000,Tidak ada
+TRX471,10/11/2026,PTN012,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,9,Betina,Lokal,85.0,85.0,Finisher,4250000,4250000,50000,Tidak ada
+TRX472,12/11/2026,PTN011,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,2,8,Jantan,Lokal,200.0,100.0,Finisher,4500000,9000000,45000,Tidak ada
+TRX473,18/09/2026,PTN013,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,10,Jantan,Lokal,95.0,95.0,Finisher,4275000,4275000,45000,Tidak ada
+TRX474,04/08/2026,PTN012,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,7,Betina,Lokal,124.0,124.0,Finisher,6200000,6200000,50000,Tidak ada
+TRX475,15/05/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,7,Betina,Lokal,65.0,65.0,Finisher,2925000,2925000,45000,Tidak ada
+TRX476,21/07/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,2,9,Jantan,Lokal,134.0,67.0,Finisher,3015000,6030000,45000,Tidak ada
+TRX477,03/08/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,10,Jantan,Lokal,72.0,72.0,Finisher,3240000,3240000,45000,Tidak ada
+TRX478,12/01/2026,PTN006,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Lokal,62.0,62.0,Finisher,2728000,2728000,44000,Tidak ada
+TRX479,03/02/2026,PTN006,Kabupaten Toba,Silaen,Konsumen,2,7,Betina,Durok,156.0,78.0,Finisher,3432000,6864000,44000,Tidak ada
+TRX480,19/02/2026,PTN006,Kabupaten Toba,Silaen,Toke,1,8,Jantan,Landrace,84.0,84.0,Finisher,3696000,3696000,44000,Tidak ada
+TRX481,14/03/2026,PTN006,Kabupaten Toba,Silaen,Konsumen,2,6,Betina,Lokal,142.0,71.0,Finisher,3124000,6248000,44000,Tidak ada
+TRX482,07/04/2026,PTN006,Kabupaten Toba,Silaen,Pedagang,1,9,Jantan,Durok,96.0,96.0,Finisher,4224000,4224000,44000,Tidak ada
+TRX483,22/04/2026,PTN006,Kabupaten Toba,Silaen,Konsumen,1,7,Betina,Landrace,76.0,76.0,Finisher,3344000,3344000,44000,Tidak ada
+TRX484,16/05/2026,PTN006,Kabupaten Toba,Silaen,Konsumen,2,8,Jantan,Lokal,168.0,84.0,Finisher,3780000,7560000,45000,Tidak ada
+TRX485,09/06/2026,PTN006,Kabupaten Toba,Silaen,Toke,1,10,Betina,Durok,102.0,102.0,Finisher,4590000,4590000,45000,Tidak ada
+TRX486,24/07/2026,PTN006,Kabupaten Toba,Silaen,Konsumen,1,6,Jantan,Landrace,58.0,58.0,Finisher,2610000,2610000,45000,Tidak ada
+TRX487,11/08/2026,PTN006,Kabupaten Toba,Silaen,Konsumen,2,9,Betina,Lokal,174.0,87.0,Finisher,4089000,8178000,47000,Tidak ada
+TRX488,17/09/2026,PTN006,Kabupaten Toba,Silaen,Pedagang,1,11,Jantan,Durok,108.0,108.0,Finisher,5076000,5076000,47000,Tidak ada
+TRX489,06/10/2026,PTN006,Kabupaten Toba,Silaen,Konsumen,2,8,Betina,Landrace,164.0,82.0,Finisher,4182000,8364000,51000,Tidak ada
+TRX490,21/02/2026,PTN010,Kabupaten Toba,Laguboti,Konsumen,1,7,Jantan,Lokal,72.0,72.0,Finisher,3168000,3168000,44000,Tidak ada
+TRX491,18/04/2026,PTN010,Kabupaten Toba,Laguboti,Toke,2,9,Betina,Durok,184.0,92.0,Finisher,4048000,8096000,44000,Tidak ada
+TRX492,13/07/2026,PTN010,Kabupaten Toba,Laguboti,Konsumen,1,8,Jantan,Landrace,88.0,88.0,Finisher,3960000,3960000,45000,Tidak ada
+TRX493,20/10/2026,PTN010,Kabupaten Toba,Laguboti,Pedagang,1,10,Betina,Lokal,96.0,96.0,Finisher,4512000,4512000,47000,Tidak ada
+TRX494,08/02/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,2,7,Betina,Lokal,148.0,74.0,Finisher,3256000,6512000,44000,Tidak ada
+TRX495,26/05/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Toke,1,9,Jantan,Durok,94.0,94.0,Finisher,4230000,4230000,45000,Tidak ada
+TRX496,15/09/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,8,Betina,Landrace,82.0,82.0,Finisher,3854000,3854000,47000,Tidak ada
+TRX497,17/03/2026,PTN017,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,6,Jantan,Lokal,55.0,55.0,Grower,2420000,2420000,44000,Tidak ada
+TRX498,22/08/2026,PTN017,Kabupaten Tapanuli Utara,Tarutung,Pedagang,2,10,Betina,Durok,196.0,98.0,Finisher,4606000,9212000,47000,Tidak ada
+TRX499,11/02/2026,PTN018,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,7,Betina,Landrace,78.0,78.0,Finisher,3432000,3432000,44000,Tidak ada
+TRX500,29/06/2026,PTN018,Kabupaten Tapanuli Utara,Tarutung,Konsumen,2,8,Jantan,Lokal,166.0,83.0,Finisher,3735000,7470000,45000,Tidak ada
+TRX501,12/10/2026,PTN018,Kabupaten Tapanuli Utara,Tarutung,Toke,1,11,Betina,Durok,105.0,105.0,Finisher,5355000,5355000,51000,Tidak ada
+TRX502,05/03/2026,PTN019,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,1,8,Jantan,Lokal,86.0,86.0,Finisher,3784000,3784000,44000,Tidak ada
+TRX503,18/07/2026,PTN019,Kabupaten Tapanuli Utara,Sipoholon,Pedagang,2,9,Betina,Landrace,188.0,94.0,Finisher,4230000,8460000,45000,Tidak ada
+TRX504,04/11/2026,PTN019,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,1,10,Jantan,Durok,101.0,101.0,Finisher,5151000,5151000,51000,Tidak ada
+TRX505,16/04/2026,PTN020,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,1,7,Betina,Lokal,68.0,68.0,Finisher,2992000,2992000,44000,Tidak ada
+TRX506,23/09/2026,PTN020,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,1,9,Jantan,Landrace,91.0,91.0,Finisher,4277000,4277000,47000,Tidak ada
+TRX507,05/01/2026,PTN018,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,10,Betina,Lokal,85.0,85.0,Finisher,4250000,4250000,50000,Tidak ada
+TRX508,05/01/2026,PTN010,Kabupaten Toba,Laguboti,Pedagang,1,5,Betina,Lokal,65.0,65.0,Finisher,3250000,3250000,50000,Tidak ada
+TRX509,05/01/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Toke,3,12,Jantan,Lokal,270.0,90.0,Finisher,4500000,13500000,50000,Tidak ada
+TRX510,05/01/2026,PTN003,Kabupaten Toba,Porsea,Pedagang,2,6,Betina,Durok,70.0,35.0,Starter,1750000,3500000,50000,Tidak ada
+TRX511,06/01/2026,PTN008,Kabupaten Toba,Porsea,Konsumen Langsung,1,10,Jantan,Durok,97.0,97.0,Finisher,4850000,4850000,50000,Tidak ada
+TRX512,06/01/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,10,Jantan,Lokal,97.0,97.0,Finisher,4850000,4850000,50000,Tidak ada
+TRX513,07/01/2026,PTN018,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,8,Betina,Lokal,46.0,46.0,Grower,2300000,2300000,50000,Tidak ada
+TRX514,07/01/2026,PTN010,Kabupaten Toba,Laguboti,Pedagang,1,6,Jantan,Durok,80.0,80.0,Finisher,4000000,4000000,50000,Tidak ada
+TRX515,09/01/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Toke,1,4,Jantan,Lokal,82.0,82.0,Finisher,4100000,4100000,50000,Tidak ada
+TRX516,09/01/2026,PTN003,Kabupaten Toba,Porsea,Pedagang,1,10,Jantan,Durok,102.0,102.0,Finisher,5100000,5100000,50000,Tidak ada
+TRX517,10/01/2026,PTN008,Kabupaten Toba,Porsea,Konsumen Langsung,1,8,Betina,Lokal,47.0,47.0,Grower,2350000,2350000,50000,Tidak ada
+TRX518,10/01/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,5,Betina,Durok,74.0,74.0,Finisher,3700000,3700000,50000,Tidak ada
+TRX519,10/01/2026,PTN007,Kabupaten Toba,Laguboti,Pedagang,1,8,Jantan,Landrace,89.0,89.0,Finisher,4450000,4450000,50000,Tidak ada
+TRX520,10/01/2026,PTN022,Kabupaten Toba,Laguboti,Pedagang,1,10,Jantan,Lokal,93.0,93.0,Finisher,4650000,4650000,50000,Tidak ada
+TRX521,12/01/2026,PTN011,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,3,10,Jantan,Lokal,297.0,99.0,Finisher,4950000,14850000,50000,Tidak ada
+TRX522,12/01/2026,PTN019,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,1,9,Jantan,Durok,97.0,97.0,Finisher,4850000,4850000,50000,Tidak ada
+TRX523,12/01/2026,PTN021,Kabupaten Toba,Laguboti,Pedagang,1,6,Jantan,Durok,100.0,100.0,Finisher,5000000,5000000,50000,Tidak ada
+TRX524,12/01/2026,PTN017,Kabupaten Tapanuli Utara,Tarutung,Konsumen,2,10,Betina,Durok,196.0,98.0,Finisher,4900000,9800000,50000,Tidak ada
+TRX525,13/01/2026,PTN005,Kabupaten Toba,Laguboti,Konsumen,1,4,Betina,Lokal,86.0,86.0,Finisher,4300000,4300000,50000,Tidak ada
+TRX526,13/01/2026,PTN013,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,2,6,Jantan,Durok,88.0,44.0,Grower,2200000,4400000,50000,Tidak ada
+TRX527,13/01/2026,PTN020,Kabupaten Tapanuli Utara,Sipoholon,Pedagang,1,5,Jantan,Durok,88.0,88.0,Finisher,4400000,4400000,50000,Tidak ada
+TRX528,12/02/2026,PTN006,Kabupaten Toba,Silaen,Pedagang,1,4,Betina,Durok,61.0,61.0,Finisher,3050000,3050000,50000,Tidak ada
+TRX529,14/02/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,4,9,Betina,Durok,316.0,79.0,Finisher,3950000,15800000,50000,Tidak ada
+TRX530,15/02/2026,PTN012,Kabupaten Tapanuli Utara,Tarutung,Pedagang,1,7,Jantan,Durok,88.0,88.0,Finisher,4400000,4400000,50000,Tidak ada
+TRX531,16/02/2026,PTN002,Kabupaten Toba,Porsea,Konsumen,1,4,Betina,Lokal,65.0,65.0,Finisher,3250000,3250000,50000,Tidak ada
+TRX532,16/02/2026,PTN001,Kabupaten Toba,Balige,Konsumen,1,6,Betina,Durok,76.0,76.0,Finisher,3800000,3800000,50000,Tidak ada
+TRX533,17/02/2026,PTN009,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,6,Jantan,Durok,100.0,100.0,Finisher,5000000,5000000,50000,Tidak ada
+TRX534,18/02/2026,PTN003,Kabupaten Toba,Porsea,Konsumen,1,8,Jantan,Lokal,45.0,45.0,Grower,2250000,2250000,50000,Tidak ada
+TRX535,18/02/2026,PTN010,Kabupaten Toba,Laguboti,Toke,1,9,Betina,Lokal,50.0,50.0,Grower,2500000,2500000,50000,Tidak ada
+TRX536,19/02/2026,PTN008,Kabupaten Toba,Porsea,Pedagang,1,8,Jantan,Durok,114.0,114.0,Finisher,5700000,5700000,50000,Tidak ada
+TRX537,19/02/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,6,Betina,Lokal,65.0,65.0,Finisher,3250000,3250000,50000,Tidak ada
+TRX538,19/02/2026,PTN018,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,9,Jantan,Durok,121.0,121.0,Finisher,6050000,6050000,50000,Tidak ada
+TRX539,19/02/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,9,Jantan,Lokal,80.0,80.0,Finisher,4000000,4000000,50000,Tidak ada
+TRX540,20/02/2026,PTN005,Kabupaten Toba,Laguboti,Konsumen,1,8,Jantan,Lokal,72.0,72.0,Finisher,3600000,3600000,50000,Tidak ada
+TRX541,21/02/2026,PTN022,Kabupaten Toba,Laguboti,Konsumen,1,8,Betina,Lokal,82.0,82.0,Finisher,4100000,4100000,50000,Tidak ada
+TRX542,21/02/2026,PTN001,Kabupaten Toba,Balige,Toke,1,9,Jantan,Landrace,91.0,91.0,Finisher,4550000,4550000,50000,Tidak ada
+TRX543,21/02/2026,PTN007,Kabupaten Toba,Laguboti,Pedagang,1,10,Jantan,Durok,95.0,95.0,Finisher,4750000,4750000,50000,Tidak ada
+TRX544,22/02/2026,PTN017,Kabupaten Tapanuli Utara,Tarutung,Pedagang,1,8,Jantan,Landrace,84.0,84.0,Finisher,4200000,4200000,50000,Tidak ada
+TRX545,23/02/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,2,11,Jantan,Lokal,136.0,68.0,Finisher,3400000,6800000,50000,Tidak ada
+TRX546,23/02/2026,PTN011,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,7,Betina,Lokal,123.0,123.0,Finisher,6150000,6150000,50000,Tidak ada
+TRX547,23/02/2026,PTN020,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,1,11,Jantan,Lokal,96.0,96.0,Finisher,4800000,4800000,50000,Tidak ada
+TRX548,24/02/2026,PTN019,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,2,8,Jantan,Durok,116.0,58.0,Finisher,2900000,5800000,50000,Tidak ada
+TRX549,23/03/2026,PTN002,Kabupaten Toba,Porsea,Konsumen Langsung,1,10,Jantan,Lokal,91.0,91.0,Finisher,4550000,4550000,50000,Tidak ada
+TRX550,25/03/2026,PTN006,Kabupaten Toba,Silaen,Toke,1,7,Jantan,Durok,70.0,70.0,Finisher,3500000,3500000,50000,Tidak ada
+TRX551,26/03/2026,PTN013,Kabupaten Tapanuli Utara,Sipahutar,Toke,1,5,Betina,Durok,47.0,47.0,Grower,2350000,2350000,50000,Tidak ada
+TRX552,28/03/2026,PTN012,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,8,Jantan,Lokal,80.0,80.0,Finisher,4000000,4000000,50000,Tidak ada
+TRX553,29/03/2026,PTN021,Kabupaten Toba,Laguboti,Toke,2,18,Jantan,Durok,300.0,150.0,Finisher,7500000,15000000,50000,Tidak ada
+TRX554,30/03/2026,PTN009,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,1,6,Jantan,Durok,92.0,92.0,Finisher,4600000,4600000,50000,Tidak ada
+TRX555,30/03/2026,PTN003,Kabupaten Toba,Porsea,Konsumen,1,8,Betina,Lokal,46.0,46.0,Grower,2300000,2300000,50000,Tidak ada
+TRX556,30/03/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,8,Betina,Lokal,45.0,45.0,Grower,2250000,2250000,50000,Tidak ada
+TRX557,30/03/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,2,8,Betina,Lokal,152.0,76.0,Finisher,3800000,7600000,50000,Tidak ada
+TRX558,31/03/2026,PTN002,Kabupaten Toba,Porsea,Pedagang,1,4,Jantan,Durok,70.0,70.0,Finisher,3500000,3500000,50000,Tidak ada
+TRX559,31/03/2026,PTN001,Kabupaten Toba,Balige,Konsumen,1,4,Betina,Durok,61.0,61.0,Finisher,3050000,3050000,50000,Tidak ada
+TRX560,01/04/2026,PTN018,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,6,Jantan,Lokal,63.0,63.0,Finisher,3150000,3150000,50000,Tidak ada
+TRX561,02/04/2026,PTN022,Kabupaten Toba,Laguboti,Pedagang,1,10,Betina,Durok,105.0,105.0,Finisher,5250000,5250000,50000,Tidak ada
+TRX562,03/04/2026,PTN010,Kabupaten Toba,Laguboti,Pedagang,1,7,Jantan,Durok,68.0,68.0,Finisher,3400000,3400000,50000,Tidak ada
+TRX563,03/04/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,10,Jantan,Durok,99.0,99.0,Finisher,4950000,4950000,50000,Tidak ada
+TRX564,05/04/2026,PTN007,Kabupaten Toba,Laguboti,Pedagang,2,10,Betina,Durok,194.0,97.0,Finisher,4850000,9700000,50000,Tidak ada
+TRX565,05/04/2026,PTN008,Kabupaten Toba,Porsea,Konsumen,2,6,Betina,Lokal,146.0,73.0,Finisher,3650000,7300000,50000,Tidak ada
+TRX566,05/04/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Toke,10,6,Jantan,Durok,670.0,67.0,Finisher,3350000,33500000,50000,Tidak ada
+TRX567,06/04/2026,PTN017,Kabupaten Tapanuli Utara,Tarutung,Toke,3,10,Jantan,Lokal,297.0,99.0,Finisher,4950000,14850000,50000,Tidak ada
+TRX568,06/04/2026,PTN011,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,11,Jantan,Lokal,74.0,74.0,Finisher,3700000,3700000,50000,Tidak ada
+TRX569,07/04/2026,PTN020,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,1,5,Betina,Lokal,79.0,79.0,Finisher,3950000,3950000,50000,Tidak ada
+TRX570,29/04/2026,PTN012,Kabupaten Tapanuli Utara,Tarutung,Pedagang,1,12,Betina,Durok,78.0,78.0,Finisher,3900000,3900000,50000,Tidak ada
+TRX571,02/05/2026,PTN006,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Durok,95.0,95.0,Finisher,4560000,4560000,48000,Tidak ada
+TRX572,03/05/2026,PTN009,Kabupaten Tapanuli Utara,Siborong-borong,Toke,3,7,Betina,Lokal,285.0,95.0,Finisher,4560000,13680000,48000,Tidak ada
+TRX573,03/05/2026,PTN019,Kabupaten Tapanuli Utara,Sipoholon,Pedagang,1,4,Betina,Lokal,83.0,83.0,Finisher,3984000,3984000,48000,Tidak ada
+TRX574,06/05/2026,PTN013,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,11,Betina,Durok,65.0,65.0,Finisher,3120000,3120000,48000,Tidak ada
+TRX575,10/05/2026,PTN021,Kabupaten Toba,Laguboti,Pedagang,1,11,Jantan,Lokal,94.0,94.0,Finisher,4512000,4512000,48000,Tidak ada
+TRX576,11/05/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,5,Jantan,Lokal,63.0,63.0,Finisher,3024000,3024000,48000,Tidak ada
+TRX577,11/05/2026,PTN003,Kabupaten Toba,Porsea,Konsumen Langsung,1,11,Betina,Durok,105.0,105.0,Finisher,5040000,5040000,48000,Tidak ada
+TRX578,11/05/2026,PTN005,Kabupaten Toba,Laguboti,Konsumen,1,7,Jantan,Durok,105.0,105.0,Finisher,5040000,5040000,48000,Tidak ada
+TRX579,11/05/2026,PTN002,Kabupaten Toba,Porsea,Konsumen,1,5,Jantan,Durok,63.0,63.0,Finisher,3024000,3024000,48000,Tidak ada
+TRX580,12/05/2026,PTN001,Kabupaten Toba,Balige,Pedagang,1,6,Jantan,Durok,88.0,88.0,Finisher,4224000,4224000,48000,Tidak ada
+TRX581,13/05/2026,PTN007,Kabupaten Toba,Laguboti,Toke,1,10,Jantan,Durok,103.0,103.0,Finisher,4944000,4944000,48000,Tidak ada
+TRX582,14/05/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,9,Jantan,Lokal,93.0,93.0,Finisher,4464000,4464000,48000,Tidak ada
+TRX583,15/05/2026,PTN018,Kabupaten Tapanuli Utara,Tarutung,Toke,1,6,Jantan,Landrace,58.0,58.0,Finisher,2784000,2784000,48000,Tidak ada
+TRX584,15/05/2026,PTN010,Kabupaten Toba,Laguboti,Konsumen,2,7,Betina,Durok,136.0,68.0,Finisher,3264000,6528000,48000,Tidak ada
+TRX585,15/05/2026,PTN022,Kabupaten Toba,Laguboti,Konsumen,2,10,Jantan,Lokal,142.0,71.0,Finisher,3408000,6816000,48000,Tidak ada
+TRX586,16/05/2026,PTN008,Kabupaten Toba,Porsea,Pedagang,1,7,Jantan,Durok,75.0,75.0,Finisher,3600000,3600000,48000,Tidak ada
+TRX587,17/05/2026,PTN020,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,2,9,Betina,Landrace,184.0,92.0,Finisher,4416000,8832000,48000,Tidak ada
+TRX588,18/05/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,2,9,Jantan,Lokal,140.0,70.0,Finisher,3360000,6720000,48000,Tidak ada
+TRX589,20/05/2026,PTN006,Kabupaten Toba,Silaen,Konsumen,3,12,Jantan,Lokal,315.0,105.0,Finisher,5040000,15120000,48000,Tidak ada
+TRX590,21/05/2026,PTN009,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,7,Jantan,Durok,106.0,106.0,Finisher,5088000,5088000,48000,Tidak ada
+TRX591,04/06/2026,PTN017,Kabupaten Tapanuli Utara,Tarutung,Toke,10,8,Jantan,Durok,690.0,69.0,Finisher,3174000,31740000,46000,Tidak ada
+TRX592,07/06/2026,PTN011,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,5,Jantan,Lokal,61.0,61.0,Finisher,2806000,2806000,46000,Tidak ada
+TRX593,08/06/2026,PTN019,Kabupaten Tapanuli Utara,Sipoholon,Pedagang,1,5,Betina,Durok,50.0,50.0,Grower,2300000,2300000,46000,Tidak ada
+TRX594,10/06/2026,PTN012,Kabupaten Tapanuli Utara,Tarutung,Konsumen,2,6,Betina,Durok,74.0,37.0,Grower,1702000,3404000,46000,Tidak ada
+TRX595,11/06/2026,PTN013,Kabupaten Tapanuli Utara,Sipahutar,Toke,2,18,Jantan,Durok,302.0,151.0,Finisher,6946000,13892000,46000,Tidak ada
+TRX596,19/06/2026,PTN021,Kabupaten Toba,Laguboti,Konsumen,1,4,Betina,Lokal,66.0,66.0,Finisher,3036000,3036000,46000,Tidak ada
+TRX597,20/06/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,5,Jantan,Lokal,60.0,60.0,Finisher,2760000,2760000,46000,Tidak ada
+TRX598,20/06/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,3,9,Jantan,Lokal,138.0,46.0,Grower,2116000,6348000,46000,Tidak ada
+TRX599,20/06/2026,PTN003,Kabupaten Toba,Porsea,Pedagang,1,8,Jantan,Lokal,44.0,44.0,Grower,2024000,2024000,46000,Tidak ada
+TRX600,24/06/2026,PTN002,Kabupaten Toba,Porsea,Pedagang,3,12,Jantan,Lokal,315.0,105.0,Finisher,4830000,14490000,46000,Tidak ada
+TRX601,24/06/2026,PTN001,Kabupaten Toba,Balige,Konsumen,1,4,Betina,Lokal,86.0,86.0,Finisher,3956000,3956000,46000,Tidak ada
+TRX602,25/06/2026,PTN007,Kabupaten Toba,Laguboti,Pedagang,1,4,Betina,Lokal,66.0,66.0,Finisher,3036000,3036000,46000,Tidak ada
+TRX603,26/06/2026,PTN018,Kabupaten Tapanuli Utara,Tarutung,Konsumen,3,10,Jantan,Lokal,300.0,100.0,Finisher,4600000,13800000,46000,Tidak ada
+TRX604,27/06/2026,PTN022,Kabupaten Toba,Laguboti,Toke,1,6,Jantan,Lokal,53.0,53.0,Grower,2438000,2438000,46000,Tidak ada
+TRX605,27/06/2026,PTN010,Kabupaten Toba,Laguboti,Konsumen,2,7,Betina,Durok,152.0,76.0,Finisher,3496000,6992000,46000,Tidak ada
+TRX606,27/06/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Toke,1,8,Betina,Lokal,84.0,84.0,Finisher,3864000,3864000,46000,Tidak ada
+TRX607,28/06/2026,PTN008,Kabupaten Toba,Porsea,Konsumen,1,9,Jantan,Durok,90.0,90.0,Finisher,4140000,4140000,46000,Tidak ada
+TRX608,28/06/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,5,Betina,Durok,70.0,70.0,Finisher,3220000,3220000,46000,Tidak ada
+TRX609,29/06/2026,PTN020,Kabupaten Tapanuli Utara,Sipoholon,Pedagang,2,9,Betina,Landrace,188.0,94.0,Finisher,4324000,8648000,46000,Tidak ada
+TRX610,01/07/2026,PTN012,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,6,Jantan,Lokal,72.0,72.0,Finisher,3240000,3240000,45000,Tidak ada
+TRX611,03/07/2026,PTN006,Kabupaten Toba,Silaen,Konsumen,1,8,Jantan,Durok,93.0,93.0,Finisher,4185000,4185000,45000,Tidak ada
+TRX612,10/07/2026,PTN017,Kabupaten Tapanuli Utara,Tarutung,Konsumen,6,7,Jantan,Durok,528.0,88.0,Finisher,3960000,23760000,45000,Tidak ada
+TRX613,13/07/2026,PTN011,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,1,4,Betina,Durok,46.0,46.0,Grower,2070000,2070000,45000,Tidak ada
+TRX614,15/07/2026,PTN009,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,1,7,Jantan,Lokal,78.0,78.0,Finisher,3510000,3510000,45000,Tidak ada
+TRX615,15/07/2026,PTN019,Kabupaten Tapanuli Utara,Sipoholon,Pedagang,1,4,Jantan,Durok,44.0,44.0,Grower,1980000,1980000,45000,Tidak ada
+TRX616,17/07/2026,PTN021,Kabupaten Toba,Laguboti,Konsumen,1,12,Jantan,Durok,250.0,250.0,Finisher,11250000,11250000,45000,Tidak ada
+TRX617,30/07/2026,PTN013,Kabupaten Tapanuli Utara,Sipahutar,Toke,2,8,Jantan,Lokal,168.0,84.0,Finisher,3780000,7560000,45000,Tidak ada
+TRX618,01/08/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,6,Betina,Durok,46.0,46.0,Grower,2162000,2162000,47000,Tidak ada
+TRX619,03/08/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,12,Jantan,Lokal,91.0,91.0,Finisher,4277000,4277000,47000,Tidak ada
+TRX620,03/08/2026,PTN003,Kabupaten Toba,Porsea,Pedagang,1,10,Jantan,Lokal,90.0,90.0,Finisher,4230000,4230000,47000,Tidak ada
+TRX621,03/08/2026,PTN002,Kabupaten Toba,Porsea,Pedagang,1,5,Jantan,Durok,70.0,70.0,Finisher,3290000,3290000,47000,Tidak ada
+TRX622,04/08/2026,PTN001,Kabupaten Toba,Balige,Konsumen,3,13,Jantan,Lokal,264.0,88.0,Finisher,4136000,12408000,47000,Tidak ada
+TRX623,07/08/2026,PTN018,Kabupaten Tapanuli Utara,Tarutung,Konsumen,2,6,Betina,Durok,136.0,68.0,Finisher,3196000,6392000,47000,Tidak ada
+TRX624,07/08/2026,PTN007,Kabupaten Toba,Laguboti,Pedagang,3,11,Jantan,Lokal,318.0,106.0,Finisher,4982000,14946000,47000,Tidak ada
+TRX625,08/08/2026,PTN010,Kabupaten Toba,Laguboti,Toke,2,10,Jantan,Lokal,216.0,108.0,Finisher,5076000,10152000,47000,Tidak ada
+TRX626,08/08/2026,PTN008,Kabupaten Toba,Porsea,Konsumen,1,10,Betina,Durok,102.0,102.0,Finisher,4794000,4794000,47000,Tidak ada
+TRX627,08/08/2026,PTN022,Kabupaten Toba,Laguboti,Pedagang,1,4,Jantan,Lokal,59.0,59.0,Finisher,2773000,2773000,47000,Tidak ada
+TRX628,09/08/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Toke,1,7,Betina,Lokal,66.0,66.0,Finisher,3102000,3102000,47000,Tidak ada
+TRX629,09/08/2026,PTN009,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,10,Jantan,Durok,102.0,102.0,Finisher,4794000,4794000,47000,Tidak ada
+TRX630,11/08/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Toke,1,7,Jantan,Lokal,72.0,72.0,Finisher,3384000,3384000,47000,Tidak ada
+TRX631,14/08/2026,PTN012,Kabupaten Tapanuli Utara,Tarutung,Toke,3,8,Jantan,Lokal,135.0,45.0,Grower,2115000,6345000,47000,Tidak ada
+TRX632,15/08/2026,PTN006,Kabupaten Toba,Silaen,Toke,1,5,Jantan,Lokal,65.0,65.0,Finisher,3055000,3055000,47000,Tidak ada
+TRX633,17/08/2026,PTN017,Kabupaten Tapanuli Utara,Tarutung,Konsumen,2,8,Jantan,Durok,150.0,75.0,Finisher,3525000,7050000,47000,Tidak ada
+TRX634,18/08/2026,PTN019,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,1,10,Betina,Lokal,96.0,96.0,Finisher,4512000,4512000,47000,Tidak ada
+TRX635,20/08/2026,PTN020,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,1,10,Jantan,Durok,93.0,93.0,Finisher,4371000,4371000,47000,Tidak ada
+TRX636,21/08/2026,PTN011,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,4,Jantan,Durok,45.0,45.0,Grower,2115000,2115000,47000,Tidak ada
+TRX637,24/08/2026,PTN021,Kabupaten Toba,Laguboti,Toke,2,18,Jantan,Durok,298.0,149.0,Finisher,7003000,14006000,47000,Tidak ada
+TRX638,08/09/2026,PTN013,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,2,10,Betina,Durok,196.0,98.0,Finisher,4802000,9604000,49000,Tidak ada
+TRX639,12/09/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,2,8,Betina,Durok,186.0,93.0,Finisher,4557000,9114000,49000,Tidak ada
+TRX640,13/09/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,9,Jantan,Lokal,105.0,105.0,Finisher,5145000,5145000,49000,Tidak ada
+TRX641,14/09/2026,PTN003,Kabupaten Toba,Porsea,Konsumen Langsung,1,11,Jantan,Durok,96.0,96.0,Finisher,4704000,4704000,49000,Tidak ada
+TRX642,15/09/2026,PTN002,Kabupaten Toba,Porsea,Toke,4,8,Betina,Durok,300.0,75.0,Finisher,3675000,14700000,49000,Tidak ada
+TRX643,16/09/2026,PTN001,Kabupaten Toba,Balige,Konsumen,2,10,Jantan,Lokal,130.0,65.0,Finisher,3185000,6370000,49000,Tidak ada
+TRX644,16/09/2026,PTN018,Kabupaten Tapanuli Utara,Tarutung,Pedagang,1,7,Betina,Durok,82.0,82.0,Finisher,4018000,4018000,49000,Tidak ada
+TRX645,16/09/2026,PTN010,Kabupaten Toba,Laguboti,Toke,1,7,Betina,Landrace,84.0,84.0,Finisher,4116000,4116000,49000,Tidak ada
+TRX646,17/09/2026,PTN007,Kabupaten Toba,Laguboti,Pedagang,1,7,Jantan,Durok,88.0,88.0,Finisher,4312000,4312000,49000,Tidak ada
+TRX647,18/09/2026,PTN008,Kabupaten Toba,Porsea,Konsumen Langsung,1,8,Jantan,Landrace,91.0,91.0,Finisher,4459000,4459000,49000,Tidak ada
+TRX648,18/09/2026,PTN022,Kabupaten Toba,Laguboti,Toke,3,11,Jantan,Lokal,300.0,100.0,Finisher,4900000,14700000,49000,Tidak ada
+TRX649,19/09/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,7,Betina,Lokal,124.0,124.0,Finisher,6076000,6076000,49000,Tidak ada
+TRX650,20/09/2026,PTN009,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,7,Jantan,Landrace,58.0,58.0,Finisher,2842000,2842000,49000,Tidak ada
+TRX651,21/09/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,8,Jantan,Durok,93.0,93.0,Finisher,4557000,4557000,49000,Tidak ada
+TRX652,23/09/2026,PTN012,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,4,Jantan,Durok,63.0,63.0,Finisher,3087000,3087000,49000,Tidak ada
+TRX653,23/09/2026,PTN020,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,1,7,Betina,Durok,80.0,80.0,Finisher,3920000,3920000,49000,Tidak ada
+TRX654,27/09/2026,PTN019,Kabupaten Tapanuli Utara,Sipoholon,Pedagang,1,7,Betina,Lokal,65.0,65.0,Finisher,3185000,3185000,49000,Tidak ada
+TRX655,27/09/2026,PTN017,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,8,Betina,Lokal,46.0,46.0,Grower,2254000,2254000,49000,Tidak ada
+TRX656,28/09/2026,PTN006,Kabupaten Toba,Silaen,Konsumen,1,10,Jantan,Lokal,87.0,87.0,Finisher,4263000,4263000,49000,Tidak ada
+TRX657,28/09/2026,PTN011,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,1,7,Jantan,Lokal,82.0,82.0,Finisher,4018000,4018000,49000,Tidak ada
+TRX658,30/09/2026,PTN005,Kabupaten Toba,Laguboti,Konsumen,1,12,Jantan,Durok,95.0,95.0,Finisher,4655000,4655000,49000,Tidak ada
+TRX659,22/10/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,4,Jantan,Lokal,60.0,60.0,Finisher,2820000,2820000,47000,Tidak ada
+TRX660,22/10/2026,PTN013,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,4,Betina,Lokal,25.0,25.0,Starter,1175000,1175000,47000,Tidak ada
+TRX661,23/10/2026,PTN021,Kabupaten Toba,Laguboti,Pedagang,1,4,Jantan,Durok,74.0,74.0,Finisher,3478000,3478000,47000,Tidak ada
+TRX662,26/10/2026,PTN003,Kabupaten Toba,Porsea,Konsumen,1,7,Betina,Lokal,65.0,65.0,Finisher,3055000,3055000,47000,Tidak ada
+TRX663,27/10/2026,PTN002,Kabupaten Toba,Porsea,Pedagang,1,7,Jantan,Lokal,82.0,82.0,Finisher,3854000,3854000,47000,Tidak ada
+TRX664,27/10/2026,PTN001,Kabupaten Toba,Balige,Pedagang,1,10,Jantan,Lokal,72.0,72.0,Finisher,3384000,3384000,47000,Tidak ada
+TRX665,28/10/2026,PTN018,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,11,Betina,Durok,107.0,107.0,Finisher,5029000,5029000,47000,Tidak ada
+TRX666,28/10/2026,PTN010,Kabupaten Toba,Laguboti,Toke,5,7,Jantan,Durok,340.0,68.0,Finisher,3196000,15980000,47000,Tidak ada
+TRX667,28/10/2026,PTN007,Kabupaten Toba,Laguboti,Pedagang,1,8,Jantan,Durok,94.0,94.0,Finisher,4418000,4418000,47000,Tidak ada
+TRX668,29/10/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,7,Jantan,Durok,78.0,78.0,Finisher,3666000,3666000,47000,Tidak ada
+TRX669,29/10/2026,PTN008,Kabupaten Toba,Porsea,Pedagang,1,6,Betina,Lokal,65.0,65.0,Finisher,3055000,3055000,47000,Tidak ada
+TRX670,30/10/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,9,Betina,Lokal,87.0,87.0,Finisher,4089000,4089000,47000,Tidak ada
+TRX671,30/10/2026,PTN012,Kabupaten Tapanuli Utara,Tarutung,Toke,1,6,Betina,Lokal,69.0,69.0,Finisher,3243000,3243000,47000,Tidak ada
+TRX672,01/11/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Toke,1,8,Jantan,Lokal,85.0,85.0,Finisher,4080000,4080000,48000,Tidak ada
+TRX673,02/11/2026,PTN009,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,2,7,Jantan,Lokal,198.0,99.0,Finisher,4752000,9504000,48000,Tidak ada
+TRX674,03/11/2026,PTN005,Kabupaten Toba,Laguboti,Pedagang,1,6,Jantan,Landrace,59.0,59.0,Finisher,2832000,2832000,48000,Tidak ada
+TRX675,05/11/2026,PTN022,Kabupaten Toba,Laguboti,Pedagang,1,5,Jantan,Durok,51.0,51.0,Grower,2448000,2448000,48000,Tidak ada
+TRX676,05/11/2026,PTN017,Kabupaten Tapanuli Utara,Tarutung,Konsumen,1,6,Betina,Durok,82.0,82.0,Finisher,3936000,3936000,48000,Tidak ada
+TRX677,06/11/2026,PTN019,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,1,6,Betina,Lokal,63.0,63.0,Finisher,3024000,3024000,48000,Tidak ada
+TRX678,06/11/2026,PTN020,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,1,4,Betina,Durok,92.0,92.0,Finisher,4416000,4416000,48000,Tidak ada
+TRX679,07/11/2026,PTN011,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,5,Jantan,Lokal,63.0,63.0,Finisher,3024000,3024000,48000,Tidak ada
+TRX680,04/12/2026,PTN006,Kabupaten Toba,Silaen,Konsumen,3,6,Betina,Lokal,288.0,96.0,Finisher,4512000,13536000,47000,Tidak ada
+TRX681,05/12/2026,PTN002,Kabupaten Toba,Porsea,Pedagang,1,5,Jantan,Lokal,81.0,81.0,Finisher,3807000,3807000,47000,Tidak ada
+TRX682,05/12/2026,PTN003,Kabupaten Toba,Porsea,Pedagang,2,10,Betina,Durok,192.0,96.0,Finisher,4512000,9024000,47000,Tidak ada
+TRX683,05/12/2026,PTN013,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,4,9,Jantan,Lokal,208.0,52.0,Grower,2444000,9776000,47000,Tidak ada
+TRX684,06/12/2026,PTN001,Kabupaten Toba,Balige,Konsumen,1,5,Betina,Lokal,84.0,84.0,Finisher,3948000,3948000,47000,Tidak ada
+TRX685,06/12/2026,PTN021,Kabupaten Toba,Laguboti,Pedagang,1,8,Betina,Lokal,49.0,49.0,Grower,2303000,2303000,47000,Tidak ada
+TRX686,07/12/2026,PTN007,Kabupaten Toba,Laguboti,Konsumen,1,9,Jantan,Lokal,78.0,78.0,Finisher,3666000,3666000,47000,Tidak ada
+TRX687,05/12/2026,PTN004,Kabupaten Tapanuli Utara,Siborong-borong,Pedagang,1,9,Jantan,Durok,93.0,93.0,Finisher,4371000,4371000,47000,Tidak ada
+TRX688,06/12/2026,PTN018,Kabupaten Tapanuli Utara,Tarutung,Pedagang,1,7,Betina,Durok,82.0,82.0,Finisher,3854000,3854000,47000,Tidak ada
+TRX689,07/12/2026,PTN010,Kabupaten Toba,Laguboti,Toke,1,5,Jantan,Durok,72.0,72.0,Finisher,3384000,3384000,47000,Tidak ada
+TRX690,06/12/2026,PTN008,Kabupaten Toba,Porsea,Konsumen,2,10,Jantan,Lokal,216.0,108.0,Finisher,5076000,10152000,47000,Tidak ada
+TRX691,05/12/2026,PTN005,Kabupaten Toba,Laguboti,Konsumen,1,4,Jantan,Lokal,59.0,59.0,Finisher,2773000,2773000,47000,Tidak ada
+TRX692,7/12/2026,PTN015,Kabupaten Tapanuli Utara,Sipahutar,Konsumen,1,10,Jantan,Durok,96.0,96.0,Finisher,4512000,4512000,47000,Tidak ada
+TRX693,5/12/2026,PTN016,Kabupaten Tapanuli Utara,Sipahutar,Toke,2,5,Jantan,Durok,86.0,43.0,Grower,2021000,4042000,47000,Tidak ada
+TRX694,6/12/2026,PTN009,Kabupaten Tapanuli Utara,Siborong-borong,Konsumen,1,6,Betina,Durok,76.0,76.0,Finisher,3572000,3572000,47000,Tidak ada
+TRX695,7/12/2026,PTN022,Kabupaten Toba,Laguboti,Pedagang,1,4,Jantan,Lokal,59.0,59.0,Finisher,2773000,2773000,47000,Tidak ada
+TRX696,5/12/2026,PTN012,Kabupaten Tapanuli Utara,Tarutung,Toke,1,4,Jantan,Durok,43.0,43.0,Grower,2021000,2021000,47000,Tidak ada
+TRX697,7/12/2026,PTN019,Kabupaten Tapanuli Utara,Sipoholon,Konsumen,1,5,Jantan,Lokal,60.0,60.0,Finisher,2820000,2820000,47000,Tidak ada
+TRX698,6/12/2026,PTN002,Kabupaten Toba,Porsea,Konsumen Langsung,1,6,Jantan,Durok,98.0,98.0,Finisher,4606000,4606000,47000,Tidak ada
+TRX699,5/12/2026,PTN001,Kabupaten Toba,Balige,Konsumen,1,9,Jantan,Lokal,104.0,104.0,Finisher,4888000,4888000,47000,Tidak ada
+TRX700,6/12/2026,PTN017,Kabupaten Tapanuli Utara,Tarutung,Konsumen,2,7,Betina,Lokal,148.0,74.0,Finisher,3478000,6956000,47000,Tidak ada
