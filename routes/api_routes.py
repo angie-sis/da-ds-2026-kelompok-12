@@ -29,6 +29,7 @@ from services.price_analysis_service import price_trends
 from services.regional_analysis_service import (
     regional,
     regional_area_comparison,
+    regional_drilldown,
 )
 
 from services.characteristics_service import (
@@ -59,6 +60,16 @@ def api_regional():
     data = current_app.config["DATA"]
     return jsonify(regional(data, request.args))
 
+@api_bp.get("/api/area-drilldown")
+def api_area_drilldown():
+    data = current_app.config["DATA"]
+
+    result = regional_drilldown(data, request.args)
+
+    if "error" in result:
+        return jsonify(result), 400
+
+    return jsonify(result)
 
 @api_bp.get("/api/area-comparison")
 def api_area_comparison():

@@ -50,12 +50,36 @@ def load_data(path: Path | None = None) -> pd.DataFrame:
 
     return prepare_data(pd.read_csv(source))
 
+def parse_dates(values: pd.Series) -> pd.Series:
+    raw = values.astype("string").str.strip()
+
+    parsed = pd.to_datetime(
+        raw,
+        format="%Y-%m-%d",
+        errors="coerce",
+    )
+
+    remaining = parsed.isna()
+
+    if remaining.any():
+        parsed.loc[remaining] = pd.to_datetime(
+            raw[remaining],
+            format="%d/%m/%Y",
+            errors="coerce",
+        )
+
+    return parsed
 
 def prepare_data(df: pd.DataFrame) -> pd.DataFrame:
     if df.empty:
         raise ValueError("File dataset tidak boleh kosong.")
 
     result = df.copy()
+
+    result = result.rename(columns={
+        "harga_jual_per_ekor(kg)": "harga_jual_per_ekor",
+    })
+    
     missing = [
         column for column in REQUIRED_COLUMNS
         if column not in result.columns
@@ -85,10 +109,8 @@ def prepare_data(df: pd.DataFrame) -> pd.DataFrame:
             .str.strip()
             .replace("", pd.NA)
         )
-    result["tanggal_penjualan"] = pd.to_datetime(
-        result["tanggal_penjualan"],
-        errors="coerce",
-        dayfirst=True,
+    result["tanggal_penjualan"] = parse_dates(
+        result["tanggal_penjualan"]
     )
 
     if result["tanggal_penjualan"].isna().any():

@@ -3,8 +3,8 @@
         <small class="eyebrow">ANALISIS WILAYAH</small>
         <h2>Perbandingan Antar Kecamatan</h2>
         <p>
-            Bandingkan harga jual, populasi, dan produksi babi
-            dari dua kecamatan yang dipilih.
+            Bandingkan harga jual, volume penjualan, pola pembeli, dan
+            profil ternak dari dua kecamatan berdasarkan data transaksi.
         </p>
     </div>
 
@@ -33,32 +33,66 @@
         </p>
     </article>
 
+    <div id="regionalInsights" class="regional-insights"></div>
+
+    <div id="regionalNotes" class="regional-notes d-none"></div>
+
     <div class="regional-charts">
         <article class="card regional-chart-card">
             <h3>Perbandingan Harga Jual</h3>
-            <p>Harga jual rata-rata per kilogram (Rp/kg).</p>
+            <p>Harga jual rata-rata per kilogram, dibobot berat (Rp/kg).</p>
             <div class="regional-chart-wrap">
                 <canvas id="priceCompareChart"></canvas>
             </div>
         </article>
 
         <article class="card regional-chart-card">
-            <h3>Perbandingan Populasi</h3>
-            <p>Jumlah populasi babi di setiap kecamatan (ekor).</p>
+            <h3>Perbandingan Volume Penjualan</h3>
+            <p>Jumlah transaksi dan ekor babi yang terjual.</p>
             <div class="regional-chart-wrap">
-                <canvas id="populationCompareChart"></canvas>
+                <canvas id="volumeCompareChart"></canvas>
+            </div>
+        </article>
+
+        <article class="card regional-chart-card regional-wide">
+            <h3>Tren Harga Bulanan</h3>
+            <p>
+                Harga rata-rata per kg tiap bulan. Garis terputus berarti
+                tidak ada transaksi pada bulan tersebut.
+            </p>
+            <div class="regional-chart-wrap regional-chart-tall">
+                <canvas id="trendCompareChart"></canvas>
+            </div>
+        </article>
+
+        <article id="buyerCard" class="card regional-chart-card">
+            <h3>Komposisi Pembeli</h3>
+            <p>Persentase transaksi menurut jenis pembeli.</p>
+            <div class="regional-chart-wrap">
+                <canvas id="buyerCompareChart"></canvas>
             </div>
         </article>
 
         <article class="card regional-chart-card">
-            <h3>Perbandingan Produksi</h3>
-            <p>Jumlah produksi babi bulanan di setiap kecamatan (ekor/bulan).</p>
+            <h3>Komposisi Ras Ternak</h3>
+            <p>Persentase ekor terjual menurut ras.</p>
             <div class="regional-chart-wrap">
-                <canvas id="productionCompareChart"></canvas>
+                <canvas id="breedCompareChart"></canvas>
             </div>
         </article>
     </div>
 
+        <article id="drillPanel" class="card regional-drill d-none">
+        <h3 id="drillTitle">Rincian</h3>
+        <p id="drillSubtitle"></p>
+        <div class="regional-chart-wrap">
+            <canvas id="drillChart"></canvas>
+        </div>
+        <div class="table-wrap">
+            <table id="drillTable"></table>
+        </div>
+    </article>
+    
     <article class="card">
         <h3>Ringkasan Perbandingan Wilayah</h3>
         <div class="table-wrap">

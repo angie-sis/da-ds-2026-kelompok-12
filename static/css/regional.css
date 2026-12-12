@@ -128,3 +128,74 @@
 .weekly-filter input {
     width: 100%;
 }
+
+.regional-charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+    margin-bottom: 19px;
+}
+
+.regional-wide {
+    grid-column: 1 / -1;
+}
+
+.regional-chart-tall {
+    height: 300px;
+}
+
+.regional-insights {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.regional-insight {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+}
+
+.regional-insight small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.regional-insight strong {
+    display: block;
+    margin-top: 8px;
+    color: var(--navy);
+    font-size: 16px;
+}
+
+.regional-insight:nth-child(1) { border-top: 4px solid #0d9488; }
+.regional-insight:nth-child(2) { border-top: 4px solid #f59e0b; }
+
+.regional-notes {
+    margin-bottom: 19px;
+    padding: 14px 16px;
+    border: 1px solid #f5d9a6;
+    border-radius: 12px;
+    background: #fff8e8;
+    color: #7a5a12;
+    font-size: 12.5px;
+}
+
+.regional-notes ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+}
+
+@media (max-width: 900px) {
+    .regional-charts { grid-template-columns: 1fr; }
+    .regional-insights { grid-template-columns: repeat(2, 1fr); }
+}
+
+.regional-drill {
+    margin-bottom: 19px;
+    border-top: 4px solid #4f46e5;
+}
