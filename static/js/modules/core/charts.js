@@ -39,7 +39,7 @@ Chart.register({
     }
 });
 
-export function chart(id, type, labels, datasets) {
+export function chart(id, type, labels, datasets, options = {}) {
     if (charts[id]) charts[id].destroy();
 
     charts[id] = new Chart($(id), {
@@ -58,7 +58,8 @@ export function chart(id, type, labels, datasets) {
                             callback: value => fmt(value)
                         }
                     }
-                }
+                },
+            ...options
         }
     });
 }

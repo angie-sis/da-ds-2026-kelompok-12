@@ -1,1 +1,57 @@
-<section id="overview" class="page active"><div class="intro"><small class="eyebrow">DASHBOARD</small><h2>Harga jual babi lintas Kabupaten Toba</h2><p>Ringkasan transaksi, wilayah, tren harga, populasi, dan produksi.</p></div><div id="kpis" class="kpis"></div><div class="two"><article class="card"><h3>Tren harga jual bulanan</h3><span>Rata-rata tertimbang menurut jumlah babi dan berat</span><canvas id="priceChart"></canvas></article><article class="card"><h3>Populasi & produksi wilayah</h3><span>Rata-rata indikator pada periode tersedia</span><canvas id="popChart"></canvas></article></div><div class="two"><article class="card"><h3>Distribusi kategori berat</h3><canvas id="catChart"></canvas></article><article class="card"><h3>Kualitas data</h3><div id="qualityMini"></div></article></div></section>
+<section id="overview" class="page active">
+    <div class="intro">
+        <small class="eyebrow">DASHBOARD</small>
+        <h2>Ringkasan transaksi dan harga</h2>
+        <p>Pantau harga jual, transaksi per kecamatan, dan kategori ternak.</p>
+    </div>
+    <div id="kpis" class="kpis"></div>
+    <div class="overview-grid">
+        <article class="card overview-card overview-card-wide">
+            <div class="overview-card-heading">
+                <div>
+                    <h3>Tren harga jual bulanan</h3>
+                    <span>Harga rata-rata tertimbang per kilogram</span>
+                </div>
+            </div>
+            <div class="overview-chart">
+                <canvas id="priceChart" aria-label="Grafik tren harga jual bulanan" role="img"></canvas>
+            </div>
+        </article>
+        <article class="card overview-card">
+            <div class="overview-card-heading">
+                <div>
+                    <h3>Aktivitas per kecamatan</h3>
+                    <span>Jumlah transaksi dan babi terjual</span>
+                </div>
+            </div>
+            <div class="overview-chart overview-chart-compact">
+                <canvas id="regionChart" aria-label="Grafik transaksi dan babi terjual per kecamatan" role="img"></canvas>
+            </div>
+        </article>
+        <article class="card overview-card">
+            <div class="overview-card-heading">
+                <div>
+                    <h3>Komposisi babi terjual</h3>
+                    <span>Distribusi jumlah ekor per kategori</span>
+                </div>
+            </div>
+            <div class="overview-chart overview-chart-compact">
+                <canvas id="catChart" aria-label="Diagram komposisi babi terjual per kategori" role="img"></canvas>
+            </div>
+        </article>
+        <article class="card overview-card overview-card-wide overview-quality">
+            <div class="overview-card-heading">
+                <div>
+                    <h3>Kualitas data</h3>
+                    <span>Perbandingan pemeriksaan valid dan perlu ditinjau</span>
+                </div>
+            </div>
+            <div class="quality-overview">
+                <div id="qualityMini"></div>
+                <div class="overview-chart overview-chart-quality">
+                    <canvas id="qualityChart" aria-label="Diagram status pemeriksaan kualitas data" role="img"></canvas>
+                </div>
+            </div>
+        </article>
+    </div>
+</section>

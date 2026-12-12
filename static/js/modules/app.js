@@ -170,9 +170,9 @@ async function loadOptions() {
         )
     ];
 
-    const channels = [
+    const buyerTypes = [
         ...new Set(
-            rows.rows.map(row => row.jalur_penjualan).filter(Boolean)
+            rows.rows.map(row => row.jenis_pembeli).filter(Boolean)
         )
     ];
 
@@ -206,8 +206,8 @@ async function loadOptions() {
             regions.find(value => value !== regions[0]) || '';
     }
 
-    // Filter jalur penjualan
-    channels.forEach(value => {
+    // Filter jenis pembeli
+    buyerTypes.forEach(value => {
         $('jalur_penjualan').insertAdjacentHTML(
             'beforeend',
             `<option>${value}</option>`

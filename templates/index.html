@@ -137,10 +137,9 @@
 
                     <input
                         id="start"
-                        type="text"
+                        type="date"
                         placeholder="Pilih tanggal mulai"
                         autocomplete="off"
-                        readonly
                     >
                 </label>
 
@@ -149,10 +148,9 @@
 
                     <input
                         id="end"
-                        type="text"
+                        type="date"
                         placeholder="Pilih tanggal akhir"
                         autocomplete="off"
-                        readonly
                     >
                 </label>
 
@@ -165,10 +163,10 @@
                 </label>
 
                 <label id="salesChannelFilter" for="jalur_penjualan">
-                    Jalur
+                    Jenis pembeli
 
                     <select id="jalur_penjualan">
-                        <option value="">Semua jalur</option>
+                        <option value="">Semua jenis</option>
                     </select>
                 </label>
 
@@ -218,7 +216,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof flatpickr === 'undefined') {
-                console.error('Flatpickr gagal dimuat.');
+                console.warn('Flatpickr tidak tersedia; memakai pemilih tanggal browser.');
                 return;
             }
 

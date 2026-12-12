@@ -104,6 +104,52 @@ func TestPriceTrendsUsesWeightedAverage(t *testing.T) {
 	}
 }
 
+func TestPriceTrendsAppliesDateAndBuyerFilters(t *testing.T) {
+	makeRecord := func(id, day, buyer string, price float64) Record {
+		date, err := parseDate(day)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		weight := 1.0
+		pigs := 1.0
+
+		return Record{
+			ID:        id,
+			Date:      date,
+			BuyerType: buyer,
+			Numbers: map[string]*float64{
+				"harga_jual_per_kg":  &price,
+				"berat_rata_rata_kg": &weight,
+				"jumlah_ternak":      &pigs,
+			},
+		}
+	}
+
+	result := priceTrends([]Record{
+		makeRecord("jan-toke", "2026-01-15", "Toke", 40000),
+		makeRecord("feb-toke", "2026-02-03", "Toke", 45000),
+		makeRecord("feb-consumer", "2026-02-10", "Konsumen", 50000),
+		makeRecord("mar-toke", "2026-03-02", "Toke", 55000),
+	}, url.Values{
+		"start":           []string{"2026-02-01"},
+		"end":             []string{"2026-02-28"},
+		"jalur_penjualan": []string{"Toke"},
+	})
+
+	rows := result["rows"].([]map[string]any)
+	monthly := result["monthly"].(map[string]any)
+	labels := monthly["labels"].([]string)
+
+	if len(rows) != 1 || rows[0]["id_transaksi"] != "feb-toke" {
+		t.Fatalf("filtered trend rows = %v, want only feb-toke", rows)
+	}
+
+	if len(labels) != 1 || labels[0] != "Feb" {
+		t.Fatalf("monthly labels = %v, want [Feb]", labels)
+	}
+}
+
 func TestExcelExportCreatesWorkbook(t *testing.T) {
 	records, err := prepareCSV(strings.NewReader(sampleCSV))
 	if err != nil {
