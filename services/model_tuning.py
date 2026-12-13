@@ -4,7 +4,7 @@ import json
 import joblib
 import numpy as np
 import pandas as pd
-
+import time
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
@@ -365,13 +365,26 @@ def evaluate_holdout(
         )
     )
 
-    for model_name, estimator in models.items():
+    training_times = {"Baseline": None}
 
+    # Evaluasi model default
+    for model_name, estimator in models.items():
         pipeline = build_pipeline(estimator)
 
         print(f"\nEvaluasi {model_name}...")
 
+        start_time = time.perf_counter()
         pipeline.fit(X_train, y_train)
+        end_time = time.perf_counter()
+
+        training_times[model_name] = round(
+            end_time - start_time, 4
+        )
+
+        print(
+            f"Waktu training: "
+            f"{training_times[model_name]} detik"
+        )
 
         predictions = pipeline.predict(X_test)
 
@@ -388,7 +401,8 @@ def evaluate_holdout(
             )
         )
 
-    for model_name, estimator in [
+    # Evaluasi model tuned
+    tuned_models = [
         (
             "Random Forest Tuned",
             RandomForestRegressor(
@@ -404,8 +418,9 @@ def evaluate_holdout(
                 n_jobs=-1,
             ),
         ),
-    ]:
+    ]
 
+    for model_name, estimator in tuned_models:
         pipeline = build_pipeline(estimator)
 
         pipeline.set_params(
@@ -413,8 +428,22 @@ def evaluate_holdout(
         )
 
         print(f"\nEvaluasi {model_name}...")
+
+        start_time = time.perf_counter()
         pipeline.fit(X_train, y_train)
+        end_time = time.perf_counter()
+
+        training_times[model_name] = round(
+            end_time - start_time, 4
+        )
+
+        print(
+            f"Waktu training: "
+            f"{training_times[model_name]} detik"
+        )
+
         predictions = pipeline.predict(X_test)
+
         results[model_name] = calculate_metrics(
             y_test,
             predictions,
@@ -442,8 +471,8 @@ def evaluate_holdout(
         pd.DataFrame(prediction_rows),
         train_df,
         test_df,
+        training_times,
     )
-
 
 def make_prediction_rows(df, model_name, predictions):
     return pd.DataFrame({
@@ -532,6 +561,7 @@ def run_tuning():
         predictions_df,
         train_df,
         test_df,
+        training_times,
     ) = evaluate_holdout(
         df,
         models,
@@ -567,6 +597,7 @@ def run_tuning():
         "holdout_month": HOLDOUT_MONTH,
         "best_parameters": best_parameters,
         "holdout_results": holdout_results,
+        "training_times_seconds": training_times,
     }
 
     with open(
