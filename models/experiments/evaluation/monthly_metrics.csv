@@ -1,0 +1,37 @@
+Bulan,Model,Jumlah Data,MAE,RMSE,MAPE,R2
+6,Linear Regression,68,5504.38,6014.06,14.35,-0.5476
+6,Mean Baseline,68,8130.09,9458.83,22.21,-2.8282
+6,Random Forest Default,68,7446.24,9337.14,20.63,-2.7303
+6,Random Forest Tuned,68,6501.14,8084.83,18.04,-1.7968
+6,XGBoost Default,68,7880.57,9782.23,21.71,-3.0945
+6,XGBoost Tuned,68,7669.36,9339.64,21.15,-2.7323
+7,Linear Regression,49,9987.08,10248.02,22.02,-21.6883
+7,Mean Baseline,49,1952.09,2539.59,4.37,-0.3933
+7,Random Forest Default,49,7455.55,8417.42,16.49,-14.3066
+7,Random Forest Tuned,49,5712.23,6333.38,12.59,-7.6655
+7,XGBoost Default,49,6872.58,7689.14,15.2,-11.7725
+7,XGBoost Tuned,49,6449.34,7211.95,14.25,-10.2364
+8,Linear Regression,76,2664.88,3042.29,5.82,-0.302
+8,Mean Baseline,76,1884.95,2713.85,4.37,-0.0361
+8,Random Forest Default,76,2319.24,2647.21,5.14,0.0142
+8,Random Forest Tuned,76,2651.41,2886.06,5.89,-0.1717
+8,XGBoost Default,76,2357.3,2728.55,5.24,-0.0473
+8,XGBoost Tuned,76,2357.58,2726.4,5.28,-0.0457
+9,Linear Regression,61,1923.79,2762.52,4.07,-1.1141
+9,Mean Baseline,61,3318.84,3495.91,6.74,-2.3856
+9,Random Forest Default,61,1794.69,2275.61,3.7,-0.4345
+9,Random Forest Tuned,61,2762.23,2956.26,5.63,-1.421
+9,XGBoost Default,61,1520.94,2040.73,3.16,-0.1537
+9,XGBoost Tuned,61,1924.96,2296.27,3.97,-0.4607
+10,Linear Regression,51,8736.73,9131.48,19.81,-10.629
+10,Mean Baseline,51,2734.39,3106.55,6.16,-0.3459
+10,Random Forest Default,51,4846.08,5509.25,11.11,-3.233
+10,Random Forest Tuned,51,4229.46,4889.09,9.7,-2.3336
+10,XGBoost Default,51,4795.27,5498.57,11.01,-3.2166
+10,XGBoost Tuned,51,4619.32,5338.98,10.61,-2.9754
+11,Linear Regression,60,1877.54,2793.2,4.04,-0.1042
+11,Mean Baseline,60,2283.52,2944.65,4.73,-0.2272
+11,Random Forest Default,60,3813.93,4256.8,7.99,-1.5646
+11,Random Forest Tuned,60,2787.68,3287.5,5.81,-0.5296
+11,XGBoost Default,60,3153.14,3728.92,6.65,-0.968
+11,XGBoost Tuned,60,3015.93,3463.78,6.3,-0.6981

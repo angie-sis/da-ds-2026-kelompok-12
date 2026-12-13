@@ -1,0 +1,68 @@
+{
+    "target": "harga_jual_per_kg",
+    "training_rows": 677,
+    "holdout_rows": 23,
+    "training_start": "2026-01-01",
+    "training_end": "2026-11-30",
+    "holdout_start": "2026-12-01",
+    "holdout_end": "2026-12-07",
+    "tuning_months": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+    ],
+    "holdout_month": 12,
+    "best_parameters": {
+        "Random Forest Tuned": {
+            "model__n_estimators": 200,
+            "model__min_samples_split": 2,
+            "model__min_samples_leaf": 4,
+            "model__max_features": "sqrt",
+            "model__max_depth": 8
+        },
+        "XGBoost Tuned": {
+            "model__subsample": 0.9,
+            "model__reg_lambda": 5,
+            "model__n_estimators": 200,
+            "model__min_child_weight": 5,
+            "model__max_depth": 3,
+            "model__learning_rate": 0.03,
+            "model__colsample_bytree": 0.8
+        }
+    },
+    "holdout_results": {
+        "Baseline": {
+            "mae": 604.65,
+            "rmse": 662.07,
+            "r2": -0.3802
+        },
+        "Linear Regression": {
+            "mae": 1409.73,
+            "rmse": 1678.3,
+            "r2": -7.8693
+        },
+        "Random Forest Default": {
+            "mae": 1263.47,
+            "rmse": 1739.14,
+            "r2": -8.5239
+        },
+        "XGBoost Default": {
+            "mae": 1207.32,
+            "rmse": 1576.98,
+            "r2": -6.8306
+        },
+        "Random Forest Tuned": {
+            "mae": 733.98,
+            "rmse": 802.0,
+            "r2": -1.0253
+        },
+        "XGBoost Tuned": {
+            "mae": 907.16,
+            "rmse": 1033.26,
+            "r2": -2.3618
+        }
+    }
+}

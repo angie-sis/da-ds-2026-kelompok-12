@@ -1,7 +1,3 @@
-// ==========================================
-// PAGE LOADING
-// ==========================================
-
 import { api, fmt, money, updateExportLinks, $ } from './core/api.js';
 import { overview } from './pages/overview.js';
 import { trends } from './pages/trends.js';
@@ -29,10 +25,6 @@ async function load(page) {
     }
 }
 
-// ==========================================
-// NAVIGATION
-// ==========================================
-
 function navigate(page) {
     document.querySelectorAll('.page').forEach(element => {
         element.classList.toggle('active', element.id === page);
@@ -51,10 +43,13 @@ function navigate(page) {
     }
 
     $('pageHeader').classList.toggle('d-none', page === 'categories');
-    $('globalFilters').classList.toggle('d-none', page === 'categories');
+    $('globalFilters').classList.toggle(
+        'd-none',
+        page === 'categories' || page === 'prediction'
+);
     $('kecamatanFilter').classList.toggle('d-none', page === 'population');
     $('salesChannelFilter').classList.toggle('d-none', page === 'market');
-
+    
     $('error').className = 'alert d-none';
 
     load(page);
@@ -72,10 +67,6 @@ document.querySelectorAll('nav a').forEach(anchor => {
         navigate(anchor.dataset.page);
     };
 });
-
-// ==========================================
-// FILTER EVENTS
-// ==========================================
 
 ['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => {
     $(id).onchange = () => {
@@ -115,10 +106,6 @@ document.addEventListener('keydown', event => {
     if (event.key === 'Escape') closeMobileNav();
 });
 
-// ==========================================
-// PREDICTION FORM
-// ==========================================
-
 $('predictForm').onsubmit = async event => {
     event.preventDefault();
 
@@ -152,9 +139,6 @@ $('predictForm').onsubmit = async event => {
     }
 };
 
-// ==========================================
-// LOAD FILTER OPTIONS
-// ==========================================
 
 async function loadOptions() {
     const [salesData, regionalData] = await Promise.all([
@@ -176,7 +160,6 @@ async function loadOptions() {
         )
     ];
 
-    // Filter kecamatan dan prediksi
     regions.forEach(value => {
         $('kecamatan').insertAdjacentHTML(
             'beforeend',
@@ -206,7 +189,6 @@ async function loadOptions() {
             regions.find(value => value !== regions[0]) || '';
     }
 
-    // Filter jalur penjualan
     channels.forEach(value => {
         $('jalur_penjualan').insertAdjacentHTML(
             'beforeend',
@@ -219,7 +201,6 @@ async function loadOptions() {
         );
     });
 
-    // Data perbandingan karakteristik wilayah
     regionalData.regions.forEach(value => {
         $('regionA').insertAdjacentHTML(
             'beforeend',
@@ -258,7 +239,6 @@ async function loadOptions() {
                 );
     }
 
-    // Event perbandingan wilayah A
     $('regionA').onchange = () => {
         if ($('regionA').value === $('regionB').value) {
             $('regionB').value =
@@ -270,7 +250,6 @@ async function loadOptions() {
         categories();
     };
 
-    // Event perbandingan wilayah B
     $('regionB').onchange = () => {
         if ($('regionB').value === $('regionA').value) {
             $('regionA').value =
@@ -284,7 +263,6 @@ async function loadOptions() {
 
     $('comparisonChannel').onchange = categories;
 
-    // Tukar wilayah A dan B
     $('swapRegions').onclick = () => {
         const regionA = $('regionA').value;
 
@@ -328,9 +306,5 @@ $('uploadForm').onsubmit = async event => {
         submitButton.disabled = false;
     }
 };
-
-// ==========================================
-// INITIALIZE DASHBOARD
-// ==========================================
 
 loadOptions().then(() => load('overview'));
