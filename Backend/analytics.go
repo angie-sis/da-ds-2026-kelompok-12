@@ -179,8 +179,17 @@ func addAggregate(groups map[string]*priceAggregate, key string, record Record) 
 func priceTrends(records []Record, query url.Values) map[string]any {
 	baseQuery := url.Values{}
 
-	baseQuery.Set("kecamatan", query.Get("kecamatan"))
-	baseQuery.Set("jenis_pembeli", query.Get("jenis_pembeli"))
+	for _, key := range []string{
+		"start",
+		"end",
+		"kecamatan",
+		"jenis_pembeli",
+		"jalur_penjualan",
+	} {
+		if value := query.Get(key); value != "" {
+			baseQuery.Set(key, value)
+		}
+	}
 
 	base := filtered(records, baseQuery)
 

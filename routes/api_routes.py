@@ -1,7 +1,9 @@
+
 import pandas as pd
 from services.prediction_service import predict_price
 
 from pathlib import Path
+
 from flask import (
     Blueprint,
     current_app,
@@ -19,6 +21,7 @@ from services.data_service import (
 from services.analytics_service import (
     summary,
     sales_channels,
+    sales_channel_trends,
     animal_categories,
 )
 
@@ -27,6 +30,7 @@ from services.price_analysis_service import price_trends
 from services.regional_analysis_service import (
     regional,
     regional_area_comparison,
+    regional_drilldown,
 )
 
 from services.characteristics_service import (
@@ -45,6 +49,7 @@ def api_summary():
     data = current_app.config["DATA"]
     return jsonify(summary(data, request.args))
 
+
 @api_bp.get("/api/price-trends")
 def api_price_trends():
     data = current_app.config["DATA"]
@@ -56,6 +61,16 @@ def api_regional():
     data = current_app.config["DATA"]
     return jsonify(regional(data, request.args))
 
+@api_bp.get("/api/area-drilldown")
+def api_area_drilldown():
+    data = current_app.config["DATA"]
+
+    result = regional_drilldown(data, request.args)
+
+    if "error" in result:
+        return jsonify(result), 400
+
+    return jsonify(result)
 
 @api_bp.get("/api/area-comparison")
 def api_area_comparison():
@@ -86,6 +101,15 @@ def api_sales_channels():
 
     return jsonify(
         sales_channels(data, request.args)
+    )
+
+
+@api_bp.get("/api/sales-channel-trends")
+def api_sales_channel_trends():
+    data = current_app.config["DATA"]
+
+    return jsonify(
+        sales_channel_trends(data, request.args)
     )
 
 
@@ -120,10 +144,12 @@ def api_market():
         sales_channel_summary(request.args)
     )
 
+
 @api_bp.get("/api/data-quality")
 def api_quality():
     data = current_app.config["DATA"]
     return jsonify(quality(data))
+
 
 @api_bp.get("/api/dataset-info")
 def api_dataset_info():
@@ -139,6 +165,7 @@ def api_dataset_info():
         ),
         "filename": ACTIVE_DATA_PATH.name,
     })
+
 
 @api_bp.post("/api/upload")
 def api_upload():
@@ -191,6 +218,7 @@ def api_predict():
         return jsonify({
             "error": "Terjadi kesalahan pada proses prediksi."
         }), 500
+
 
 
 def export_file(extension: str):

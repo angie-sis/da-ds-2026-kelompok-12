@@ -1,4 +1,5 @@
-import { api, fmt, money, updateExportLinks, $ } from './core/api.js';
+
+import { api, fmt, updateExportLinks, $ } from './core/api.js';
 import { overview } from './pages/overview.js';
 import { trends } from './pages/trends.js';
 import { population } from './pages/population.js';
@@ -18,7 +19,6 @@ async function load(page) {
         if (page === 'market') await market();
         if (page === 'quality') await quality();
         if (page === 'prediction') await prediction();
-
     } catch (error) {
         $('error').textContent = error.message;
         $('error').className = 'alert alert-danger';
@@ -43,13 +43,22 @@ function navigate(page) {
     }
 
     $('pageHeader').classList.toggle('d-none', page === 'categories');
+
     $('globalFilters').classList.toggle(
         'd-none',
         page === 'categories' || page === 'prediction'
-);
-    $('kecamatanFilter').classList.toggle('d-none', page === 'population');
-    $('salesChannelFilter').classList.toggle('d-none', page === 'market');
-    
+    );
+
+    $('kecamatanFilter').classList.toggle(
+        'd-none',
+        page === 'population'
+    );
+
+    $('salesChannelFilter').classList.toggle(
+        'd-none',
+        page === 'market'
+    );
+
     $('error').className = 'alert d-none';
 
     load(page);
@@ -97,6 +106,7 @@ $('search').oninput = renderSales;
 
 $('menu').setAttribute('aria-label', 'Toggle navigation');
 $('menu').setAttribute('aria-expanded', 'false');
+
 $('menu').onclick = () => {
     const open = document.querySelector('.sidebar').classList.toggle('open');
     $('menu').setAttribute('aria-expanded', String(open));
@@ -105,40 +115,6 @@ $('menu').onclick = () => {
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape') closeMobileNav();
 });
-
-$('predictForm').onsubmit = async event => {
-    event.preventDefault();
-
-    try {
-        const data = await api('/api/predict', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(
-                Object.fromEntries(new FormData(event.target))
-            )
-        });
-
-        $('predictionResult').innerHTML = `
-            <div class="prediction-result">
-                Estimasi harga/kg<br>
-                ${money(data.prediksi_harga_per_kg)}
-                <small class="d-block">
-                    Estimasi per ekor: ${money(data.estimasi_per_ekor)}
-                </small>
-            </div>
-        `;
-
-    } catch (error) {
-        $('predictionResult').innerHTML = `
-            <div class="alert alert-danger">
-                ${error.message}
-            </div>
-        `;
-    }
-};
-
 
 async function loadOptions() {
     const [salesData, regionalData] = await Promise.all([
@@ -151,12 +127,6 @@ async function loadOptions() {
     const regions = [
         ...new Set(
             rows.rows.map(row => row.kecamatan).filter(Boolean)
-        )
-    ];
-
-    const channels = [
-        ...new Set(
-            rows.rows.map(row => row.jalur_penjualan).filter(Boolean)
         )
     ];
 
@@ -188,18 +158,6 @@ async function loadOptions() {
         $('wilayah2').value =
             regions.find(value => value !== regions[0]) || '';
     }
-
-    channels.forEach(value => {
-        $('jalur_penjualan').insertAdjacentHTML(
-            'beforeend',
-            `<option>${value}</option>`
-        );
-
-        $('predictionJalur').insertAdjacentHTML(
-            'beforeend',
-            `<option>${value}</option>`
-        );
-    });
 
     regionalData.regions.forEach(value => {
         $('regionA').insertAdjacentHTML(
@@ -280,10 +238,13 @@ $('datasetFile').onchange = () => {
 
 $('uploadForm').onsubmit = async event => {
     event.preventDefault();
+
     const formData = new FormData();
     formData.append('file', $('datasetFile').files[0]);
+
     $('uploadStatus').textContent = 'Mengunggah dataset...';
     $('uploadStatus').className = 'upload-status is-loading';
+
     const submitButton = $('uploadForm').querySelector('button');
     submitButton.disabled = true;
 
@@ -292,12 +253,16 @@ $('uploadForm').onsubmit = async event => {
             method: 'POST',
             body: formData
         });
+
         await loadOptions();
+
         $('uploadStatus').textContent =
             `${result.message} (${fmt(result.rows)} baris).`;
+
         $('uploadStatus').className = 'upload-status is-success';
         $('datasetFile').value = '';
         $('uploadFileName').textContent = 'Belum ada file dipilih';
+
         await load('quality');
     } catch (error) {
         $('uploadStatus').textContent = error.message;
