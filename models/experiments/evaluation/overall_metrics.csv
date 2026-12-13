@@ -1,0 +1,7 @@
+Model,Jumlah Data,MAE,RMSE,MAPE,R2
+Mean Baseline,365,3481.29,4887.12,8.4,-0.2989
+Random Forest Tuned,365,4040.94,5086.62,9.53,-0.4071
+XGBoost Tuned,365,4248.42,5622.93,10.13,-0.7195
+XGBoost Default,365,4324.15,5875.46,10.34,-0.8774
+Random Forest Default,365,4475.05,5941.22,10.61,-0.9196
+Linear Regression,365,4771.98,6080.55,10.95,-1.0107

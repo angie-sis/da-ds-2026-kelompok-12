@@ -1,0 +1,17 @@
+eksperimen,model,jumlah_test,mae,rmse,r2
+A_Dataset_Lengkap,Baseline,388,3310.77,4742.8,-0.2892
+A_Dataset_Lengkap,Linear Regression,388,4572.67,5911.72,-1.003
+A_Dataset_Lengkap,Random Forest,388,4284.67,5777.98,-0.9134
+A_Dataset_Lengkap,XGBoost,388,4139.39,5711.57,-0.8697
+B_Tanpa_ASF,Baseline,358,2422.28,3296.34,-0.1918
+B_Tanpa_ASF,Linear Regression,358,3080.93,4010.89,-0.7645
+B_Tanpa_ASF,Random Forest,358,2760.43,3476.07,-0.3253
+B_Tanpa_ASF,XGBoost,358,2609.31,3372.25,-0.2474
+C_Tanpa_PTN014,Baseline,205,2622.03,3507.92,-0.0753
+C_Tanpa_PTN014,Linear Regression,205,2723.19,3490.95,-0.0649
+C_Tanpa_PTN014,Random Forest,205,2506.99,3162.79,0.1259
+C_Tanpa_PTN014,XGBoost,205,2513.62,3181.35,0.1156
+D_PTN014_Tidak_Dikenal,Baseline,388,3174.04,4444.39,-0.1321
+D_PTN014_Tidak_Dikenal,Linear Regression,388,3698.51,4626.58,-0.2268
+D_PTN014_Tidak_Dikenal,Random Forest,388,3042.87,3966.55,0.0983
+D_PTN014_Tidak_Dikenal,XGBoost,388,2934.16,3802.37,0.1714

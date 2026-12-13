@@ -1,0 +1,113 @@
+eksperimen,model,jumlah_train,jumlah_test,mae,rmse,r2
+A_Dataset_Lengkap,Baseline,312,68,8130.09,9458.83,-2.8282
+A_Dataset_Lengkap,Linear Regression,312,68,5504.38,6014.06,-0.5476
+A_Dataset_Lengkap,Random Forest,312,68,7446.24,9337.14,-2.7303
+A_Dataset_Lengkap,XGBoost,312,68,7880.57,9782.23,-3.0945
+B_Tanpa_ASF,Baseline,312,38,4391.7,5425.04,-1.9013
+B_Tanpa_ASF,Linear Regression,312,38,4040.14,4644.27,-1.1263
+B_Tanpa_ASF,Random Forest,312,38,2642.83,3285.4,-0.0641
+B_Tanpa_ASF,XGBoost,312,38,2964.5,3644.42,-0.3093
+C_Tanpa_PTN014,Baseline,133,38,3278.2,4570.62,-1.0594
+C_Tanpa_PTN014,Linear Regression,133,38,2787.86,3921.74,-0.5162
+C_Tanpa_PTN014,Random Forest,133,38,2712.09,3193.56,-0.0054
+C_Tanpa_PTN014,XGBoost,133,38,2517.23,3107.04,0.0483
+D_PTN014_Tidak_Dikenal,Baseline,133,68,7016.59,8520.77,-2.1066
+D_PTN014_Tidak_Dikenal,Linear Regression,133,68,6124.13,7526.65,-1.424
+D_PTN014_Tidak_Dikenal,Random Forest,133,68,5565.66,6567.22,-0.8454
+D_PTN014_Tidak_Dikenal,XGBoost,133,68,4944.11,5852.15,-0.4654
+A_Dataset_Lengkap,Baseline,380,49,1952.09,2539.59,-0.3933
+A_Dataset_Lengkap,Linear Regression,380,49,9987.08,10248.02,-21.6883
+A_Dataset_Lengkap,Random Forest,380,49,7455.55,8417.42,-14.3066
+A_Dataset_Lengkap,XGBoost,380,49,6872.58,7689.14,-11.7725
+B_Tanpa_ASF,Baseline,350,49,2810.38,3169.46,-1.1702
+B_Tanpa_ASF,Linear Regression,350,49,2989.05,3542.94,-1.7117
+B_Tanpa_ASF,Random Forest,350,49,1891.59,2510.37,-0.3614
+B_Tanpa_ASF,XGBoost,350,49,1596.25,2251.97,-0.0956
+C_Tanpa_PTN014,Baseline,171,18,2626.71,3649.29,-0.0583
+C_Tanpa_PTN014,Linear Regression,171,18,3116.03,4151.63,-0.3697
+C_Tanpa_PTN014,Random Forest,171,18,2109.57,3462.51,0.0472
+C_Tanpa_PTN014,XGBoost,171,18,2208.51,3463.75,0.0466
+D_PTN014_Tidak_Dikenal,Baseline,171,49,1612.36,2356.83,-0.2
+D_PTN014_Tidak_Dikenal,Linear Regression,171,49,2823.17,3338.2,-1.4074
+D_PTN014_Tidak_Dikenal,Random Forest,171,49,1139.23,2160.96,-0.0088
+D_PTN014_Tidak_Dikenal,XGBoost,171,49,1174.37,2166.66,-0.0142
+A_Dataset_Lengkap,Baseline,429,76,1884.95,2713.85,-0.0361
+A_Dataset_Lengkap,Linear Regression,429,76,2664.88,3042.29,-0.302
+A_Dataset_Lengkap,Random Forest,429,76,2319.24,2647.21,0.0142
+A_Dataset_Lengkap,XGBoost,429,76,2357.3,2728.55,-0.0473
+B_Tanpa_ASF,Baseline,399,76,1605.1,2989.73,-0.2574
+B_Tanpa_ASF,Linear Regression,399,76,2457.49,2868.09,-0.1572
+B_Tanpa_ASF,Random Forest,399,76,2385.73,2798.8,-0.1019
+B_Tanpa_ASF,XGBoost,399,76,2439.52,2876.46,-0.164
+C_Tanpa_PTN014,Baseline,189,45,2720.16,3360.99,-0.1088
+C_Tanpa_PTN014,Linear Regression,189,45,2613.11,3185.91,0.0037
+C_Tanpa_PTN014,Random Forest,189,45,2747.17,3294.47,-0.0654
+C_Tanpa_PTN014,XGBoost,189,45,2588.88,3267.15,-0.0478
+D_PTN014_Tidak_Dikenal,Baseline,189,76,2042.26,2673.08,-0.0052
+D_PTN014_Tidak_Dikenal,Linear Regression,189,76,2937.19,3288.83,-0.5216
+D_PTN014_Tidak_Dikenal,Random Forest,189,76,2268.34,2774.82,-0.0832
+D_PTN014_Tidak_Dikenal,XGBoost,189,76,2128.83,2711.63,-0.0344
+A_Dataset_Lengkap,Baseline,505,61,3318.84,3495.91,-2.3856
+A_Dataset_Lengkap,Linear Regression,505,61,1923.79,2762.52,-1.1141
+A_Dataset_Lengkap,Random Forest,505,61,1794.69,2275.61,-0.4345
+A_Dataset_Lengkap,XGBoost,505,61,1520.94,2040.73,-0.1537
+B_Tanpa_ASF,Baseline,475,61,2705.33,2928.43,-1.3757
+B_Tanpa_ASF,Linear Regression,475,61,2051.21,2408.75,-0.6073
+B_Tanpa_ASF,Random Forest,475,61,1778.21,2284.66,-0.446
+B_Tanpa_ASF,XGBoost,475,61,1592.66,2168.76,-0.303
+C_Tanpa_PTN014,Baseline,234,31,3161.15,3457.59,-1.1307
+C_Tanpa_PTN014,Linear Regression,234,31,2889.37,3309.3,-0.9519
+C_Tanpa_PTN014,Random Forest,234,31,3550.75,3879.67,-1.6826
+C_Tanpa_PTN014,XGBoost,234,31,3263.84,3682.85,-1.4174
+D_PTN014_Tidak_Dikenal,Baseline,234,61,3701.91,3873.42,-3.1563
+D_PTN014_Tidak_Dikenal,Linear Regression,234,61,3332.78,3577.57,-2.5457
+D_PTN014_Tidak_Dikenal,Random Forest,234,61,4061.03,4250.25,-4.0043
+D_PTN014_Tidak_Dikenal,XGBoost,234,61,3723.43,3961.61,-3.3477
+A_Dataset_Lengkap,Baseline,566,51,2734.39,3106.55,-0.3459
+A_Dataset_Lengkap,Linear Regression,566,51,8736.73,9131.48,-10.629
+A_Dataset_Lengkap,Random Forest,566,51,4846.08,5509.25,-3.233
+A_Dataset_Lengkap,XGBoost,566,51,4795.27,5498.57,-3.2166
+B_Tanpa_ASF,Baseline,536,51,2975.23,3477.27,-0.6863
+B_Tanpa_ASF,Linear Regression,536,51,6865.17,7457.25,-6.7557
+B_Tanpa_ASF,Random Forest,536,51,4863.01,5501.06,-3.2204
+B_Tanpa_ASF,XGBoost,536,51,4787.07,5488.52,-3.2012
+C_Tanpa_PTN014,Baseline,265,20,1969.43,2678.08,-0.9437
+C_Tanpa_PTN014,Linear Regression,265,20,2498.32,3029.23,-1.4868
+C_Tanpa_PTN014,Random Forest,265,20,1536.61,1896.16,0.0256
+C_Tanpa_PTN014,XGBoost,265,20,1499.76,1883.22,0.0389
+D_PTN014_Tidak_Dikenal,Baseline,265,51,2616.5,2899.61,-0.1726
+D_PTN014_Tidak_Dikenal,Linear Regression,265,51,4983.04,5504.73,-3.226
+D_PTN014_Tidak_Dikenal,Random Forest,265,51,3445.96,3842.38,-1.059
+D_PTN014_Tidak_Dikenal,XGBoost,265,51,3853.23,4381.46,-1.6773
+A_Dataset_Lengkap,Baseline,617,60,2283.52,2944.65,-0.2272
+A_Dataset_Lengkap,Linear Regression,617,60,1877.54,2793.2,-0.1042
+A_Dataset_Lengkap,Random Forest,617,60,3813.93,4256.8,-1.5646
+A_Dataset_Lengkap,XGBoost,617,60,3153.14,3728.92,-0.968
+B_Tanpa_ASF,Baseline,587,60,1993.07,2745.24,-0.0666
+B_Tanpa_ASF,Linear Regression,587,60,1898.18,2790.37,-0.102
+B_Tanpa_ASF,Random Forest,587,60,3794.47,4238.1,-1.5421
+B_Tanpa_ASF,XGBoost,587,60,3113.25,3662.61,-0.8986
+C_Tanpa_PTN014,Baseline,285,30,2933.33,3882.79,-0.0876
+C_Tanpa_PTN014,Linear Regression,285,30,3583.9,4328.18,-0.3514
+C_Tanpa_PTN014,Random Forest,285,30,2432.59,3432.51,0.1501
+C_Tanpa_PTN014,XGBoost,285,30,2997.56,3731.84,-0.0046
+D_PTN014_Tidak_Dikenal,Baseline,285,60,2384.21,3036.74,-0.3052
+D_PTN014_Tidak_Dikenal,Linear Regression,285,60,2799.97,3408.19,-0.644
+D_PTN014_Tidak_Dikenal,Random Forest,285,60,1916.52,2695.9,-0.0286
+D_PTN014_Tidak_Dikenal,XGBoost,285,60,1949.9,2748.16,-0.0689
+A_Dataset_Lengkap,Baseline,677,23,604.65,662.07,-0.3802
+A_Dataset_Lengkap,Linear Regression,677,23,1409.73,1678.3,-7.8693
+A_Dataset_Lengkap,Random Forest,677,23,1263.47,1739.14,-8.5239
+A_Dataset_Lengkap,XGBoost,677,23,1207.32,1576.98,-6.8306
+B_Tanpa_ASF,Baseline,647,23,184.73,593.05,-0.1075
+B_Tanpa_ASF,Linear Regression,647,23,1177.22,1353.57,-4.7691
+B_Tanpa_ASF,Random Forest,647,23,1289.22,1769.49,-8.8592
+B_Tanpa_ASF,XGBoost,647,23,1294.6,1629.21,-7.358
+C_Tanpa_PTN014,Baseline,315,23,777.09,791.83,-0.9743
+C_Tanpa_PTN014,Linear Regression,315,23,1373.22,1639.56,-7.4645
+C_Tanpa_PTN014,Random Forest,315,23,1543.31,1705.63,-8.1605
+C_Tanpa_PTN014,XGBoost,315,23,1838.39,2110.76,-13.0289
+D_PTN014_Tidak_Dikenal,Baseline,315,23,777.09,791.83,-0.9743
+D_PTN014_Tidak_Dikenal,Linear Regression,315,23,1373.22,1639.56,-7.4645
+D_PTN014_Tidak_Dikenal,Random Forest,315,23,1543.31,1705.63,-8.1605
+D_PTN014_Tidak_Dikenal,XGBoost,315,23,1838.39,2110.76,-13.0289

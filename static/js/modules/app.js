@@ -1,8 +1,5 @@
-// ==========================================
-// PAGE LOADING
-// ==========================================
 
-import { api, fmt, money, updateExportLinks, $ } from './core/api.js';
+import { api, fmt, updateExportLinks, $ } from './core/api.js';
 import { overview } from './pages/overview.js';
 import { trends } from './pages/trends.js';
 import { population } from './pages/population.js';
@@ -22,16 +19,11 @@ async function load(page) {
         if (page === 'market') await market();
         if (page === 'quality') await quality();
         if (page === 'prediction') await prediction();
-
     } catch (error) {
         $('error').textContent = error.message;
         $('error').className = 'alert alert-danger';
     }
 }
-
-// ==========================================
-// NAVIGATION
-// ==========================================
 
 function navigate(page) {
     document.querySelectorAll('.page').forEach(element => {
@@ -51,9 +43,21 @@ function navigate(page) {
     }
 
     $('pageHeader').classList.toggle('d-none', page === 'categories');
-    $('globalFilters').classList.toggle('d-none', page === 'categories');
-    $('kecamatanFilter').classList.toggle('d-none', page === 'population');
-    $('salesChannelFilter').classList.toggle('d-none', page === 'market');
+
+    $('globalFilters').classList.toggle(
+        'd-none',
+        page === 'categories' || page === 'prediction'
+    );
+
+    $('kecamatanFilter').classList.toggle(
+        'd-none',
+        page === 'population'
+    );
+
+    $('salesChannelFilter').classList.toggle(
+        'd-none',
+        page === 'market'
+    );
 
     $('error').className = 'alert d-none';
 
@@ -72,10 +76,6 @@ document.querySelectorAll('nav a').forEach(anchor => {
         navigate(anchor.dataset.page);
     };
 });
-
-// ==========================================
-// FILTER EVENTS
-// ==========================================
 
 ['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => {
     $(id).onchange = () => {
@@ -106,6 +106,7 @@ $('search').oninput = renderSales;
 
 $('menu').setAttribute('aria-label', 'Toggle navigation');
 $('menu').setAttribute('aria-expanded', 'false');
+
 $('menu').onclick = () => {
     const open = document.querySelector('.sidebar').classList.toggle('open');
     $('menu').setAttribute('aria-expanded', String(open));
@@ -114,47 +115,6 @@ $('menu').onclick = () => {
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape') closeMobileNav();
 });
-
-// ==========================================
-// PREDICTION FORM
-// ==========================================
-
-$('predictForm').onsubmit = async event => {
-    event.preventDefault();
-
-    try {
-        const data = await api('/api/predict', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(
-                Object.fromEntries(new FormData(event.target))
-            )
-        });
-
-        $('predictionResult').innerHTML = `
-            <div class="prediction-result">
-                Estimasi harga/kg<br>
-                ${money(data.prediksi_harga_per_kg)}
-                <small class="d-block">
-                    Estimasi per ekor: ${money(data.estimasi_per_ekor)}
-                </small>
-            </div>
-        `;
-
-    } catch (error) {
-        $('predictionResult').innerHTML = `
-            <div class="alert alert-danger">
-                ${error.message}
-            </div>
-        `;
-    }
-};
-
-// ==========================================
-// LOAD FILTER OPTIONS
-// ==========================================
 
 async function loadOptions() {
     const [salesData, regionalData] = await Promise.all([
@@ -170,13 +130,6 @@ async function loadOptions() {
         )
     ];
 
-    const buyerTypes = [
-        ...new Set(
-            rows.rows.map(row => row.jenis_pembeli).filter(Boolean)
-        )
-    ];
-
-    // Filter kecamatan dan prediksi
     regions.forEach(value => {
         $('kecamatan').insertAdjacentHTML(
             'beforeend',
@@ -206,20 +159,6 @@ async function loadOptions() {
             regions.find(value => value !== regions[0]) || '';
     }
 
-    // Filter jenis pembeli
-    buyerTypes.forEach(value => {
-        $('jalur_penjualan').insertAdjacentHTML(
-            'beforeend',
-            `<option>${value}</option>`
-        );
-
-        $('predictionJalur').insertAdjacentHTML(
-            'beforeend',
-            `<option>${value}</option>`
-        );
-    });
-
-    // Data perbandingan karakteristik wilayah
     regionalData.regions.forEach(value => {
         $('regionA').insertAdjacentHTML(
             'beforeend',
@@ -258,7 +197,6 @@ async function loadOptions() {
                 );
     }
 
-    // Event perbandingan wilayah A
     $('regionA').onchange = () => {
         if ($('regionA').value === $('regionB').value) {
             $('regionB').value =
@@ -270,7 +208,6 @@ async function loadOptions() {
         categories();
     };
 
-    // Event perbandingan wilayah B
     $('regionB').onchange = () => {
         if ($('regionB').value === $('regionA').value) {
             $('regionA').value =
@@ -284,7 +221,6 @@ async function loadOptions() {
 
     $('comparisonChannel').onchange = categories;
 
-    // Tukar wilayah A dan B
     $('swapRegions').onclick = () => {
         const regionA = $('regionA').value;
 
@@ -302,10 +238,13 @@ $('datasetFile').onchange = () => {
 
 $('uploadForm').onsubmit = async event => {
     event.preventDefault();
+
     const formData = new FormData();
     formData.append('file', $('datasetFile').files[0]);
+
     $('uploadStatus').textContent = 'Mengunggah dataset...';
     $('uploadStatus').className = 'upload-status is-loading';
+
     const submitButton = $('uploadForm').querySelector('button');
     submitButton.disabled = true;
 
@@ -314,12 +253,16 @@ $('uploadForm').onsubmit = async event => {
             method: 'POST',
             body: formData
         });
+
         await loadOptions();
+
         $('uploadStatus').textContent =
             `${result.message} (${fmt(result.rows)} baris).`;
+
         $('uploadStatus').className = 'upload-status is-success';
         $('datasetFile').value = '';
         $('uploadFileName').textContent = 'Belum ada file dipilih';
+
         await load('quality');
     } catch (error) {
         $('uploadStatus').textContent = error.message;
@@ -328,9 +271,5 @@ $('uploadForm').onsubmit = async event => {
         submitButton.disabled = false;
     }
 };
-
-// ==========================================
-// INITIALIZE DASHBOARD
-// ==========================================
 
 loadOptions().then(() => load('overview'));

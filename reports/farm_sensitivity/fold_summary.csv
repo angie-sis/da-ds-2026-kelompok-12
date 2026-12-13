@@ -1,0 +1,17 @@
+eksperimen,model,jumlah_fold,rata_rata_MAE,rata_rata_RMSE,rata_rata_R2
+A_Dataset_Lengkap,Baseline,7,2986.93,3560.21,-0.94
+A_Dataset_Lengkap,Linear Regression,7,4586.3,5095.7,-6.04
+A_Dataset_Lengkap,Random Forest,7,4134.17,4883.22,-4.4
+A_Dataset_Lengkap,XGBoost,7,3969.59,4720.73,-3.73
+B_Tanpa_ASF,Baseline,7,2380.79,3046.89,-0.8
+B_Tanpa_ASF,Linear Regression,7,3068.35,3580.75,-2.18
+B_Tanpa_ASF,Random Forest,7,2663.58,3198.27,-2.09
+B_Tanpa_ASF,XGBoost,7,2541.12,3103.14,-1.76
+C_Tanpa_PTN014,Baseline,7,2495.15,3198.74,-0.62
+C_Tanpa_PTN014,Linear Regression,7,2694.54,3366.51,-1.59
+C_Tanpa_PTN014,Random Forest,7,2376.01,2980.64,-1.38
+C_Tanpa_PTN014,XGBoost,7,2416.31,3035.23,-2.05
+D_PTN014_Tidak_Dikenal,Baseline,7,2878.7,3450.33,-0.99
+D_PTN014_Tidak_Dikenal,Linear Regression,7,3481.93,4040.53,-2.46
+D_PTN014_Tidak_Dikenal,Random Forest,7,2848.58,3428.17,-2.03
+D_PTN014_Tidak_Dikenal,XGBoost,7,2801.75,3418.92,-2.66

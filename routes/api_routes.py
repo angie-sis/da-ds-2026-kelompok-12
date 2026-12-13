@@ -1,5 +1,6 @@
 
 import pandas as pd
+from services.prediction_service import predict_price
 
 from pathlib import Path
 
@@ -180,15 +181,44 @@ def api_upload():
 @api_bp.get("/api/prediction-metrics")
 def api_metrics():
     return jsonify({
-        "error": "Fitur prediksi belum diaktifkan."
-    }), 501
+        "model_used": "Random Forest Tuned",
+        "model_status": "active",
+        "target": "harga_jual_per_kg",
+        "unit": "IDR/kg",
+    })
 
 
 @api_bp.post("/api/predict")
 def api_predict():
-    return jsonify({
-        "error": "Fitur prediksi belum diaktifkan."
-    }), 501
+    payload = request.get_json(silent=True)
+
+    if not isinstance(payload, dict):
+        return jsonify({
+            "error": "Request harus menggunakan JSON."
+        }), 400
+
+    try:
+        result = predict_price(payload)
+        return jsonify(result), 200
+
+    except ValueError as error:
+        return jsonify({
+            "error": str(error)
+        }), 400
+
+    except FileNotFoundError as error:
+        return jsonify({
+            "error": str(error)
+        }), 500
+
+    except Exception:
+        current_app.logger.exception(
+            "Terjadi kesalahan saat melakukan prediksi."
+        )
+        return jsonify({
+            "error": "Terjadi kesalahan pada proses prediksi."
+        }), 500
+
 
 
 def export_file(extension: str):

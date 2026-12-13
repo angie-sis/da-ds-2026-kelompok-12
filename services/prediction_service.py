@@ -1,69 +1,153 @@
+
 from pathlib import Path
-from typing import Any
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import joblib
 import numpy as np
 import pandas as pd
-from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.impute import SimpleImputer
-from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder
+
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL_PATH = ROOT / "models" / "price_model.pkl"
-PREDICTORS = ["tanggal_jual", "kecamatan", "jalur_penjualan", "berat_rata_rata_kg", "umur_rata_rata_bulan",
-              "jenis_kelamin_dominan", "kondisi_tubuh_dominan", "populasi_babi_kecamatan_ekor",
-              "produksi_babi_bulanan_kecamatan_ekor"]
-CATEGORICAL = ["kecamatan", "jalur_penjualan", "jenis_kelamin_dominan", "kondisi_tubuh_dominan"]
-NUMERIC = ["bulan", "minggu_ke", "berat_rata_rata_kg", "umur_rata_rata_bulan",
-           "populasi_babi_kecamatan_ekor", "produksi_babi_bulanan_kecamatan_ekor"]
+
+MODEL_PATH = (
+    ROOT / "models" / "experiments" / "tuning"
+    / "random_forest_tuned.joblib"
+)
+
+NUMERIC_FEATURES = [
+    "jumlah_ternak",
+    "umur_ternak(bulan)",
+    "berat_rata_rata_kg",
+    "bulan",
+    "hari_dalam_tahun_sin",
+    "hari_dalam_tahun_cos",
+]
+
+CATEGORICAL_FEATURES = [
+    "kabupaten",
+    "kecamatan",
+    "jenis_pembeli",
+    "jenis_kelamin",
+    "ras_ternak",
+]
+
+FEATURES = NUMERIC_FEATURES + CATEGORICAL_FEATURES
 
 
-def feature_frame(df: pd.DataFrame) -> pd.DataFrame:
-    result = df.copy()
-    result["bulan"] = pd.to_datetime(result["tanggal_jual"]).dt.month
-    result["minggu_ke"] = pd.to_datetime(result["tanggal_jual"]).dt.isocalendar().week.astype(int)
-    return result[CATEGORICAL + NUMERIC]
+def get_tomorrow():
+    today = datetime.now(
+        ZoneInfo("Asia/Jakarta")
+    ).date()
+
+    return today + timedelta(days=1)
 
 
-def train(df: pd.DataFrame) -> dict[str, Any]:
-    ordered = df.sort_values("tanggal_jual").reset_index(drop=True)
-    split = max(1, int(len(ordered) * .8))
-    train_df, test_df = ordered.iloc[:split], ordered.iloc[split:]
-    if test_df.empty:
-        test_df = train_df.tail(1)
-    prep = ColumnTransformer([
-        ("num", SimpleImputer(strategy="median"), NUMERIC),
-        ("cat", Pipeline([("fill", SimpleImputer(strategy="most_frequent")),
-                          ("onehot", OneHotEncoder(handle_unknown="ignore"))]), CATEGORICAL),
-    ])
-    results = {}
-    for name, estimator in {"Linear Regression": LinearRegression(),
-                            "Random Forest": RandomForestRegressor(n_estimators=150, random_state=42, min_samples_leaf=2)}.items():
-        model = Pipeline([("prep", prep), ("model", estimator)])
-        model.fit(feature_frame(train_df), train_df["harga_per_kg_rp"])
-        predicted = model.predict(feature_frame(test_df))
-        results[name] = {"mae": round(mean_absolute_error(test_df["harga_per_kg_rp"], predicted), 2),
-                         "rmse": round(np.sqrt(mean_squared_error(test_df["harga_per_kg_rp"], predicted)), 2),
-                         "r2": round(r2_score(test_df["harga_per_kg_rp"], predicted), 3),
-                         "actual": test_df["harga_per_kg_rp"].round().astype(int).tolist(),
-                         "predicted": np.round(predicted).astype(int).tolist()}
-        if name == "Random Forest":
-            MODEL_PATH.parent.mkdir(exist_ok=True)
-            joblib.dump(model, MODEL_PATH)
-    return {"models": results, "model_used": "Random Forest", "train_rows": len(train_df), "test_rows": len(test_df),
-            "warning": "Eksperimen time-split. Validasi lapangan dan generalisasi lintas kecamatan masih memerlukan data tambahan."}
+def prepare_input(payload):
+    required = [
+        "tanggal_penjualan",
+        "jumlah_ternak",
+        "umur_ternak(bulan)",
+        "berat_rata_rata_kg",
+        "kabupaten",
+        "kecamatan",
+        "jenis_pembeli",
+        "jenis_kelamin",
+        "ras_ternak",
+    ]
+
+    missing = [
+        field for field in required
+        if field not in payload or payload[field] in (None, "")
+    ]
+
+    if missing:
+        raise ValueError(
+            f"Input belum lengkap: {', '.join(missing)}"
+        )
+
+    try:
+        sale_date = date.fromisoformat(
+            str(payload["tanggal_penjualan"])
+        )
+    except ValueError:
+        raise ValueError(
+            "Format tanggal harus YYYY-MM-DD."
+        )
+
+    minimum_date = get_tomorrow()
+
+    if sale_date < minimum_date:
+        raise ValueError(
+            f"Tanggal penjualan minimal {minimum_date}."
+        )
+
+    try:
+        jumlah_ternak = float(payload["jumlah_ternak"])
+        umur = float(payload["umur_ternak(bulan)"])
+        berat = float(payload["berat_rata_rata_kg"])
+    except (TypeError, ValueError):
+        raise ValueError(
+            "Jumlah ternak, umur, dan berat harus berupa angka."
+        )
+
+    if jumlah_ternak <= 0 or not jumlah_ternak.is_integer():
+        raise ValueError(
+            "Jumlah ternak harus berupa bilangan bulat positif."
+        )
+
+    if not np.isfinite(umur) or not np.isfinite(berat):
+        raise ValueError("Umur dan berat harus berupa angka valid.")
+
+    if umur <= 0 or berat <= 0:
+        raise ValueError(
+            "Umur dan berat ternak harus lebih dari nol."
+        )
+
+    day_of_year = sale_date.timetuple().tm_yday
+
+    row = {
+        "jumlah_ternak": jumlah_ternak,
+        "umur_ternak(bulan)": umur,
+        "berat_rata_rata_kg": berat,
+        "bulan": sale_date.month,
+        "hari_dalam_tahun_sin": np.sin(
+            2 * np.pi * day_of_year / 365.25
+        ),
+        "hari_dalam_tahun_cos": np.cos(
+            2 * np.pi * day_of_year / 365.25
+        ),
+        "kabupaten": str(payload["kabupaten"]).strip(),
+        "kecamatan": str(payload["kecamatan"]).strip(),
+        "jenis_pembeli": str(payload["jenis_pembeli"]).strip(),
+        "jenis_kelamin": str(payload["jenis_kelamin"]).strip(),
+        "ras_ternak": str(payload["ras_ternak"]).strip(),
+    }
+
+    if any(not row[field] for field in CATEGORICAL_FEATURES):
+        raise ValueError(
+            "Data kategorikal tidak boleh kosong."
+        )
+
+    return pd.DataFrame([row], columns=FEATURES), sale_date
 
 
-def predict(payload: dict[str, Any], df: pd.DataFrame) -> float:
-    model = joblib.load(MODEL_PATH) if MODEL_PATH.exists() else None
-    expected = CATEGORICAL + NUMERIC
-    existing_features = list(getattr(getattr(model, "named_steps", {}).get("prep"), "feature_names_in_", [])) if model else []
-    if model is None or existing_features != expected:
-        train(df)
-        model = joblib.load(MODEL_PATH)
-    row = pd.DataFrame([payload])
-    return float(model.predict(feature_frame(row))[0])
+def predict_price(payload):
+    if not MODEL_PATH.exists():
+        raise FileNotFoundError(
+            "Model Random Forest Tuned tidak ditemukan."
+        )
+
+    model = joblib.load(MODEL_PATH)
+
+    input_data, sale_date = prepare_input(payload)
+
+    prediction = float(model.predict(input_data)[0])
+
+    return {
+        "model": "Random Forest Tuned",
+        "tanggal_penjualan": sale_date.isoformat(),
+        "predicted_price_per_kg": round(prediction),
+        "currency": "IDR",
+        "unit": "per kg",
+    }
