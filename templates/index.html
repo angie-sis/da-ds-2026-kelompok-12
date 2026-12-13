@@ -117,6 +117,7 @@
                     </small>
 
                     <h1 id="title">Ringkasan</h1>
+                    <p id="pageSubtitle" class="page-subtitle d-none"></p>
                 </div>
 
                 <span class="badge-live">
@@ -128,7 +129,7 @@
 
             <section
                 id="globalFilters"
-                class="filters"
+                class="filters dashboard-filters"
                 aria-label="Filter data"
             >
 
@@ -169,6 +170,15 @@
                         <option value="">Semua jenis</option>
                     </select>
                 </label>
+
+                <button
+                    id="applyFilters"
+                    class="btn btn-success d-none"
+                    type="button"
+                >
+                    <i class="bi bi-search"></i>
+                    Terapkan
+                </button>
 
                 <button
                     id="reset"

@@ -1,16 +1,17 @@
 <section id="overview" class="page active">
     <div class="intro">
         <small class="eyebrow">DASHBOARD</small>
-        <h2>Ringkasan transaksi dan harga</h2>
-        <p>Pantau harga jual, transaksi per kecamatan, dan kategori ternak.</p>
+        <h2>Ringkasan peternakan</h2>
+        <p>Pantau pendapatan, volume penjualan, harga, dan aktivitas pasar. Klik grafik untuk melihat rincian transaksi.</p>
     </div>
     <div id="kpis" class="kpis"></div>
+    <a id="qualityMini" class="overview-quality-status" href="#" data-page="quality"></a>
     <div class="overview-grid">
         <article class="card overview-card overview-card-wide">
             <div class="overview-card-heading">
                 <div>
-                    <h3>Tren harga jual bulanan</h3>
-                    <span>Harga rata-rata tertimbang per kilogram</span>
+                    <h3>Pergerakan harga</h3>
+                    <span>Harga rata-rata, tertinggi, dan terendah per bulan</span>
                 </div>
             </div>
             <div class="overview-chart">
@@ -20,38 +21,119 @@
         <article class="card overview-card">
             <div class="overview-card-heading">
                 <div>
-                    <h3>Aktivitas per kecamatan</h3>
-                    <span>Jumlah transaksi dan babi terjual</span>
+                    <h3>Jumlah transaksi per bulan</h3>
+                    <span>Perubahan volume transaksi dari waktu ke waktu</span>
                 </div>
             </div>
             <div class="overview-chart overview-chart-compact">
-                <canvas id="regionChart" aria-label="Grafik transaksi dan babi terjual per kecamatan" role="img"></canvas>
+                <canvas id="monthlyTransactionChart" aria-label="Grafik jumlah transaksi per bulan" role="img"></canvas>
             </div>
         </article>
         <article class="card overview-card">
             <div class="overview-card-heading">
                 <div>
-                    <h3>Komposisi babi terjual</h3>
-                    <span>Distribusi jumlah ekor per kategori</span>
+                    <h3>Ternak terjual per bulan</h3>
+                    <span>Jumlah ekor terjual setiap bulan</span>
+                </div>
+            </div>
+            <div class="overview-chart overview-chart-compact">
+                <canvas id="monthlyAnimalsChart" aria-label="Grafik jumlah ternak terjual per bulan" role="img"></canvas>
+            </div>
+        </article>
+        <article class="card overview-card">
+            <div class="overview-card-heading">
+                <div>
+                    <h3>Transaksi per kecamatan</h3>
+                    <span>Jumlah transaksi di setiap wilayah</span>
+                </div>
+            </div>
+            <div class="overview-chart overview-chart-compact">
+                <canvas id="regionChart" aria-label="Grafik jumlah transaksi per kecamatan" role="img"></canvas>
+            </div>
+        </article>
+        <article class="card overview-card">
+            <div class="overview-card-heading">
+                <div>
+                    <h3>Ternak terjual per kecamatan</h3>
+                    <span>Jumlah ekor terjual di setiap wilayah</span>
+                </div>
+            </div>
+            <div class="overview-chart overview-chart-compact">
+                <canvas id="regionAnimalsChart" aria-label="Grafik jumlah ternak terjual per kecamatan" role="img"></canvas>
+            </div>
+        </article>
+        <article class="card overview-card">
+            <div class="overview-card-heading">
+                <div>
+                    <h3>Pendapatan per kecamatan</h3>
+                    <span>Total nilai penjualan di setiap wilayah</span>
+                </div>
+            </div>
+            <div class="overview-chart overview-chart-compact">
+                <canvas id="regionRevenueChart" aria-label="Grafik pendapatan penjualan per kecamatan" role="img"></canvas>
+            </div>
+        </article>
+        <article class="card overview-card">
+            <div class="overview-card-heading">
+                <div>
+                    <h3>Kategori ternak</h3>
+                    <span>Bagian jumlah ternak terjual</span>
                 </div>
             </div>
             <div class="overview-chart overview-chart-compact">
                 <canvas id="catChart" aria-label="Diagram komposisi babi terjual per kategori" role="img"></canvas>
             </div>
         </article>
-        <article class="card overview-card overview-card-wide overview-quality">
+        <article class="card overview-card">
             <div class="overview-card-heading">
                 <div>
-                    <h3>Kualitas data</h3>
-                    <span>Perbandingan pemeriksaan valid dan perlu ditinjau</span>
+                    <h3>Jenis kelamin ternak</h3>
+                    <span>Distribusi jumlah ternak berdasarkan jenis kelamin</span>
                 </div>
             </div>
-            <div class="quality-overview">
-                <div id="qualityMini"></div>
-                <div class="overview-chart overview-chart-quality">
-                    <canvas id="qualityChart" aria-label="Diagram status pemeriksaan kualitas data" role="img"></canvas>
+            <div class="overview-chart overview-chart-compact">
+                <canvas id="genderChart" aria-label="Diagram ternak terjual berdasarkan jenis kelamin" role="img"></canvas>
+            </div>
+        </article>
+        <article class="card overview-card">
+            <div class="overview-card-heading">
+                <div>
+                    <h3>Jenis pembeli</h3>
+                    <span>Distribusi jumlah ternak per jenis pembeli</span>
                 </div>
+            </div>
+            <div class="overview-chart overview-chart-compact">
+                <canvas id="buyerChart" aria-label="Diagram distribusi ternak berdasarkan jenis pembeli" role="img"></canvas>
+            </div>
+        </article>
+        <article class="card overview-card">
+            <div class="overview-card-heading">
+                <div>
+                    <h3>Harga rata-rata per jenis pembeli</h3>
+                    <span>Harga tertimbang per kilogram</span>
+                </div>
+            </div>
+            <div class="overview-chart overview-chart-compact">
+                <canvas id="buyerPriceChart" aria-label="Grafik harga rata-rata per jenis pembeli" role="img"></canvas>
             </div>
         </article>
     </div>
+
+    <dialog id="dashboardDrilldown" class="dashboard-drilldown" aria-labelledby="drilldownTitle">
+        <div class="drilldown-heading">
+            <div>
+                <h2 id="drilldownTitle">Rincian grafik</h2>
+                <p id="drilldownDescription"></p>
+            </div>
+            <button id="drilldownClose" class="btn btn-light" type="button" aria-label="Tutup rincian">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div id="drilldownError" class="alert d-none" role="alert"></div>
+        <div id="drilldownSummary" class="drilldown-summary"></div>
+        <div class="table-wrap drilldown-table-wrap">
+            <table id="drilldownTable" class="drilldown-table"></table>
+        </div>
+        <div id="drilldownPagination" class="drilldown-pagination"></div>
+    </dialog>
 </section>

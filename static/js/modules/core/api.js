@@ -6,10 +6,13 @@ export const money = value => new Intl.NumberFormat('id-ID', {style: 'currency',
 export const fmt = value => new Intl.NumberFormat('id-ID').format(value || 0);
 export const colors = ['#0d9488', '#f59e0b', '#4f46e5', '#ef6b6b'];
 
+const filterParameter = id =>
+    id === 'jalur_penjualan' ? 'jenis_pembeli' : id;
+
 export const params = () => {
     const result = new URLSearchParams();
     ['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => {
-        if ($(id).value) result.set(id, $(id).value);
+        if ($(id).value) result.set(filterParameter(id), $(id).value);
     });
     return result;
 };
@@ -33,11 +36,14 @@ export function trendParams() {
     const result = new URLSearchParams();
 
     ['kecamatan', 'jalur_penjualan'].forEach(id => {
-        if ($(id).value) result.set(id, $(id).value);
+        if ($(id).value) result.set(filterParameter(id), $(id).value);
     });
 
     if ($('weeklyMonth').value) {
         result.set('weekly_month', $('weeklyMonth').value);
+    }
+    if ($('monthlyYear').value) {
+        result.set('monthly_year', $('monthlyYear').value);
     }
 
     return result;

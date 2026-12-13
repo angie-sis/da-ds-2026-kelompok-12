@@ -1,9 +1,9 @@
 <section id="sales" class="page">
-  <div class="intro"><small class="eyebrow">DATA TRANSAKSI</small><h2>Transaksi lintas wilayah</h2><p>Telusuri transaksi sesuai filter aktif, lalu ekspor data untuk analisis lanjutan.</p></div>
+  <div class="intro"><small class="eyebrow">DATA TRANSAKSI</small><h2>Riwayat transaksi penjualan</h2><p>Tinjau jumlah ternak, berat, dan nilai penjualan berdasarkan filter aktif.</p></div>
   <div id="salesSummary" class="sales-summary" aria-live="polite"></div>
   <article class="card sales-card">
     <div class="toolbar sales-toolbar">
-      <label class="sales-search"><i class="bi bi-search" aria-hidden="true"></i><input id="search" class="form-control" type="search" aria-label="Cari transaksi" placeholder="Cari ID, peternak, kecamatan, atau jalur..."></label>
+      <label class="sales-search"><i class="bi bi-search" aria-hidden="true"></i><input id="search" class="form-control" type="search" aria-label="Cari transaksi" placeholder="Cari ID transaksi, peternakan, pembeli, atau wilayah..."></label>
       <div class="sales-actions"><span>Ekspor data</span><a class="btn btn-outline-success" href="/api/export/csv"><i class="bi bi-download" aria-hidden="true"></i> CSV</a><a class="btn btn-outline-success" href="/api/export/excel"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i> Excel</a></div>
     </div>
     <div class="sales-table-heading"><strong>Daftar transaksi</strong><span id="salesResultCount" aria-live="polite"></span></div>

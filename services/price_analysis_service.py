@@ -75,6 +75,7 @@ def price_trends(
     # Analisis bulanan
     monthly_data = base_data.copy()
     monthly_year = args.get("monthly_year")
+    selected_year = None
 
     if monthly_year:
         try:
@@ -135,11 +136,15 @@ def price_trends(
             "lowest": weekly_lowest,
         },
         "monthly": {
+            "year": selected_year,
             "labels": monthly_labels,
             "average": monthly_average,
             "highest": monthly_highest,
             "lowest": monthly_lowest,
         },
+        "years": sorted(
+            base_data["tanggal_penjualan"].dt.year.unique().tolist()
+        ),
         "rows": records(
             weekly_data.drop(
                 columns=["minggu"],

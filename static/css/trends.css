@@ -1,0 +1,184 @@
+.price-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.price-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+}
+
+.price-stat:nth-child(1) { background: linear-gradient(110deg, #eaf8f2, #fff); }
+.price-stat:nth-child(2) { background: linear-gradient(110deg, #edf5ff, #fff); }
+.price-stat:nth-child(3) { background: linear-gradient(110deg, #fff0f4, #fff); }
+.price-stat:nth-child(4) { background: linear-gradient(110deg, #f1efff, #fff); }
+
+.price-stat-icon {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 11px;
+    color: #08766e;
+    background: #dff4ef;
+    font-size: 19px;
+}
+
+.price-stat.change .price-stat-icon { color: #08766e; background: #dff4ef; }
+.price-stat.change.negative .price-stat-icon { color: #d84f78; background: #ffe5ee; }
+.price-stat-copy { display: grid; min-width: 0; }
+.price-stat-copy small { color: var(--muted); font-size: 11px; }
+.price-stat-copy strong { margin: 3px 0 1px; font-size: 19px; line-height: 1.15; }
+.price-stat-copy span { color: var(--muted); font-size: 10px; }
+.price-stat:nth-child(4) .price-stat-copy strong { color: #08766e; }
+.price-change-up { color: #08766e; }
+.price-change-down { color: #d84f78; }
+
+.price-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.price-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #63736f;
+    font-size: 12px;
+    font-weight: 800;
+}
+.price-tab.active { background: #08766e; color: #fff; }
+
+.price-calendar-card, .price-trend-card, .price-history-card { padding: 18px; }
+.price-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+.price-card-heading h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; }
+.price-card-heading h3 i { color: #08766e; }
+.price-card-heading p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+.price-month-picker { display: grid; gap: 5px; flex: 0 0 175px; color: #40534f; font-size: 10px; font-weight: 800; }
+.price-month-picker input, .price-month-picker select { width: 100%; height: 38px; min-height: 38px; font-size: 12px; }
+
+.price-calendar-legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 2px 0 12px 155px; color: #40534f; font-size: 10px; }
+.price-calendar-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.price-calendar-legend i { width: 16px; height: 16px; border-radius: 4px; }
+.price-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(78px, 1fr));
+    gap: 6px;
+}
+.price-calendar-day-name {
+    padding: 6px 4px;
+    color: #40534f;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+}
+.price-calendar-day {
+    min-height: 44px;
+    padding: 5px 7px;
+    border: 0;
+    border-radius: 7px;
+    background: #eff4f2;
+    color: #263b37;
+    line-height: 1.15;
+    text-align: left;
+}
+.price-calendar-day.blank { visibility: hidden; }
+.price-calendar-day strong { display: block; margin-bottom: 3px; font-size: 10px; }
+.price-calendar-day span { display: block; font-size: 10px; font-weight: 800; }
+.price-calendar-day small { display: block; margin-top: 2px; font-size: 9px; }
+.price-calendar-day strong,
+.price-calendar-day span,
+.price-calendar-day small { line-height: 1.05; }
+.price-calendar-day.low { background: #fff1d9; }
+.price-calendar-day.low { background: #c9eee2; }
+.price-calendar-day.mid { background: #138e7e; color: #fff; }
+.price-calendar-day.high { background: #006b5d; color: #fff; }
+
+.price-trend-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+.trend-chart-wrap { position: relative; min-height: 230px; }
+.trend-chart-wrap canvas { min-height: 230px; }
+.price-history-card { margin-top: 16px; }
+.price-history-card .table-wrap { margin-top: 8px; }
+
+.filters.price-filters {
+    gap: 10px;
+    padding: 14px 16px;
+}
+.filters.price-filters label { gap: 4px; font-size: 11px; }
+.filters.price-filters input,
+.filters.price-filters select {
+    height: 38px;
+    min-height: 38px;
+    padding: 0 9px;
+    font-size: 12px;
+}
+.filters.price-filters button {
+    height: 38px;
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .price-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .price-trend-grid { grid-template-columns: 1fr; }
+    .price-calendar { overflow-x: auto; grid-template-columns: repeat(7, minmax(78px, 1fr)); }
+    .filters.price-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .filters.price-filters::before { grid-column: 1 / -1; }
+}
+
+@media (max-width: 650px) {
+    .price-stats { grid-template-columns: 1fr; }
+    .price-card-heading { align-items: stretch; flex-direction: column; }
+    .price-month-picker { flex-basis: auto; width: 100%; }
+    .price-calendar-legend { margin-left: 0; }
+    .price-tabs { overflow-x: auto; }
+    .filters.price-filters { grid-template-columns: 1fr; }
+    .filters.price-filters::before { grid-column: auto; }
+}
+
+.shell.price-page .sidebar {
+    width: 162px;
+    padding: 20px 9px;
+}
+.shell.price-page .brand {
+    gap: 8px;
+    padding: 0 5px 26px;
+}
+.shell.price-page .brand > i {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+}
+.shell.price-page .brand b { font-size: 15px; }
+.shell.price-page .brand small { font-size: 10px; }
+.shell.price-page nav { gap: 5px; }
+.shell.price-page nav a {
+    gap: 8px;
+    padding: 9px 8px;
+    font-size: 11px;
+}
+.shell.price-page nav a i { font-size: 14px; }

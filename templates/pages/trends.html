@@ -1,34 +1,70 @@
 <section id="trends" class="page">
-    <div class="intro">
-        <small class="eyebrow">ANALISIS HARGA</small>
-        <h2>Perubahan harga mingguan dan bulanan</h2>
-        <p>Bandingkan harga antarperiode dan wilayah.</p>
-    </div>
+    <section id="priceStats" class="price-stats" aria-label="Ringkasan harga"></section>
 
-    <div class="two">
-        <article class="card">
-            <h3>Tren Mingguan</h3>
+    <section class="price-tabs" aria-label="Pilihan tampilan">
+        <button type="button" class="price-tab" data-price-view="weekly">
+            <i class="bi bi-graph-up-arrow"></i> Tren Harga
+        </button>
+        <button type="button" class="price-tab active" data-price-view="calendar">
+            <i class="bi bi-calendar3"></i> Kalender Harga
+        </button>
+        <button type="button" class="price-tab" data-price-view="regional">
+            <i class="bi bi-bar-chart-line"></i> Perbandingan Wilayah
+        </button>
+    </section>
 
-            <div class="weekly-filter">
-                <label for="weeklyMonth">Pilih Bulan dan Tahun</label>
+    <article id="dailyPriceCard" class="card price-calendar-card">
+        <div class="price-card-heading">
+            <div>
+                <h3><i class="bi bi-calendar3"></i> Kalender Harga Harian</h3>
+                <p>Rata-rata harga per kg (Rp) berdasarkan tanggal transaksi.</p>
+            </div>
+            <label class="price-month-picker" for="weeklyMonth">
+                Pilih Bulan dan Tahun
                 <input type="month" id="weeklyMonth" class="form-control">
-            </div>
+            </label>
+        </div>
+        <div id="priceCalendarLegend" class="price-calendar-legend"></div>
+        <div id="priceCalendar" class="price-calendar"></div>
+    </article>
 
-            <div class="trend-chart-wrap">
-                <canvas id="trendChart"></canvas>
+    <div class="price-trend-grid">
+        <article class="card price-trend-card">
+            <div class="price-card-heading">
+                <div>
+                    <h3><i class="bi bi-graph-up-arrow"></i> Tren Mingguan</h3>
+                    <p>Perubahan harga per minggu pada periode terpilih.</p>
+                </div>
+                <label class="price-month-picker" for="weeklyChartMonth">
+                    Pilih Bulan dan Tahun
+                    <input type="month" id="weeklyChartMonth" class="form-control">
+                </label>
             </div>
+            <div class="trend-chart-wrap"><canvas id="trendChart"></canvas></div>
         </article>
 
-        <article class="card">
-            <h3>Tren Bulanan</h3>
-            <canvas id="trendMonthlyChart"></canvas>
+        <article class="card price-trend-card">
+            <div class="price-card-heading">
+                <div>
+                    <h3><i class="bi bi-bar-chart-fill"></i> Tren Bulanan</h3>
+                    <p>Perubahan harga per bulan dalam satu tahun.</p>
+                </div>
+                <label class="price-month-picker" for="monthlyYear">
+                    Pilih Bulan dan Tahun
+                    <select id="monthlyYear" class="form-control"></select>
+                </label>
+            </div>
+            <div class="trend-chart-wrap"><canvas id="trendMonthlyChart"></canvas></div>
         </article>
     </div>
 
-    <article class="card">
-        <h3>Riwayat Transaksi</h3>
-        <div class="table-wrap">
-            <table id="trendTable"></table>
+    <article class="card price-history-card">
+        <div class="price-card-heading">
+            <div>
+                <h3>Riwayat Transaksi</h3>
+                <p>25 transaksi terbaru sesuai filter aktif.</p>
+            </div>
         </div>
+        <div class="table-wrap"><table id="trendTable"></table></div>
     </article>
 </section>

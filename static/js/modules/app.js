@@ -41,6 +41,15 @@ function navigate(page) {
     if (activeLink) {
         $('title').textContent = activeLink.textContent.trim();
     }
+    $('pageSubtitle').textContent = page === 'trends'
+        ? 'Mengamati pola dan perubahan harga Sus scrofa berdasarkan waktu, wilayah, dan jenis pembeli.'
+        : '';
+    $('pageSubtitle').classList.toggle('d-none', page !== 'trends');
+    $('globalFilters').classList.toggle('price-filters', page === 'trends');
+    $('globalFilters').classList.toggle('dashboard-filters', page === 'overview');
+    $('applyFilters').classList.toggle('d-none', page !== 'trends');
+    document.querySelector('main').classList.toggle('price-page', page === 'trends');
+    document.querySelector('.shell').classList.toggle('price-page', page === 'trends');
 
     $('pageHeader').classList.toggle('d-none', page === 'categories');
 
@@ -89,6 +98,20 @@ $('wilayah2').onchange = () => load('population');
 
 $('weeklyMonth').onchange = () => {
     if ($('trends').classList.contains('active')) {
+        $('weeklyChartMonth').value = $('weeklyMonth').value;
+        load('trends');
+    }
+};
+
+$('weeklyChartMonth').onchange = () => {
+    if ($('trends').classList.contains('active')) {
+        $('weeklyMonth').value = $('weeklyChartMonth').value;
+        load('trends');
+    }
+};
+
+$('monthlyYear').onchange = () => {
+    if ($('trends').classList.contains('active')) {
         load('trends');
     }
 };
@@ -97,7 +120,16 @@ $('reset').onclick = () => {
     ['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => {
         $(id).value = '';
     });
+    ['weeklyMonth', 'weeklyChartMonth'].forEach(id => {
+        $(id).value = '';
+    });
+    $('monthlyYear').value = '';
 
+    updateExportLinks();
+    load(document.querySelector('.page.active').id);
+};
+
+$('applyFilters').onclick = () => {
     updateExportLinks();
     load(document.querySelector('.page.active').id);
 };
@@ -129,6 +161,16 @@ async function loadOptions() {
             rows.rows.map(row => row.kecamatan).filter(Boolean)
         )
     ];
+    const buyers = [
+        ...new Set(
+            rows.rows.map(row => row.jenis_pembeli).filter(Boolean)
+        )
+    ].sort((a, b) => a.localeCompare(b, 'id'));
+    const buyerFilter = $('jalur_penjualan');
+    const selectedBuyer = buyerFilter.value;
+    buyerFilter.replaceChildren(new Option('Semua jenis', ''));
+    buyers.forEach(value => buyerFilter.add(new Option(value, value)));
+    if (buyers.includes(selectedBuyer)) buyerFilter.value = selectedBuyer;
 
     regions.forEach(value => {
         $('kecamatan').insertAdjacentHTML(

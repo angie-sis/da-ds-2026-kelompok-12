@@ -64,7 +64,14 @@ export function chart(id, type, labels, datasets, options = {}) {
     });
 }
 
-export function horizontalChart(id, label, rows, field, formatter = fmt) {
+export function horizontalChart(
+    id,
+    label,
+    rows,
+    field,
+    formatter = fmt,
+    options = {}
+) {
     if (charts[id]) charts[id].destroy();
 
     charts[id] = new Chart($(id), {
@@ -95,7 +102,8 @@ export function horizontalChart(id, label, rows, field, formatter = fmt) {
                 y: {
                     grid: {display: false}
                 }
-            }
+            },
+            ...options
         }
     });
 }
