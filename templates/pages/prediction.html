@@ -2,16 +2,17 @@
 <section id="prediction" class="page">
     <div class="intro">
         <small class="eyebrow">PREDIKSI HARGA</small>
-        <h2>Estimasi harga lintas wilayah</h2>
-        <p>Masukkan karakteristik ternak dan rencana penjualan untuk mendapatkan estimasi harga per kg.</p>
+        <h2>Estimasi harga berdasarkan karakteristik</h2>
+        <p>
+            Pilih karakteristik ternak dan rencana penjualan. Grafik membandingkan
+            estimasi Random Forest dengan rata-rata harga historis.
+        </p>
     </div>
 
     <div class="two">
         <article class="card">
             <h3>Input karakteristik</h3>
-
             <form id="predictForm" class="form-grid">
-
                 <label>
                     Tanggal penjualan
                     <input
@@ -23,100 +24,79 @@
                 </label>
 
                 <label>
+                    Kabupaten
+                    <select id="predictionKabupaten" name="kabupaten" required>
+                        <option value="">Pilih kabupaten</option>
+                    </select>
+                </label>
+
+                <label>
                     Kecamatan
-                    <select
-                        id="predictionKecamatan"
-                        name="kecamatan"
-                        required
-                    >
+                    <select id="predictionKecamatan" name="kecamatan" required>
                         <option value="">Pilih kecamatan</option>
                     </select>
                 </label>
 
                 <label>
                     Jenis pembeli
-                    <select
-                        id="predictionJenisPembeli"
-                        name="jenis_pembeli"
-                        required
-                    >
+                    <select id="predictionJenisPembeli" name="jenis_pembeli" required>
                         <option value="">Pilih jenis pembeli</option>
-                        <option value="Toke">Toke</option>
-                        <option value="Konsumen">Konsumen</option>
                     </select>
                 </label>
 
                 <label>
                     Jumlah ternak (ekor)
-                    <input
-                        name="jumlah_ternak"
-                        type="number"
-                        min="1"
-                        step="1"
-                        placeholder="Masukkan jumlah ternak"
-                        required
-                    >
+                    <input name="jumlah_ternak" type="number" min="1" step="1" required>
                 </label>
 
                 <label>
                     Berat rata-rata (kg)
-                    <input
-                        name="berat_rata_rata_kg"
-                        type="number"
-                        min="0.1"
-                        step="0.1"
-                        placeholder="Masukkan berat rata-rata"
-                        required
-                    >
+                    <input name="berat_rata_rata_kg" type="number" min="0.1" step="0.1" required>
                 </label>
 
                 <label>
                     Umur ternak (bulan)
-                    <input
-                        name="umur_ternak(bulan)"
-                        type="number"
-                        min="0.1"
-                        step="0.1"
-                        placeholder="Masukkan umur ternak"
-                        required
-                    >
+                    <input name="umur_ternak(bulan)" type="number" min="0.1" step="0.1" required>
                 </label>
 
                 <label>
                     Jenis kelamin
-                    <select name="jenis_kelamin" required>
+                    <select id="predictionJenisKelamin" name="jenis_kelamin" required>
                         <option value="">Pilih jenis kelamin</option>
-                        <option value="Jantan">Jantan</option>
-                        <option value="Betina">Betina</option>
-                        <option value="Campuran">Campuran</option>
                     </select>
                 </label>
 
                 <label>
                     Ras ternak
-                    <select name="ras_ternak" required>
+                    <select id="predictionRas" name="ras_ternak" required>
                         <option value="">Pilih ras ternak</option>
-                        <option value="Landrace">Landrace</option>
-                        <option value="Duroc">Duroc</option>
-                        <option value="Yorkshire">Yorkshire</option>
-                        <option value="Persilangan">Persilangan</option>
-                        <option value="Lokal">Lokal</option>
                     </select>
                 </label>
 
                 <button class="btn btn-primary" type="submit">
                     Hitung estimasi
                 </button>
-
             </form>
-
-            <div id="predictionResult"></div>
+            <div id="predictionResult" aria-live="polite"></div>
         </article>
 
         <article class="card">
-            <h3>Performa model</h3>
+            <h3>Perbandingan estimasi harga/kg</h3>
             <div id="metrics"></div>
-            <canvas id="modelChart"></canvas>
+            <div class="prediction-chart">
+                <canvas
+                    id="modelChart"
+                    aria-label="Grafik perbandingan estimasi Random Forest dan baseline historis"
+                    role="img"
+                ></canvas>
+            </div>
+            <p id="predictionChartHint" class="text-muted">
+                Isi karakteristik lalu hitung estimasi untuk melihat perbandingan.
+            </p>
+            <p class="text-muted">
+                Pada holdout, MAE Random Forest lebih tinggi daripada baseline.
+                Gunakan perbandingan ini sebagai informasi, bukan jaminan harga.
+            </p>
         </article>
     </div>
 </section>

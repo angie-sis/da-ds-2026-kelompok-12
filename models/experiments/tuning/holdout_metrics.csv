@@ -2,6 +2,6 @@
 Baseline,604.65,662.07,-0.3802
 Linear Regression,1409.73,1678.3,-7.8693
 Random Forest Default,1263.47,1739.14,-8.5239
-XGBoost Default,1207.32,1576.98,-6.8306
+XGBoost Default,1175.72,1556.19,-6.6255
 Random Forest Tuned,733.98,802.0,-1.0253
-XGBoost Tuned,907.16,1033.26,-2.3618
+XGBoost Tuned,902.59,1029.72,-2.3388
