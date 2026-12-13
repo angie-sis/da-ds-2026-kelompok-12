@@ -46,6 +46,7 @@ function navigate(page) {
         : '';
     $('pageSubtitle').classList.toggle('d-none', page !== 'trends');
     $('globalFilters').classList.toggle('price-filters', page === 'trends');
+    $('globalFilters').classList.toggle('dashboard-filters', page === 'overview');
     $('applyFilters').classList.toggle('d-none', page !== 'trends');
     document.querySelector('main').classList.toggle('price-page', page === 'trends');
     document.querySelector('.shell').classList.toggle('price-page', page === 'trends');
@@ -160,6 +161,16 @@ async function loadOptions() {
             rows.rows.map(row => row.kecamatan).filter(Boolean)
         )
     ];
+    const buyers = [
+        ...new Set(
+            rows.rows.map(row => row.jenis_pembeli).filter(Boolean)
+        )
+    ].sort((a, b) => a.localeCompare(b, 'id'));
+    const buyerFilter = $('jalur_penjualan');
+    const selectedBuyer = buyerFilter.value;
+    buyerFilter.replaceChildren(new Option('Semua jenis', ''));
+    buyers.forEach(value => buyerFilter.add(new Option(value, value)));
+    if (buyers.includes(selectedBuyer)) buyerFilter.value = selectedBuyer;
 
     regions.forEach(value => {
         $('kecamatan').insertAdjacentHTML(

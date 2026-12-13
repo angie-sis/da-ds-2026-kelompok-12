@@ -116,6 +116,18 @@ main.price-page #pageHeader { margin-bottom: 12px; }
     margin-bottom: 16px;
 }
 
+.filters.dashboard-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+}
+.filters.dashboard-filters label[for="start"],
+.filters.dashboard-filters label[for="end"] { display: none; }
+.filters.dashboard-filters #reset { grid-column: 3; }
+
+@media (max-width: 650px) {
+    .filters.dashboard-filters { grid-template-columns: 1fr; }
+    .filters.dashboard-filters #reset { grid-column: auto; }
+}
+
 .filters.price-filters::before {
     grid-column: 1 / -1;
     content: "Filter Analisis";
