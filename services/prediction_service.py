@@ -49,7 +49,6 @@ def prepare_input(payload):
         "jumlah_ternak",
         "umur_ternak(bulan)",
         "berat_rata_rata_kg",
-        "kabupaten",
         "kecamatan",
         "jenis_pembeli",
         "jenis_kelamin",
@@ -117,7 +116,7 @@ def prepare_input(payload):
         "hari_dalam_tahun_cos": np.cos(
             2 * np.pi * day_of_year / 365.25
         ),
-        "kabupaten": str(payload["kabupaten"]).strip(),
+        "kabupaten": "Kabupaten Toba",
         "kecamatan": str(payload["kecamatan"]).strip(),
         "jenis_pembeli": str(payload["jenis_pembeli"]).strip(),
         "jenis_kelamin": str(payload["jenis_kelamin"]).strip(),
