@@ -27,7 +27,7 @@
 
     <link
         rel="stylesheet"
-        href="/static/css/style.css"
+        href="{{ url_for('static', filename='css/style.css') }}"
     >
 </head>
 
@@ -279,7 +279,7 @@
 
     <script
         type="module"
-        src="/static/js/dashboard.js"
+        src="{{ url_for('static', filename='js/dashboard.js') }}"
     ></script>
 
 </body>

@@ -1,7 +1,8 @@
 
-from io import BytesIO
-
 import pandas as pd
+from services.prediction_service import prediction_metrics, predict_price
+
+from pathlib import Path
 
 from flask import (
     Blueprint,
@@ -10,8 +11,6 @@ from flask import (
     request,
     send_file,
 )
-
-from services.prediction_service import prediction_metrics, predict_price
 
 from services.data_service import (
     ACTIVE_DATA_PATH,
@@ -222,22 +221,24 @@ def export_file(extension: str):
     data = current_app.config["DATA"]
 
     result = filtered(data, request.args)
-    output = BytesIO()
+
+    path = (
+        Path(current_app.instance_path)
+        / f"farmscope_export.{extension}"
+    )
+
+    path.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
 
     if extension == "csv":
-        result.to_csv(output, index=False)
-        mimetype = "text/csv"
+        result.to_csv(path, index=False)
     else:
-        result.to_excel(output, index=False)
-        mimetype = (
-            "application/vnd.openxmlformats-officedocument."
-            "spreadsheetml.sheet"
-        )
+        result.to_excel(path, index=False)
 
-    output.seek(0)
     return send_file(
-        output,
-        mimetype=mimetype,
+        path,
         as_attachment=True,
         download_name=f"farmscope_transaksi.{extension}",
     )

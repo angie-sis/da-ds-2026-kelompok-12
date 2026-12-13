@@ -1,8 +1,0 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "app.py": {
-      "includeFiles": "{templates/**,data/preprocessed/active_dataset.csv,models/experiments/tuning/random_forest_tuned.joblib,models/experiments/tuning/holdout_metrics.csv,models/experiments/tuning/tuning_summary.json}"
-    }
-  }
-}

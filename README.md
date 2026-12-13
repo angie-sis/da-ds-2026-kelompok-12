@@ -14,7 +14,7 @@ Buka terminal pertama di folder utama project, lalu jalankan:
 python --version
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements.txt
 python app.py
 ```
 
@@ -60,8 +60,8 @@ Jika upload gagal, data aktif sebelumnya tetap digunakan. Model prediksi lama di
 - `Backend/`: API Gin untuk analitik, transaksi, upload dataset, dan ekspor.
 - `services/`: pembacaan data serta model prediksi Python.
 - `templates/index.html`: shell dashboard; halaman terpisah sebagai partial Jinja di `templates/pages/`.
-- `public/static/css/style.css`: entry point stylesheet; aturan dasar, regional, transaksi/kualitas, dan responsive dipisahkan ke file CSS.
-- `public/static/js/dashboard.js`: entry point ES module; utilitas bersama ada di `public/static/js/modules/core/`, sedangkan tiap halaman ada di `public/static/js/modules/pages/`.
+- `static/css/style.css`: entry point stylesheet; aturan dasar, regional, transaksi/kualitas, dan responsive dipisahkan ke file CSS.
+- `static/js/dashboard.js`: entry point ES module; utilitas bersama ada di `static/js/modules/core/`, sedangkan tiap halaman ada di `static/js/modules/pages/`.
 
 API Go membaca dataset awal atau `data/active_dataset.csv`. Upload dataset melalui `/api/upload` mengganti dataset aktif dan menghapus model prediksi lama agar model dilatih kembali. Endpoint prediksi diakses melalui Gin, yang meneruskannya ke Flask pada `127.0.0.1:5000`.
 
@@ -75,15 +75,6 @@ Alamat layanan dapat disesuaikan dengan environment variable:
 
 ## Deployment
 
-### Vercel (Flask)
-
-- Hubungkan repository ke Vercel dengan root directory di folder utama project. Vercel mendeteksi `app.py` sebagai entrypoint Flask.
-- `.python-version` mematok Python 3.13. Vercel memasang dependensi runtime dari `requirements.txt`; dependensi analisis dan pengembangan lokal disimpan di `requirements-dev.txt`.
-- Aset web berada di `public/static` agar disajikan Vercel sebagai file statis. Flask lokal menggunakan folder yang sama; saat Vercel berjalan, Flask tidak menangani route aset statis.
-- `vercel.json` menyertakan template, dataset aktif, model Random Forest, dan file metrik yang dibaca saat runtime.
-- Endpoint ekspor membuat file di memori. Dataset dan model hanya dibaca dari deployment; filesystem Vercel tidak dipakai untuk penyimpanan permanen. Upload dataset tetap dinonaktifkan.
-- Deployment ini menjalankan Flask, bukan layanan Go di `Backend/`. Jika suatu saat halaman memakai endpoint yang hanya tersedia di API Go, deploy API Go secara terpisah dan atur alamat API-nya.
-
-Untuk deployment di server sendiri, jalankan Flask dan API Go sebagai dua layanan. Jangan gunakan Flask debug server di production; gunakan WSGI server yang sesuai.
+Jalankan Flask dan API Go sebagai dua proses layanan. Untuk production, jangan gunakan Flask debug server; gunakan server WSGI yang sudah tercantum di `requirements.txt`, lalu atur alamat layanan dan origin CORS sesuai jaringan deployment.
 
 Model hanya merupakan prototipe eksperimen dengan time-split dan tidak menggunakan ID transaksi, ID peternak, atau ID pembeli sebagai prediktor. Dataset lama yang hanya memiliki satu kecamatan atau belum memiliki `jalur_penjualan` akan menampilkan “Belum tersedia”, bukan membuat data historis baru. Hasil belum cukup untuk menyimpulkan kemampuan generalisasi harga lapangan atau tren jangka panjang.
