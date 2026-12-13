@@ -1,6 +1,6 @@
 
 import pandas as pd
-from services.prediction_service import predict_price
+from services.prediction_service import prediction_metrics, predict_price
 
 from pathlib import Path
 
@@ -180,12 +180,9 @@ def api_upload():
 
 @api_bp.get("/api/prediction-metrics")
 def api_metrics():
-    return jsonify({
-        "model_used": "Random Forest Tuned",
-        "model_status": "active",
-        "target": "harga_jual_per_kg",
-        "unit": "IDR/kg",
-    })
+    return jsonify(
+        prediction_metrics(current_app.config["DATA"])
+    )
 
 
 @api_bp.post("/api/predict")
@@ -198,18 +195,17 @@ def api_predict():
         }), 400
 
     try:
-        result = predict_price(payload)
+        result = predict_price(
+            payload,
+            current_app.config["DATA"],
+        )
         return jsonify(result), 200
 
     except ValueError as error:
-        return jsonify({
-            "error": str(error)
-        }), 400
+        return jsonify({"error": str(error)}), 400
 
     except FileNotFoundError as error:
-        return jsonify({
-            "error": str(error)
-        }), 500
+        return jsonify({"error": str(error)}), 500
 
     except Exception:
         current_app.logger.exception(

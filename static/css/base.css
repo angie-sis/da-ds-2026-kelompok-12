@@ -551,6 +551,11 @@ tbody tr:hover {
     font-weight: 750;
 }
 
+.prediction-chart {
+    height: 320px;
+    margin-top: 16px;
+}
+
 .metric-row {
     display: flex;
     flex-wrap: wrap;

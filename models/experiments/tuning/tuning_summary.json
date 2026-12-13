@@ -50,9 +50,9 @@
             "r2": -8.5239
         },
         "XGBoost Default": {
-            "mae": 1207.32,
-            "rmse": 1576.98,
-            "r2": -6.8306
+            "mae": 1175.72,
+            "rmse": 1556.19,
+            "r2": -6.6255
         },
         "Random Forest Tuned": {
             "mae": 733.98,
@@ -60,17 +60,17 @@
             "r2": -1.0253
         },
         "XGBoost Tuned": {
-            "mae": 907.16,
-            "rmse": 1033.26,
-            "r2": -2.3618
+            "mae": 902.59,
+            "rmse": 1029.72,
+            "r2": -2.3388
         }
     },
     "training_times_seconds": {
         "Baseline": null,
-        "Linear Regression": 0.0237,
-        "Random Forest Default": 0.4925,
-        "XGBoost Default": 0.5585,
-        "Random Forest Tuned": 0.3357,
-        "XGBoost Tuned": 0.2986
+        "Linear Regression": 0.0204,
+        "Random Forest Default": 0.4909,
+        "XGBoost Default": 0.17,
+        "Random Forest Tuned": 0.3768,
+        "XGBoost Tuned": 0.0996
     }
 }

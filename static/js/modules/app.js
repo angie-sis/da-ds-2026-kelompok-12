@@ -148,6 +148,13 @@ document.addEventListener('keydown', event => {
     if (event.key === 'Escape') closeMobileNav();
 });
 
+function replaceOptions(select, placeholder, values) {
+    const selected = select.value;
+    select.replaceChildren(new Option(placeholder, ''));
+    values.forEach(value => select.add(new Option(value, value)));
+    if (values.includes(selected)) select.value = selected;
+}
+
 async function loadOptions() {
     const [salesData, regionalData] = await Promise.all([
         api('/api/sales'),
@@ -166,19 +173,59 @@ async function loadOptions() {
             rows.rows.map(row => row.jenis_pembeli).filter(Boolean)
         )
     ].sort((a, b) => a.localeCompare(b, 'id'));
+    const counties = [
+        ...new Set(
+            rows.rows.map(row => row.kabupaten).filter(Boolean)
+        )
+    ].sort((a, b) => a.localeCompare(b, 'id'));
     const buyerFilter = $('jalur_penjualan');
     const selectedBuyer = buyerFilter.value;
     buyerFilter.replaceChildren(new Option('Semua jenis', ''));
     buyers.forEach(value => buyerFilter.add(new Option(value, value)));
     if (buyers.includes(selectedBuyer)) buyerFilter.value = selectedBuyer;
 
+    replaceOptions(
+        $('predictionKabupaten'),
+        'Pilih kabupaten',
+        counties
+    );
+    const populatePredictionDistricts = () => {
+        const districts = [
+            ...new Set(
+                rows.rows
+                    .filter(row => row.kabupaten === $('predictionKabupaten').value)
+                    .map(row => row.kecamatan)
+                    .filter(Boolean)
+            )
+        ].sort((a, b) => a.localeCompare(b, 'id'));
+        replaceOptions(
+            $('predictionKecamatan'),
+            'Pilih kecamatan',
+            districts
+        );
+    };
+    $('predictionKabupaten').onchange = populatePredictionDistricts;
+    populatePredictionDistricts();
+    replaceOptions(
+        $('predictionJenisPembeli'),
+        'Pilih jenis pembeli',
+        buyers
+    );
+    replaceOptions(
+        $('predictionJenisKelamin'),
+        'Pilih jenis kelamin',
+        [...new Set(rows.rows.map(row => row.jenis_kelamin).filter(Boolean))]
+            .sort((a, b) => a.localeCompare(b, 'id'))
+    );
+    replaceOptions(
+        $('predictionRas'),
+        'Pilih ras ternak',
+        [...new Set(rows.rows.map(row => row.ras_ternak).filter(Boolean))]
+            .sort((a, b) => a.localeCompare(b, 'id'))
+    );
+
     regions.forEach(value => {
         $('kecamatan').insertAdjacentHTML(
-            'beforeend',
-            `<option value="${value}">${value}</option>`
-        );
-
-        $('predictionKecamatan').insertAdjacentHTML(
             'beforeend',
             `<option value="${value}">${value}</option>`
         );
