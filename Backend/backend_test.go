@@ -145,8 +145,8 @@ func TestPriceTrendsAppliesDateAndBuyerFilters(t *testing.T) {
 		t.Fatalf("filtered trend rows = %v, want only feb-toke", rows)
 	}
 
-	if len(labels) != 1 || labels[0] != "Feb" {
-		t.Fatalf("monthly labels = %v, want [Feb]", labels)
+	if len(labels) != 12 || labels[1] != "Feb" {
+		t.Fatalf("monthly labels = %v, want 12-month series with Feb at index 1", labels)
 	}
 }
 

@@ -192,6 +192,15 @@ func priceTrends(records []Record, query url.Values) map[string]any {
 	}
 
 	base := filtered(records, baseQuery)
+	availableYears := make(map[int]bool)
+	for _, row := range base {
+		availableYears[row.Date.Year()] = true
+	}
+	years := make([]int, 0, len(availableYears))
+	for year := range availableYears {
+		years = append(years, year)
+	}
+	sort.Ints(years)
 
 	weeklyData := base
 
@@ -252,7 +261,39 @@ func priceTrends(records []Record, query url.Values) map[string]any {
 
 	monthlyGroups := make(map[string]*priceAggregate)
 
-	for _, row := range base {
+	monthlyBase := base
+	selectedMonthYear := 0
+	if yearValue := query.Get("monthly_year"); yearValue != "" {
+		year, err := strconv.Atoi(yearValue)
+		if err != nil {
+			monthlyBase = nil
+		} else {
+			selectedMonthYear = year
+			filteredByYear := make([]Record, 0)
+			for _, row := range base {
+				if row.Date.Year() == year {
+					filteredByYear = append(filteredByYear, row)
+				}
+			}
+			monthlyBase = filteredByYear
+		}
+	}
+	if selectedMonthYear == 0 {
+		for _, row := range monthlyBase {
+			if row.Date.Year() > selectedMonthYear {
+				selectedMonthYear = row.Date.Year()
+			}
+		}
+		filteredByYear := make([]Record, 0)
+		for _, row := range monthlyBase {
+			if row.Date.Year() == selectedMonthYear {
+				filteredByYear = append(filteredByYear, row)
+			}
+		}
+		monthlyBase = filteredByYear
+	}
+
+	for _, row := range monthlyBase {
 		addAggregate(
 			monthlyGroups,
 			row.Date.Format("2006-01"),
@@ -260,23 +301,32 @@ func priceTrends(records []Record, query url.Values) map[string]any {
 		)
 	}
 
-	monthlyKeys := sortedKeys(monthlyGroups)
-
 	monthlyLabels := []string{}
-	monthlyAverage := []int64{}
-	monthlyHighest := []int64{}
-	monthlyLowest := []int64{}
+	monthlyAverage := []any{}
+	monthlyHighest := []any{}
+	monthlyLowest := []any{}
+	monthNames := []string{"Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"}
 
-	for _, key := range monthlyKeys {
-		date, _ := time.Parse("2006-01", key)
-		group := monthlyGroups[key]
+	for month := 1; month <= 12; month++ {
+		key := strconv.Itoa(month)
+		if month < 10 {
+			key = "0" + key
+		}
+		monthKey := strconv.Itoa(selectedMonthYear) + "-" + key
+
+		monthlyLabels = append(monthlyLabels, monthNames[month-1])
+		group := monthlyGroups[monthKey]
+		if group == nil {
+			monthlyAverage = append(monthlyAverage, nil)
+			monthlyHighest = append(monthlyHighest, nil)
+			monthlyLowest = append(monthlyLowest, nil)
+			continue
+		}
 
 		average := float64(0)
 		if group.weight > 0 {
 			average = group.average / group.weight
 		}
-
-		monthlyLabels = append(monthlyLabels, date.Format("Jan"))
 		monthlyAverage = append(monthlyAverage, rounded(average))
 		monthlyHighest = append(monthlyHighest, rounded(group.highest))
 		monthlyLowest = append(monthlyLowest, rounded(group.lowest))
@@ -293,6 +343,7 @@ func priceTrends(records []Record, query url.Values) map[string]any {
 	}
 
 	return map[string]any{
+		"years": years,
 		"weekly": map[string]any{
 			"labels":  weeklyLabels,
 			"average": weeklyAverage,
@@ -300,6 +351,7 @@ func priceTrends(records []Record, query url.Values) map[string]any {
 			"lowest":  weeklyLowest,
 		},
 		"monthly": map[string]any{
+			"year":    selectedMonthYear,
 			"labels":  monthlyLabels,
 			"average": monthlyAverage,
 			"highest": monthlyHighest,

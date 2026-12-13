@@ -41,6 +41,14 @@ function navigate(page) {
     if (activeLink) {
         $('title').textContent = activeLink.textContent.trim();
     }
+    $('pageSubtitle').textContent = page === 'trends'
+        ? 'Mengamati pola dan perubahan harga Sus scrofa berdasarkan waktu, wilayah, dan jenis pembeli.'
+        : '';
+    $('pageSubtitle').classList.toggle('d-none', page !== 'trends');
+    $('globalFilters').classList.toggle('price-filters', page === 'trends');
+    $('applyFilters').classList.toggle('d-none', page !== 'trends');
+    document.querySelector('main').classList.toggle('price-page', page === 'trends');
+    document.querySelector('.shell').classList.toggle('price-page', page === 'trends');
 
     $('pageHeader').classList.toggle('d-none', page === 'categories');
 
@@ -89,6 +97,20 @@ $('wilayah2').onchange = () => load('population');
 
 $('weeklyMonth').onchange = () => {
     if ($('trends').classList.contains('active')) {
+        $('weeklyChartMonth').value = $('weeklyMonth').value;
+        load('trends');
+    }
+};
+
+$('weeklyChartMonth').onchange = () => {
+    if ($('trends').classList.contains('active')) {
+        $('weeklyMonth').value = $('weeklyChartMonth').value;
+        load('trends');
+    }
+};
+
+$('monthlyYear').onchange = () => {
+    if ($('trends').classList.contains('active')) {
         load('trends');
     }
 };
@@ -97,7 +119,16 @@ $('reset').onclick = () => {
     ['start', 'end', 'kecamatan', 'jalur_penjualan'].forEach(id => {
         $(id).value = '';
     });
+    ['weeklyMonth', 'weeklyChartMonth'].forEach(id => {
+        $(id).value = '';
+    });
+    $('monthlyYear').value = '';
 
+    updateExportLinks();
+    load(document.querySelector('.page.active').id);
+};
+
+$('applyFilters').onclick = () => {
     updateExportLinks();
     load(document.querySelector('.page.active').id);
 };
