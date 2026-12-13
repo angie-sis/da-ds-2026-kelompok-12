@@ -296,6 +296,78 @@ function drawBoxplot(data) {
 // REGIONAL CHARACTERISTICS COMPARISON
 // ==========================================
 
+const CATEGORY_WEIGHT_RANGES = {
+    Prestarter: '8–20 kg',
+    Starter: '>20–35 kg',
+    Grower: '>35–55 kg',
+    Finisher: '>55 kg'
+};
+
+function renderCategoryDataNote(data, regionA, regionB) {
+    const note = $('categoryDataNote');
+    note.replaceChildren();
+
+    const rangeSection = document.createElement('section');
+    const rangeHeading = document.createElement('h4');
+    rangeHeading.className = 'category-data-heading';
+    rangeHeading.textContent = 'Rentang kategori berat';
+
+    const rangeList = document.createElement('ul');
+    rangeList.className = 'category-data-range-list';
+
+    data.categories.forEach(category => {
+        const item = document.createElement('li');
+        const name = document.createElement('span');
+        const range = document.createElement('strong');
+
+        name.textContent = category;
+        range.textContent = CATEGORY_WEIGHT_RANGES[category];
+        item.append(name, range);
+        rangeList.appendChild(item);
+    });
+
+    rangeSection.append(rangeHeading, rangeList);
+    note.appendChild(rangeSection);
+
+    const missingByRegion = [
+        {name: regionA || 'Wilayah A', side: 'A'},
+        {name: regionB || 'Wilayah B', side: 'B'}
+    ].map(region => ({
+        ...region,
+        categories: data.categories.filter(category =>
+            data.category_comparison[category][region.side].transactions === 0
+        )
+    })).filter(region => region.categories.length);
+
+    if (!missingByRegion.length) return;
+
+    const missingSection = document.createElement('section');
+    missingSection.className = 'category-data-missing';
+
+    const missingHeading = document.createElement('h4');
+    missingHeading.className = 'category-data-heading';
+    missingHeading.textContent = 'Tidak ada data transaksi';
+
+    const missingList = document.createElement('ul');
+    missingList.className = 'category-data-missing-list';
+
+    missingByRegion.forEach(region => {
+        const item = document.createElement('li');
+        const name = document.createElement('strong');
+        const categories = document.createElement('span');
+
+        name.textContent = region.name;
+        categories.textContent = region.categories.map(category =>
+            `${category} (${CATEGORY_WEIGHT_RANGES[category]})`
+        ).join(', ');
+        item.append(name, categories);
+        missingList.appendChild(item);
+    });
+
+    missingSection.append(missingHeading, missingList);
+    note.appendChild(missingSection);
+}
+
 export async function categories() {
     const regionA = $('regionA').value;
     const regionB = $('regionB').value;
@@ -312,24 +384,49 @@ export async function categories() {
     const data = await api('/api/regional-comparison?' + query);
 
     const overall = data.overall;
+    const unavailableRegions = [
+        overall.A.transactions === 0 ? regionA : null,
+        overall.B.transactions === 0 ? regionB : null
+    ].filter(Boolean);
 
-    const displayPrice = value =>
-        value === null ? 'Data tidak tersedia' : money(value);
+    const noComparisonData = unavailableRegions.length
+        ? `Tidak ada data transaksi untuk ${unavailableRegions.join(' dan ')}`
+        : 'Data tidak tersedia';
+
+    const displayAverage = summary => {
+        if (summary.average !== null) return money(summary.average);
+        return summary.transactions === 0
+            ? 'Tidak ada data transaksi'
+            : 'Data tidak tersedia';
+    };
+
+    const displayTransactions = summary =>
+        summary.transactions === 0
+            ? 'Tidak ada data transaksi'
+            : `${fmt(summary.transactions)} transaksi`;
 
     $('comparisonSummary').innerHTML = [
-        ['Rata-rata harga ' + regionA, displayPrice(overall.A.average)],
-        ['Rata-rata harga ' + regionB, displayPrice(overall.B.average)],
-        ['Selisih harga', displayPrice(overall.difference)],
+        ['Rata-rata harga ' + regionA, displayAverage(overall.A)],
+        ['Rata-rata harga ' + regionB, displayAverage(overall.B)],
+        [
+            'Selisih harga',
+            overall.difference === null
+                ? noComparisonData
+                : money(overall.difference)
+        ],
         [
             'Persentase perbedaan',
             overall.percentage === null
-                ? 'Data tidak tersedia'
+                ? noComparisonData
                 : overall.percentage.toFixed(1) + '%'
         ],
-        ['Wilayah dengan harga lebih tinggi', overall.higher],
+        [
+            'Wilayah dengan harga lebih tinggi',
+            unavailableRegions.length ? noComparisonData : overall.higher
+        ],
         [
             'Jumlah transaksi kedua wilayah',
-            `${regionA}: ${fmt(overall.A.transactions)} / ${regionB}: ${fmt(overall.B.transactions)}`
+            `${regionA}: ${displayTransactions(overall.A)} / ${regionB}: ${displayTransactions(overall.B)}`
         ]
     ].map(item => `
         <div class="comparison-card">
@@ -365,6 +462,22 @@ export async function categories() {
         }
     ]);
 
+    charts.regionalBar.options.scales.x.ticks = {
+        ...charts.regionalBar.options.scales.x.ticks,
+        autoSkip: false,
+        maxRotation: 0,
+        minRotation: 0,
+        font: {size: 11},
+        callback(value) {
+            const category = data.categories[value];
+            const range = CATEGORY_WEIGHT_RANGES[category];
+
+            return range
+                ? [category, `(${range})`]
+                : category;
+        }
+    };
+
     const prices = charts.regionalBar.data.datasets
         .flatMap(dataset => dataset.data)
         .filter(value => value !== null);
@@ -387,13 +500,13 @@ export async function categories() {
             const count = item.dataset.transactions[item.dataIndex];
 
             return item.raw === null
-                ? `Data tidak tersedia (${fmt(count)} transaksi)`
+                ? count === 0
+                    ? 'Tidak ada data transaksi'
+                    : 'Data tidak tersedia'
                 : `${money(item.raw)} | ${fmt(count)} transaksi`;
         }
     };
 
     charts.regionalBar.update();
-
-    $('categoryDataNote').textContent =
-        'Harga/kg kosong tidak diestimasi. Kategori Kurus digabung ke Kecil dan Gemuk ke Besar; kategori berat kosong dikelompokkan dari berat rata-rata aktual (Kecil <=30 kg, Sedang >30-60 kg, Besar >60 kg).';
+    renderCategoryDataNote(data, regionA, regionB);
 }
