@@ -1,6 +1,6 @@
 from pathlib import Path
 import json
-
+import time
 import joblib
 import numpy as np
 import pandas as pd
@@ -161,7 +161,14 @@ def run_experiment():
 
         print(f"\nMelatih {name}...")
 
+        start_time = time.perf_counter()
+
         pipeline.fit(X_train, y_train)
+
+        end_time = time.perf_counter()
+        training_time = end_time - start_time
+
+        print(f"Waktu training: {training_time:.4f} detik")
 
         y_pred = pipeline.predict(X_test)
 

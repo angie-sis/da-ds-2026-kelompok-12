@@ -64,5 +64,13 @@
             "rmse": 1033.26,
             "r2": -2.3618
         }
+    },
+    "training_times_seconds": {
+        "Baseline": null,
+        "Linear Regression": 0.0237,
+        "Random Forest Default": 0.4925,
+        "XGBoost Default": 0.5585,
+        "Random Forest Tuned": 0.3357,
+        "XGBoost Tuned": 0.2986
     }
 }
