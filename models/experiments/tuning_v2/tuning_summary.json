@@ -1,0 +1,97 @@
+{
+    "target": "harga_jual_per_kg",
+    "evaluation_year": 2026,
+    "training_rows": 649,
+    "holdout_rows": 23,
+    "training_start": "2026-01-01",
+    "training_end": "2026-11-30",
+    "holdout_start": "2026-12-01",
+    "holdout_end": "2026-12-07",
+    "tuning_months": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+    ],
+    "holdout_month": 12,
+    "best_parameters": {
+        "Random Forest Tuned": {
+            "model__n_estimators": 200,
+            "model__min_samples_split": 10,
+            "model__min_samples_leaf": 4,
+            "model__max_features": "sqrt",
+            "model__max_depth": 8
+        },
+        "Gradient Boosting Tuned": {
+            "model__subsample": 0.9,
+            "model__n_estimators": 100,
+            "model__min_samples_split": 5,
+            "model__min_samples_leaf": 2,
+            "model__max_depth": 2,
+            "model__learning_rate": 0.03
+        },
+        "XGBoost Tuned": {
+            "model__subsample": 0.9,
+            "model__reg_lambda": 5,
+            "model__n_estimators": 200,
+            "model__min_child_weight": 5,
+            "model__max_depth": 3,
+            "model__learning_rate": 0.03,
+            "model__colsample_bytree": 0.8
+        }
+    },
+    "holdout_results": {
+        "Baseline": {
+            "mae": 730.15,
+            "rmse": 753.0,
+            "r2": -0.7854
+        },
+        "Multiple Linear Regression": {
+            "mae": 1373.26,
+            "rmse": 1646.67,
+            "r2": -7.538
+        },
+        "Random Forest Default": {
+            "mae": 1260.62,
+            "rmse": 1769.19,
+            "r2": -8.8559
+        },
+        "Gradient Boosting Default": {
+            "mae": 1164.59,
+            "rmse": 1632.88,
+            "r2": -7.3956
+        },
+        "XGBoost Default": {
+            "mae": 1278.71,
+            "rmse": 1574.74,
+            "r2": -6.8085
+        },
+        "Random Forest Tuned": {
+            "mae": 697.11,
+            "rmse": 771.95,
+            "r2": -0.8764
+        },
+        "Gradient Boosting Tuned": {
+            "mae": 602.24,
+            "rmse": 901.45,
+            "r2": -1.5588
+        },
+        "XGBoost Tuned": {
+            "mae": 944.81,
+            "rmse": 1134.99,
+            "r2": -3.0563
+        }
+    },
+    "training_times_seconds": {
+        "Baseline": null,
+        "Multiple Linear Regression": 0.0448,
+        "Random Forest Default": 0.7979,
+        "Gradient Boosting Default": 0.5509,
+        "XGBoost Default": 0.5427,
+        "Random Forest Tuned": 0.492,
+        "Gradient Boosting Tuned": 0.2246,
+        "XGBoost Tuned": 0.3273
+    }
+}
