@@ -1,0 +1,23 @@
+{
+  "protocol": "Expanding-window monthly refit; sequential next-observed-date prediction",
+  "target": "harga_jual_per_kg",
+  "year": 2026,
+  "months": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "historical_features": [
+    "previous_day_mean",
+    "rolling_7_mean",
+    "rolling_7_std"
+  ],
+  "rolling_window": "Up to 7 previous observed transaction dates, not calendar days",
+  "same_date_target_used_as_feature": false,
+  "model_retrained_each_test_date": false,
+  "previous_test_date_actual_available_before_next_date": true,
+  "interpretation": "One-step-ahead sequential evaluation; not a one-shot forecast for the whole month."
+}

@@ -1,0 +1,9 @@
+,MAE,RMSE,R2,training_seconds
+Mean Baseline,730.15,753.0,-0.7854,
+Multiple Linear Regression,994.42,1200.94,-3.5414,0.024
+Random Forest Default,863.57,1064.1,-2.5654,0.323
+Gradient Boosting Default,1478.39,1663.76,-7.7162,0.3366
+XGBoost Default,1436.7,1686.66,-7.9578,0.1646
+Random Forest Tuned,635.28,788.86,-0.9595,0.2818
+Gradient Boosting Tuned,639.63,825.19,-1.1441,0.1349
+XGBoost Tuned,1073.79,1251.73,-3.9337,0.0913

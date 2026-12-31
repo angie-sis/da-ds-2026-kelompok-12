@@ -1,0 +1,11 @@
+model,MAE,RMSE,MAPE,R2,training_seconds
+Mean Baseline,730.15,753.0,1.56,-0.7854,0.0
+Previous-Day Mean,130.43,466.25,0.28,0.3155,0.0
+Rolling-7 Mean,931.68,960.86,2.0,-1.9071,0.0
+Multiple Linear Regression,994.42,1200.94,2.12,-3.5414,0.0478
+Random Forest Default,916.53,1092.84,1.95,-2.7606,0.6928
+Gradient Boosting Default,1478.39,1663.76,3.15,-7.7162,0.6092
+XGBoost Default,1402.33,1648.11,2.99,-7.553,0.6208
+Random Forest Tuned,662.27,785.0,1.42,-0.9404,0.4662
+Gradient Boosting Tuned,627.18,786.2,1.35,-0.9463,0.2804
+XGBoost Tuned,879.12,1073.8,1.87,-2.6307,0.3947
